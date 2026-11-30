@@ -48,6 +48,8 @@ export type PaginaRubro = {
   /** Clave del rubro en casos.ts. */
   rubro: Rubro;
   nav: string;
+  /** Title de la página para Google. Sin esto sale `nav`, que es una sola palabra. */
+  seoTitle?: string;
   glifo: GlifoId;
   /** Tarjeta de la home: a quién le habla y tres cosas que se lleva. */
   resumen: string;
@@ -94,6 +96,7 @@ export const paginasRubro: PaginaRubro[] = [
     slug: "gastronomia",
     rubro: "gastronomia",
     nav: "Gastronomía",
+    seoTitle: "QR y reseñas de Google para restaurantes y bares",
     glifo: "taza",
     resumen: "Cafés, restaurantes y heladerías.",
     claves: ["Club de sellos", "Tarjetas NFC para mozos", "Reseñas en la mesa"],
@@ -141,6 +144,7 @@ export const paginasRubro: PaginaRubro[] = [
     slug: "retail",
     rubro: "retail",
     nav: "Retail",
+    seoTitle: "QR y fidelidad para tiendas y comercios",
     glifo: "bolsa",
     resumen: "Tiendas de ropa, deco y electrónica.",
     claves: ["Cashback y gift cards", "Sticker en la vidriera", "WhatsApp del vendedor"],
@@ -188,6 +192,7 @@ export const paginasRubro: PaginaRubro[] = [
     slug: "servicios",
     rubro: "servicios",
     nav: "Servicios",
+    seoTitle: "Turnos y reseñas con QR para servicios",
     glifo: "tijera",
     resumen: "Estética, salud, peluquerías y gimnasios.",
     claves: ["Multipases y membresías", "Cumpleaños por WhatsApp", "Filtro de reseñas"],
@@ -196,7 +201,7 @@ export const paginasRubro: PaginaRubro[] = [
     bajada:
       "Multipases, membresías y un saludo de cumple que llega solo. Y si algo salió mal, te enterás vos antes que Google.",
     metaDescripcion:
-      "Multipases y membresías en la Wallet, cumpleaños por WhatsApp, filtro de reseñas negativas y Link Page para turnos. Para estética, salud, peluquerías y gimnasios.",
+      "Multipases y membresías en la Wallet, cumpleaños por WhatsApp, filtro de reseñas negativas y Link Page para turnos. Para estética, salud y gimnasios.",
     actividad: [
       { glifo: "ticket", titulo: "Sesión descontada del pack" },
       { glifo: "escudo", titulo: "Queja privada recibida" },
@@ -238,6 +243,7 @@ export const paginasRubro: PaginaRubro[] = [
     slug: "agencias",
     rubro: "corporativo",
     nav: "Agencias",
+    seoTitle: "Panel de reseñas y QR para agencias",
     glifo: "capas",
     resumen: "Gestionás FlashTag para varias marcas.",
     claves: ["Las fichas de todos tus clientes", "Informes por cliente", "Píxeles por cuenta"],

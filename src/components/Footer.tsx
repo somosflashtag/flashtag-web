@@ -54,10 +54,10 @@ export async function Footer() {
 
           {columnasFooter.map((col) => (
             <div key={col.titulo}>
-              <h2 className="flex items-center gap-2 text-[13px] font-bold uppercase tracking-[0.08em] text-gold">
+              <p className="flex items-center gap-2 text-[13px] font-bold uppercase tracking-[0.08em] text-gold">
                 <Glifo id={col.glifo} size={18} className="shrink-0" />
                 {col.titulo}
-              </h2>
+              </p>
               <ul className="mt-2 md:mt-4 md:space-y-2.5">
                 {col.links.map((link) => (
                   <li key={link.href}>

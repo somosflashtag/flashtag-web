@@ -97,6 +97,7 @@ const base: Omit<Feature, "bajada">[] = [
     slug: "qr-dinamicos",
     nombre: "QR dinámicos",
     corto: "Un QR para lo que necesites hoy",
+    seoTitle: "QR dinámicos editables con métricas de escaneo",
     seoDescription:
       "Creá un QR y cambiá su destino cuando quieras desde el celular: una promo, un menú, un formulario. Con métricas de cada escaneo. Gratis en el plan Free.",
     titular: "Creá un QR que apunta a lo que vos decidas",
@@ -177,6 +178,7 @@ const base: Omit<Feature, "bajada">[] = [
     slug: "resenas-ia",
     nombre: "Reseñas con IA",
     corto: "Respuestas automáticas con la voz de tu marca",
+    seoTitle: "Responder reseñas de Google con IA, automático",
     seoDescription:
       "Conectá tu Google Business y FlashTag responde cada reseña con la voz de tu marca. Vos definís el tono y aprobás antes de publicar. Desde el plan Starter.",
     titular: "Tus reseñas de Google, respondidas solas y con tu voz",
@@ -382,7 +384,7 @@ const base: Omit<Feature, "bajada">[] = [
     slug: "posicion-en-maps",
     nombre: "Posición en Maps",
     corto: "En qué puesto salís, cuadra por cuadra",
-    seoTitle: "Posición en Google Maps: medí en qué puesto aparece tu local",
+    seoTitle: "Posición en Google Maps: medí tu puesto",
     seoDescription:
       "Elegí una búsqueda y mirá en qué puesto aparece tu local en Google Maps desde cada punto del barrio, y quién te gana. Desde el plan Starter.",
     titular: "Mirá en qué puesto aparece tu local en Maps, cuadra por cuadra",
@@ -424,7 +426,7 @@ const base: Omit<Feature, "bajada">[] = [
     slug: "ficha-de-google",
     nombre: "Ficha de Google",
     corto: "Tu ficha al día y protegida, sin entrar a Google",
-    seoTitle: "Ficha de Google Business: gestionala y protegela desde FlashTag",
+    seoTitle: "Ficha de Google Business: gestión y protección",
     seoDescription:
       "Editá horarios, feriados, fotos y publicaciones de tu ficha de Google desde FlashTag. Con auditoría sobre 100 y protección ante cambios de terceros.",
     titular: "Tu ficha de Google al día y protegida, sin entrar a Google",

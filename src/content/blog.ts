@@ -39,7 +39,7 @@ export const articulos: Articulo[] = [
     categoria: "Reseñas con IA",
     titulo: "Guía completa: respondé las reseñas de Google con IA en minutos",
     bajada:
-      "El 90% de los consumidores lee reseñas antes de visitar un local. Acá te mostramos cómo FlashTag te ayuda a responder cada una con tono profesional y personalizado, automáticamente.",
+      "Quien no te conoce mira tus reseñas antes de visitar tu local. Acá te mostramos cómo FlashTag te ayuda a responder cada una con tono profesional y personalizado, automáticamente.",
     fecha: "2026-04-03",
     minutos: 7,
     cuerpo: "responder-resenas-google-con-ia",

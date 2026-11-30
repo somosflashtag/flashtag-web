@@ -50,7 +50,7 @@ import { faqSchema, pageMeta } from "@/lib/seo";
 import { cn } from "@/lib/cn";
 
 export const metadata = pageMeta({
-  title: "FlashTag — Carteles con QR y NFC, reseñas con IA y fidelidad para tu local",
+  title: "Carteles QR y NFC con reseñas IA para tu local — FlashTag",
   description:
     "Carteles con QR y NFC conectados a una app: reseñas de Google respondidas con IA, contactos, club de fidelidad en la Wallet y métricas. Probala gratis.",
   path: "/",
@@ -147,13 +147,16 @@ export default async function Home() {
         <Confeti piezas={confetiHero} />
         <Container className="relative z-10">
           <div className="mx-auto max-w-[760px] pt-[104px] text-center md:pt-[136px] xl:pt-[148px]">
-            <h1 className="font-display text-[clamp(1.75rem,0.75rem+4.6vw,4.5rem)] font-bold leading-[1.04] tracking-[-0.045em]">
-              <span className="sr-only">{hero.accesible}</span>
-              <span aria-hidden="true" className="ft-llega block">
-                {hero.titular}
-              </span>
+            {/* El h1 trae solo la oración completa; el titular que rota es visual y va aparte,
+                así buscadores y lectores no leen las seis frases pegadas. */}
+            <h1 className="sr-only">{hero.accesible}</h1>
+            <div
+              aria-hidden="true"
+              className="font-display text-[clamp(1.75rem,0.75rem+4.6vw,4.5rem)] font-bold leading-[1.04] tracking-[-0.045em]"
+            >
+              <span className="ft-llega block">{hero.titular}</span>
               <FraseRota frases={hero.frases} />
-            </h1>
+            </div>
             <p
               className="ft-llega t-lead mx-auto mt-5 max-w-[46ch] text-paper/80 md:mt-7"
               style={{ animationDelay: "120ms" }}
@@ -293,7 +296,7 @@ export default async function Home() {
                       <Glifo id={p.glifo} size={22} />
                     </span>
                     <h3 className="mt-3.5 font-display text-[1.5rem] font-bold leading-[1.08] tracking-[-0.035em]">
-                      <span className="mr-2 text-[13px] font-semibold tracking-normal text-gold tnum">0{i + 1}</span>
+                      <span aria-hidden="true" className="mr-2 text-[13px] font-semibold tracking-normal text-gold tnum">0{i + 1}</span>
                       {p.titulo}
                     </h3>
                     <div className="paso-texto">
@@ -364,9 +367,16 @@ export default async function Home() {
                       <Image src={d.foto.src} alt={copia === 0 ? d.foto.alt : ""} fill sizes="360px" className="object-cover" />
                       <span aria-hidden="true" className="velo absolute inset-0" />
                       <span className="vidrio absolute left-5 top-5 rounded-full px-3.5 py-1.5 text-[13px] font-bold">{d.etiqueta}</span>
-                      <h3 className="relative font-display text-[1.5rem] font-semibold leading-[1.12] tracking-[-0.035em] text-paper/80 md:text-[1.625rem]">
-                        {d.dolor} <b className="font-bold text-paper">{d.remate}</b>
-                      </h3>
+                      {/* La segunda copia es solo el loop visual: no suma headings repetidos. */}
+                      {copia === 0 ? (
+                        <h3 className="relative font-display text-[1.5rem] font-semibold leading-[1.12] tracking-[-0.035em] text-paper/80 md:text-[1.625rem]">
+                          {d.dolor} <b className="font-bold text-paper">{d.remate}</b>
+                        </h3>
+                      ) : (
+                        <p className="relative font-display text-[1.5rem] font-semibold leading-[1.12] tracking-[-0.035em] text-paper/80 md:text-[1.625rem]">
+                          {d.dolor} <b className="font-bold text-paper">{d.remate}</b>
+                        </p>
+                      )}
                       <div className="dolor-solucion relative">
                         <div>
                           <p className="flex gap-2 pt-3 text-[15px] leading-snug text-paper">

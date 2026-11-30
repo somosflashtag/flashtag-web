@@ -11,9 +11,9 @@ import { pageMeta } from "@/lib/seo";
 import { cta } from "@/lib/site";
 
 export const metadata = pageMeta({
-  title: "Cursos",
+  title: "Cursos de marketing digital para comercios",
   description:
-    "Cursos prácticos de marketing digital para dueños de comercios argentinos. Sin tecnicismos, con resultados concretos.",
+    "Cursos prácticos de marketing digital para dueños de comercios argentinos. Sin tecnicismos, con pasos concretos para aplicar en tu negocio.",
   path: "/cursos",
 });
 

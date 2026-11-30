@@ -11,9 +11,9 @@ import { pageMeta } from "@/lib/seo";
 import { site } from "@/lib/site";
 
 export const metadata = pageMeta({
-  title: "Contacto",
+  title: "Contacto: ventas, soporte y demos",
   description:
-    "Hablá con el equipo de FlashTag: ventas, soporte, prensa o pedidos corporativos.",
+    "Hablá con el equipo de FlashTag: reservá una demo, consultá por ventas, pedí soporte o escribinos por pedidos corporativos y de prensa.",
   path: "/contacto",
 });
 
