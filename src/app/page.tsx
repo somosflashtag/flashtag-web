@@ -242,7 +242,8 @@ export default async function Home() {
             style={{ "--viaje": "-140px" } as React.CSSProperties}
           >
             <div className="foto-b relative size-full overflow-hidden shadow-[var(--shadow-device)]">
-              <Image src={hero.fotos[1].src} alt={hero.fotos[1].alt} fill priority sizes="(min-width: 1280px) 320px, 45vw" className="object-cover" />
+              {/* Una sola imagen con prioridad (la primera, que es el LCP): dos compiten por la red. */}
+              <Image src={hero.fotos[1].src} alt={hero.fotos[1].alt} fill loading="eager" sizes="(min-width: 1280px) 320px, 45vw" className="object-cover" />
             </div>
             <Aviso item={actividad[1]} className="-left-4 top-[12%] -rotate-[7deg] [animation-delay:-2.5s] xl:-left-16" />
           </figure>

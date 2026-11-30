@@ -18,6 +18,8 @@ export type Articulo = {
   seoTitle?: string;
   bajada: string;
   fecha: string; // ISO
+  /** Última actualización real del texto (ISO). Sin esto vale `fecha`. */
+  actualizado?: string;
   minutos: number;
   /** Nombre del .md en content/articulos/. Sin esto no se publica. */
   cuerpo: string | null;
@@ -45,6 +47,7 @@ export const articulos: Articulo[] = [
     bajada:
       "Un QR estático es un link que no podés cambiar. Un QR dinámico es una herramienta de marketing. Te explicamos la diferencia y cómo sacarle provecho desde el primer día.",
     fecha: "2026-04-10",
+    actualizado: "2026-11-30",
     minutos: 5,
     cuerpo: "qr-dinamicos-para-vender-mas",
   },
@@ -56,6 +59,7 @@ export const articulos: Articulo[] = [
     bajada:
       "Quien no te conoce mira tus reseñas antes de visitar tu local. Acá te mostramos cómo FlashTag te ayuda a responder cada una con tono profesional y personalizado, automáticamente.",
     fecha: "2026-04-03",
+    actualizado: "2026-11-30",
     minutos: 7,
     cuerpo: "responder-resenas-google-con-ia",
   },

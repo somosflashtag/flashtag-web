@@ -104,8 +104,9 @@ Starter), Ficha de Google (`ficha_completa`, todos) y FlashCard
 (`flashcard_enabled`, todos) tienen página propia. **No se venden** hasta que
 se abran: los cobros con Mercado Pago (`mercadopago_integracion`, solo
 administradores) y «eliminar reseñas» (en la app es una pantalla de
-demostración). La carta digital se abrió solo para Evolution y todavía no
-tiene página.
+demostración). La carta digital (`carta_digital`) está abierta desde Starter
+(confirmado por Tomás el 30/11/2026; coincide con `planes.ts`) y todavía no
+tiene página propia: falta la maqueta de su pantalla en `mocks.tsx`.
 
 **El mapa de comercios** (`components/MapaComercios.tsx`) es un iframe de la
 app (`my.flashtag.tech/mapa?embed=1`): los puntos y las cifras salen de allá y
