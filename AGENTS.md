@@ -105,8 +105,10 @@ Starter), Ficha de Google (`ficha_completa`, todos) y FlashCard
 se abran: los cobros con Mercado Pago (`mercadopago_integracion`, solo
 administradores) y «eliminar reseñas» (en la app es una pantalla de
 demostración). La carta digital (`carta_digital`) está abierta desde Starter
-(confirmado por Tomás el 30/11/2026; coincide con `planes.ts`) y todavía no
-tiene página propia: falta la maqueta de su pantalla en `mocks.tsx`.
+(confirmado por Tomás el 30/11/2026; coincide con `planes.ts`) y tiene página
+en `/producto/carta-digital`, con maqueta `carta` en `mocks.tsx`: muestra lo
+que ve el cliente al escanear (secciones, platos y precios), sin prometer
+funciones que no estén confirmadas.
 
 **El mapa de comercios** (`components/MapaComercios.tsx`) es un iframe de la
 app (`my.flashtag.tech/mapa?embed=1`): los puntos y las cifras salen de allá y
@@ -206,6 +208,10 @@ terminación es la home (`src/app/page.tsx`).
 
 ## Pendientes
 
+- [ ] Fotos ilustrativas para `/para/automotriz` y `/para/hoteleria`
+      (`fotos.ts` + `rubrosIntro.fotos`): hoy salen sin foto
+- [ ] Validar la maqueta `carta` de `mocks.tsx` contra la carta digital real
+      de la app (secciones, platos, precios)
 - [ ] `site.proof.locales` — número real de comercios
 - [ ] Cobros con Mercado Pago: volver a sumarlos al sitio (pilar de FlashCard
       en `home.ts`, setup de retail en `rubros.ts`, `fidelidad.ts`) cuando el

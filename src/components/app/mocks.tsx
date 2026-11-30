@@ -22,7 +22,8 @@ export type MockId =
   | "metricas"
   | "fidelidad"
   | "ruleta"
-  | "pixeles";
+  | "pixeles"
+  | "carta";
 
 /* ---------- piezas comunes ---------- */
 
@@ -751,6 +752,76 @@ export function MockPixeles() {
   );
 }
 
+/* ---------- 9. Carta digital: lo que ve el cliente al escanear ---------- */
+
+export function MockCarta() {
+  const secciones = [
+    {
+      titulo: "Cafetería",
+      platos: [
+        { nombre: "Café con leche", precio: "$ 3.200" },
+        { nombre: "Flat white", precio: "$ 3.800" },
+      ],
+    },
+    {
+      titulo: "Pastelería",
+      platos: [
+        { nombre: "Medialunas (x2)", precio: "$ 2.400" },
+        { nombre: "Budín de limón", precio: "$ 2.900" },
+      ],
+    },
+    {
+      titulo: "Plato del día",
+      platos: [{ nombre: "Tarta de verduras y ensalada", precio: "$ 9.500", nuevo: true }],
+    },
+  ];
+  return (
+    <div className="flex h-full flex-col bg-surface px-3 pb-3 pt-9">
+      <div className="flex flex-col items-center">
+        <span className="flex size-11 items-center justify-center rounded-full bg-ink text-[12px] font-bold text-paper">
+          CR
+        </span>
+        <p className="mt-1.5 text-[13px] font-semibold">Café Rivas</p>
+        <p className="text-[10px] text-muted">Carta · Mesa 4</p>
+      </div>
+      <div className="mt-2.5 flex justify-center gap-1.5">
+        {secciones.map((s, i) => (
+          <span
+            key={s.titulo}
+            className={cn(
+              "rounded-full px-2.5 py-1 text-[9px] font-semibold",
+              i === 0 ? "bg-brand text-white" : "border border-line bg-paper text-ink",
+            )}
+          >
+            {s.titulo}
+          </span>
+        ))}
+      </div>
+      <div className="mt-2.5 min-h-0 flex-1 space-y-2 overflow-hidden">
+        {secciones.map((s) => (
+          <Card key={s.titulo} className="p-2.5">
+            <Label>{s.titulo}</Label>
+            <ul className="mt-1.5 space-y-1.5">
+              {s.platos.map((p) => (
+                <li key={p.nombre} className="flex items-center justify-between gap-2 text-[11px]">
+                  <span className="flex items-center gap-1.5 font-medium">
+                    {p.nombre}
+                    {"nuevo" in p && p.nuevo && (
+                      <span className="rounded-full bg-gold px-1.5 py-px text-[8px] font-bold text-ink">HOY</span>
+                    )}
+                  </span>
+                  <span className="font-semibold tnum">{p.precio}</span>
+                </li>
+              ))}
+            </ul>
+          </Card>
+        ))}
+      </div>
+      <p className="pt-2 text-center text-[9px] text-muted">Platos y precios editados desde la app · sin reimprimir</p>
+    </div>
+  );
+}
+
 /* ---------- índice ---------- */
 
 export const mocks: Record<MockId, () => React.JSX.Element> = {
@@ -762,6 +833,7 @@ export const mocks: Record<MockId, () => React.JSX.Element> = {
   fidelidad: MockFidelidad,
   ruleta: MockRuleta,
   pixeles: MockPixeles,
+  carta: MockCarta,
 };
 
 export function Mock({ id }: { id: MockId }) {
