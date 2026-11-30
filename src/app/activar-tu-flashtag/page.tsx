@@ -32,7 +32,7 @@ export default function ActivarPage() {
 
   return (
     <Pagina>
-      <JsonLd id="ld-faq-activar" data={faqSchema(dudas)} />
+      <JsonLd id="ld-faq-activar" data={faqSchema(dudas, "/activar-tu-flashtag")} />
 
       {/* ── HERO: el formulario del código, antes que nada ───── */}
       <HeroPagina

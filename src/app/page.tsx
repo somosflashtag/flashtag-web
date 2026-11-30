@@ -123,9 +123,9 @@ export default async function Home() {
   return (
     <Pagina>
       <div aria-hidden="true" className="ft-progreso fixed inset-x-0 top-0 z-[60] h-[3px] origin-left bg-gold" />
-      <JsonLd id="ld-software" data={softwareSchema(promo, { featureList: features.map((f) => f.nombre) })} />
+      <JsonLd id="ld-software" data={softwareSchema(promo)} />
       <JsonLd id="ld-pagina" data={homeSchema} />
-      <JsonLd id="ld-faq-home" data={faqSchema(faqsHome)} />
+      <JsonLd id="ld-faq-home" data={faqSchema(faqsHome, "/")} />
 
       {/* ── HERO ─────────────────────────────────────────────── */}
       <section data-hero data-tono="noche" className="noche-hero grano relative overflow-hidden rounded-b-[2rem] md:rounded-b-[3rem]">

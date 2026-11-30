@@ -132,7 +132,7 @@ export default async function ProductoPage({
 
       {f.faqs && (
         <>
-          <JsonLd id="ld-faq-producto" data={faqSchema(f.faqs)} />
+          <JsonLd id="ld-faq-producto" data={faqSchema(f.faqs, `/producto/${f.slug}`)} />
           <Seccion tono="lila" id="preguntas" ariaLabelledby="faq-titulo">
             <Titulo
               id="faq-titulo"
