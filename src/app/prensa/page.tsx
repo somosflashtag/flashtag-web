@@ -100,13 +100,13 @@ export default function PrensaPage() {
               .
             </p>
             <p data-reveal="blur" className="t-lead measure mt-4 text-muted">
-              Fundada en 2024 en Buenos Aires, hoy vende carteles, tarjetas y stickers por e-commerce y opera su propia
+              Fundada en {site.proof.fundacion} en Buenos Aires, hoy vende carteles, tarjetas y stickers por e-commerce y opera su propia
               aplicación.
             </p>
             <dl data-reveal className="mt-8 flex flex-wrap gap-4">
               <div className="dato-brand rounded-[1.5rem] px-6 py-5 text-paper">
                 <dt className="text-sm text-paper/85">Fundación</dt>
-                <dd className="mt-1 font-display text-[2rem] font-bold leading-none tracking-[-0.04em] tnum">2024</dd>
+                <dd className="mt-1 font-display text-[2rem] font-bold leading-none tracking-[-0.04em] tnum">{site.proof.fundacion}</dd>
               </div>
               <div className="dato-teal rounded-[1.5rem] px-6 py-5 text-paper">
                 <dt className="text-sm text-paper/85">Sede</dt>

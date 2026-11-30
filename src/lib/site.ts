@@ -51,8 +51,13 @@ export const site = {
    * Es preferible no mostrar nada a mostrar tres números distintos.
    */
   proof: {
-    locales: null as number | null,
-    fundacion: null as number | null,
+    /**
+     * Comercios con carteles FlashTag: "más de 3.000" (Tomás, 30/11/2026).
+     * Se ven en el mapa de comercios (/casos#mapa), que sale de la app.
+     * Se muestra como piso ("3.000+"), nunca como número exacto.
+     */
+    locales: 3000 as number | null,
+    fundacion: 2024 as number | null,
   },
 } as const;
 

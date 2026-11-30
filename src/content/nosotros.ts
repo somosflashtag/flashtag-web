@@ -3,8 +3,9 @@
  *
  * ⚠️ Los contadores de la home ("más de 1.000 locales") y de esta página
  * ("1.500+ comercios activos") se contradecían en el sitio viejo. Acá hay un
- * solo número y vive en `site.proof.locales` (hoy `null`, así que no se
- * muestra ninguno). No agregar cifras sueltas a este archivo.
+ * solo número y vive en `site.proof.locales` (3.000, confirmado el
+ * 30/11/2026). No agregar cifras sueltas a este archivo: el 300 de
+ * `historia` es el hito de 2024, no el número de hoy.
  */
 
 export const mision = {

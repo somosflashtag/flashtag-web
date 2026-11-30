@@ -57,6 +57,7 @@ export const organizationSchema = {
   url: `${site.domain}/`,
   logo: `${site.domain}/marca/logo-flashtag.svg`,
   description: site.description,
+  ...(site.proof.fundacion !== null && { foundingDate: String(site.proof.fundacion) }),
   address: {
     "@type": "PostalAddress",
     addressLocality: "Buenos Aires",
