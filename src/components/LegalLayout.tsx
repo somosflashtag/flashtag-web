@@ -18,7 +18,12 @@ export function LegalLayout({ doc, path }: { doc: DocLegal; path: "/terminos" | 
         compacto
         confeti={false}
         migas={[{ label: "Inicio", href: "/" }, { label: "Legal" }]}
-        pagina={{ path, nombre: doc.titulo, ...(doc.vigenciaISO && { datePublished: doc.vigenciaISO }) }}
+        /* "Vigente desde" es la fecha de la versión actual: publicada y modificada a la vez. */
+        pagina={{
+          path,
+          nombre: doc.titulo,
+          ...(doc.vigenciaISO && { datePublished: doc.vigenciaISO, dateModified: doc.vigenciaISO }),
+        }}
         etiqueta="Legal"
         glifo="escudo"
         titulo={doc.titulo}
