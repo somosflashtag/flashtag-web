@@ -104,10 +104,22 @@ function VisualHero({ r }: { r: PaginaRubro }) {
             </Viaja>
           </div>
         )}
+        {!foto && (
+          <Glifo
+            id={r.glifo}
+            size={300}
+            className="pointer-events-none absolute -left-6 top-0 -rotate-12 text-paper/10"
+          />
+        )}
         {Telefono && (
           <div
             aria-hidden="true"
-            className="absolute bottom-0 right-0 origin-bottom-right rotate-[4deg] scale-[0.66] text-ink sm:scale-[0.8] lg:scale-[0.72] xl:scale-[0.8]"
+            className={cn(
+              "absolute bottom-0 text-ink",
+              foto
+                ? "right-0 origin-bottom-right rotate-[4deg] scale-[0.66] sm:scale-[0.8] lg:scale-[0.72] xl:scale-[0.8]"
+                : "left-1/2 -translate-x-1/2 origin-bottom rotate-[2deg] scale-[0.78] sm:scale-[0.9]",
+            )}
           >
             <Telefono />
           </div>

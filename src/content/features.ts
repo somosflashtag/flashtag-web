@@ -165,6 +165,67 @@ const base: Omit<Feature, "bajada">[] = [
     desde: "Free",
   },
   {
+    slug: "carta-digital",
+    nombre: "Carta digital y menú QR",
+    corto: "Tu menú en el celular de cada mesa",
+    seoTitle: "Carta digital y menú QR para tu restaurante",
+    seoDescription:
+      "Tu menú en un QR: el cliente escanea en la mesa y ve tu carta en el celular. Cambiás platos y precios desde la app, sin reimprimir. Desde el plan Starter.",
+    faqs: [
+      {
+        pregunta: "¿Qué es una carta digital con QR?",
+        respuesta:
+          "Es tu menú en el celular del cliente: escanea el QR de la mesa y ve tu carta al instante, sin descargar ninguna app.",
+      },
+      {
+        pregunta: "¿Puedo cambiar platos y precios sin reimprimir?",
+        respuesta:
+          "Sí. Los cambiás desde la app y el cambio se ve en todas las mesas. El QR impreso sigue siendo el mismo.",
+      },
+      {
+        pregunta: "¿Sirve solo para restaurantes?",
+        respuesta:
+          "No. Sirve para cualquier local con un menú o una lista de precios: cafés, bares, heladerías, panaderías o el restaurante de un hotel.",
+      },
+      {
+        pregunta: "¿Desde qué plan está incluida?",
+        respuesta: "Desde el plan Starter. El plan Free no la incluye.",
+      },
+    ],
+    titular: "Tu carta, en el celular de cada mesa",
+    destacado: "de cada mesa",
+    entrada:
+      "Tu cliente escanea el QR de la mesa y ve tu carta al instante, sin descargar nada. Vos cambiás platos y precios desde la app, y el cambio se ve en todas las mesas.",
+    ampliacion:
+      "Como el QR no cambia, no reimprimís nada cuando sube un precio o sale el plato del día. Y como es un QR de FlashTag, cada escaneo queda medido en tus métricas.",
+    analogia: "Es la carta de siempre, pero no la volvés a imprimir nunca más.",
+    casos: [
+      "Subir precios sin reimprimir la carta",
+      "El plato del día, cargado a la mañana",
+      "La misma carta en las mesas y en tu Link Page",
+      "Saber a qué hora se abre más la carta",
+    ],
+    pasos: [
+      {
+        titulo: "Cargás tu carta",
+        texto: "Tus platos y tus precios, desde la app. Sin diseñador ni imprenta.",
+      },
+      {
+        titulo: "La conectás al QR de la mesa",
+        texto: "Un cartel o un sticker de FlashTag en cada mesa, o un QR dinámico donde lo necesites.",
+      },
+      {
+        titulo: "La cambiás cuando quieras",
+        texto: "Un precio nuevo o un plato del día: lo cambiás y ya se ve en todas las mesas.",
+      },
+    ],
+    mock: "carta",
+    glifo: "menu",
+    foto: "restaurante",
+    planes: ["carta digital"],
+    desde: "Starter",
+  },
+  {
     slug: "link-pages",
     nombre: "Link Pages",
     corto: "Tu minisitio con métricas por botón",

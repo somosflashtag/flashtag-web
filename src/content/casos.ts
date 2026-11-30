@@ -22,7 +22,7 @@
  * sacaron están descriptas en `medicion` de cada caso.
  */
 
-export type Rubro = "gastronomia" | "retail" | "servicios" | "corporativo";
+export type Rubro = "gastronomia" | "retail" | "servicios" | "automotriz" | "hoteleria" | "corporativo";
 
 export type Caso = {
   slug: string;
@@ -71,6 +71,8 @@ export const rubros: { id: Rubro; label: string }[] = [
   { id: "gastronomia", label: "Gastronomía" },
   { id: "retail", label: "Retail" },
   { id: "servicios", label: "Servicios" },
+  { id: "automotriz", label: "Automotriz" },
+  { id: "hoteleria", label: "Hotelería" },
   { id: "corporativo", label: "Corporativo" },
 ];
 
@@ -653,7 +655,7 @@ export const casos: Caso[] = [
     },
     negocio: "Fiat AutoDrive",
     ciudad: "Belgrano, CABA",
-    rubro: "corporativo",
+    rubro: "automotriz",
     uso: "Carteles en el salón, con la identidad visual de la marca",
     metrica: "946 reseñas · 4,3 ★",
     metricaVerificada: true,

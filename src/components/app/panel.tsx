@@ -810,8 +810,38 @@ function TelGastronomia() {
           <b className="text-[12px]">Te faltan 3 para tu café gratis</b>
         </div>
       </div>
-      <BotonLP>Ver el menú</BotonLP>
+      <BotonLP className="border-brand bg-brand text-paper">Ver la carta</BotonLP>
       <BotonLP>Dejanos tu reseña</BotonLP>
+    </TelefonoRubro>
+  );
+}
+
+function TelAutomotriz() {
+  return (
+    <TelefonoRubro>
+      <b className="font-display text-[15px]">Autos del Sur</b>
+      <p className="text-[11px] text-muted">Concesionario oficial · 0 km y usados</p>
+      <div className="mt-3.5 rounded-2xl bg-ink p-4 text-left text-paper">
+        <b className="text-[13px]">Martín · Asesor comercial</b>
+        <p className="mt-1 text-[11px] text-white/70">Guardá mi contacto y escribime cuando quieras</p>
+      </div>
+      <BotonLP className="border-brand bg-brand text-paper">Escribile a Martín por WhatsApp</BotonLP>
+      <BotonLP>Agendá un test drive</BotonLP>
+      <BotonLP>Contanos cómo fue la entrega</BotonLP>
+    </TelefonoRubro>
+  );
+}
+
+function TelHoteleria() {
+  return (
+    <TelefonoRubro>
+      <b className="font-display text-[15px]">Hotel Alameda</b>
+      <p className="text-[11px] text-muted">Bienvenido · Habitación 204</p>
+      <BotonLP className="border-brand bg-brand text-paper">Conectate al WiFi</BotonLP>
+      <BotonLP>Escribile a recepción</BotonLP>
+      <BotonLP>Ver la carta del restaurante</BotonLP>
+      <BotonLP>Dejanos tu reseña</BotonLP>
+      <Burbuja>¡Feliz cumple, Laura! Tenés un 15% en tu próxima estadía.</Burbuja>
     </TelefonoRubro>
   );
 }
@@ -864,4 +894,6 @@ export const telefonosRubro: Record<string, () => React.JSX.Element> = {
   retail: TelRetail,
   servicios: TelServicios,
   agencias: TelAgencias,
+  automotriz: TelAutomotriz,
+  hoteleria: TelHoteleria,
 };
