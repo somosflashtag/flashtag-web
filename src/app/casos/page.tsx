@@ -4,12 +4,13 @@ import { HeroPagina } from "@/components/ui/HeroPagina";
 import { Pagina } from "@/components/ui/Pagina";
 import { Seccion } from "@/components/ui/Seccion";
 import { Titulo } from "@/components/ui/Titulo";
+import { JsonLd } from "@/components/JsonLd";
 import { MapaComercios } from "@/components/MapaComercios";
 import { CasosFiltro } from "@/components/home/CasosFiltro";
-import { casosPublicables, rubros } from "@/content/casos";
+import { casosConDetalle, casosPublicables, rubros } from "@/content/casos";
 import { mapaAbierto } from "@/lib/mapa";
 import { pageMeta } from "@/lib/seo";
-import { cta } from "@/lib/site";
+import { cta, site } from "@/lib/site";
 
 export const metadata = pageMeta({
   title: "Casos de comercios argentinos con QR y reseñas",
@@ -17,6 +18,31 @@ export const metadata = pageMeta({
     "Comercios argentinos que usan FlashTag para sumar reseñas y contactos: qué hicieron, con qué herramienta y qué resultado tuvieron. Mirá los casos.",
   path: "/casos",
 });
+
+/** "a, b y c" */
+const enumerar = (items: string[]) =>
+  items.length > 1 ? `${items.slice(0, -1).join(", ")} y ${items[items.length - 1]}` : items.join("");
+
+/**
+ * La respuesta corta a "¿quién usa FlashTag y para qué?": cuántos casos hay
+ * publicados y de qué rubros, contados desde casos.ts. Es la cantidad de casos
+ * con permiso, no la de comercios que usan FlashTag (eso es site.proof).
+ */
+const rubrosConCasos = rubros.filter((r) => casosPublicables.some((c) => c.rubro === r.id)).map((r) => r.label.toLowerCase());
+const resumenCasos = `${casosPublicables.length} comercios y empresas argentinas (${enumerar(rubrosConCasos)}) cuentan qué hicieron con FlashTag y qué resultado tuvieron. Elegí un rubro y mirá los casos más cercanos al tuyo.`;
+
+/** Los casos con página propia, como lista: así los buscadores ven la colección entera. */
+const listaCasos = {
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  name: "Casos de comercios que usan FlashTag",
+  itemListElement: casosConDetalle.map((c, i) => ({
+    "@type": "ListItem",
+    position: i + 1,
+    name: c.negocio,
+    url: `${site.domain}/casos/${c.slug}`,
+  })),
+};
 
 export default async function CasosPage() {
   const hay = casosPublicables.length > 0;
@@ -44,7 +70,8 @@ export default async function CasosPage() {
       <Seccion>
         {hay ? (
           <>
-            <Titulo titulo="Qué hicieron y qué les dio" bajada="Elegí un rubro y mirá los casos más cercanos al tuyo." />
+            <JsonLd id="ld-casos" data={listaCasos} />
+            <Titulo titulo="Qué hicieron y qué les dio" bajada={resumenCasos} />
             <CasosFiltro casos={casosPublicables} rubros={rubros} limite={casosPublicables.length} columnas={3} />
           </>
         ) : (
