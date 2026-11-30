@@ -26,9 +26,8 @@ import { pantallasPilares, telefonosRubro } from "@/components/app/panel";
 import { casosConDetalle, rubros as rubrosCasos } from "@/content/casos";
 import { features } from "@/content/features";
 import { faqs } from "@/content/faq";
-import { planes } from "@/content/planes";
 import { precioARS, productos, tienda } from "@/content/productos";
-import { promoVigente } from "@/content/promos";
+import { promoVigente, type Promo } from "@/content/promos";
 import { paginasRubro } from "@/content/rubros";
 import {
   actividad,
@@ -46,7 +45,7 @@ import {
 } from "@/content/home";
 import { cta, site } from "@/lib/site";
 import { mapaAbierto } from "@/lib/mapa";
-import { faqSchema, pageMeta } from "@/lib/seo";
+import { faqSchema, ofertasPlanes, pageMeta } from "@/lib/seo";
 import { cn } from "@/lib/cn";
 
 export const metadata = pageMeta({
@@ -58,23 +57,19 @@ export const metadata = pageMeta({
 
 const faqsHome = faqs.filter((f) => f.mostrarEn.includes("home"));
 
-const softwareSchema = {
-  "@context": "https://schema.org",
-  "@type": "SoftwareApplication",
-  name: "FlashTag",
-  applicationCategory: "BusinessApplication",
-  operatingSystem: "Web",
-  url: site.urls.app,
-  publisher: { "@id": `${site.domain}/#organization` },
-  featureList: features.map((f) => f.nombre),
-  offers: planes.map((p) => ({
-    "@type": "Offer",
-    name: p.nombre,
-    price: String(p.precioMensual),
-    priceCurrency: "USD",
-    description: p.paraQuien,
-  })),
-};
+function softwareSchema(promo: Promo | null) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    name: "FlashTag",
+    applicationCategory: "BusinessApplication",
+    operatingSystem: "Web",
+    url: site.urls.app,
+    publisher: { "@id": `${site.domain}/#organization` },
+    featureList: features.map((f) => f.nombre),
+    offers: ofertasPlanes(promo),
+  };
+}
 
 /** "Desde qué plan" de cada funcionalidad con página propia. */
 const desde: Desde = Object.fromEntries(
@@ -139,7 +134,7 @@ export default async function Home() {
   return (
     <Pagina>
       <div aria-hidden="true" className="ft-progreso fixed inset-x-0 top-0 z-[60] h-[3px] origin-left bg-gold" />
-      <JsonLd id="ld-software" data={softwareSchema} />
+      <JsonLd id="ld-software" data={softwareSchema(promo)} />
       <JsonLd id="ld-faq-home" data={faqSchema(faqsHome)} />
 
       {/* ── HERO ─────────────────────────────────────────────── */}
@@ -336,6 +331,11 @@ export default async function Home() {
               </li>
             ))}
           </ul>
+          <p className="mt-8 text-center">
+            <Link href="/como-funciona" className="t-caption font-semibold text-brand underline underline-offset-4">
+              Ver cómo funciona, paso a paso
+            </Link>
+          </p>
         </Container>
       </section>
 

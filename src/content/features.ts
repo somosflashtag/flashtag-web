@@ -247,7 +247,8 @@ const base: Omit<Feature, "bajada">[] = [
       },
       {
         pregunta: "¿La Link Page tiene costo?",
-        respuesta: "Está incluida desde el plan Free.",
+        respuesta:
+          "No. La Link Page está incluida en el plan Free, que es gratis para siempre: creás tu cuenta y la armás sin tarjeta. Los planes pagos suman más Link Pages por cuenta.",
       },
     ],
     seoDescription:
@@ -306,7 +307,8 @@ const base: Omit<Feature, "bajada">[] = [
       },
       {
         pregunta: "¿Desde qué plan puedo usar Reseñas con IA?",
-        respuesta: "Desde el plan Starter. El plan Free no la incluye.",
+        respuesta:
+          "Desde el plan Starter. El plan Free no la incluye. Para usarla conectás tu cuenta de Google Business, y cada plan pago trae un cupo mensual de reseñas respondidas con IA que podés ver en Precios.",
       },
     ],
     seoDescription:
@@ -363,11 +365,13 @@ const base: Omit<Feature, "bajada">[] = [
       },
       {
         pregunta: "¿Puedo exportar los datos?",
-        respuesta: "Sí, desde el plan Starter podés exportar las métricas a CSV.",
+        respuesta:
+          "Sí. Desde el plan Starter exportás las métricas a CSV y las abrís en Excel o Google Sheets para cruzarlas con tus ventas. En el plan Free las ves en el panel, sin exportación.",
       },
       {
         pregunta: "¿Desde qué plan puedo ver las métricas?",
-        respuesta: "Están disponibles desde el plan Free.",
+        respuesta:
+          "Desde el plan Free, que es gratis: ves los escaneos y los clics de tus QR. Los planes pagos suman las métricas avanzadas de Google Business y la exportación a CSV.",
       },
     ],
     titular: "Métricas de cómo tus clientes interactúan con tu negocio",
@@ -425,7 +429,8 @@ const base: Omit<Feature, "bajada">[] = [
       },
       {
         pregunta: "¿Desde qué plan está incluido?",
-        respuesta: "Desde el plan Starter.",
+        respuesta:
+          "Desde el plan Starter; el plan Free no lo incluye. Cada plan pago tiene un tope de miembros activos que crece con el plan: el detalle está en la página de Precios.",
       },
     ],
     seoDescription:
