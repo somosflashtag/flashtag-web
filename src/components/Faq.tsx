@@ -15,7 +15,7 @@ export function Faq({
   inicial,
   variante = "lista",
 }: {
-  items: FaqItem[];
+  items: Pick<FaqItem, "pregunta" | "respuesta">[];
   inicial?: number;
   variante?: "lista" | "tarjetas";
 }) {

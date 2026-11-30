@@ -43,7 +43,7 @@ export function Contador({ valor }: { valor: string }) {
 
   if (!m) return <>{valor}</>;
   return (
-    <span ref={ref} aria-label={valor}>
+    <span ref={ref} role="img" aria-label={valor}>
       <span aria-hidden="true">
         {n ?? final}
         {resto}

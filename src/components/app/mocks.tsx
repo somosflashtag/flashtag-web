@@ -47,7 +47,7 @@ function Card({
 
 function Stars({ n = 5, size = 10 }: { n?: number; size?: number }) {
   return (
-    <span className="flex gap-0.5" aria-label={`${n} estrellas`}>
+    <span className="flex gap-0.5" role="img" aria-label={`${n} estrellas`}>
       {Array.from({ length: 5 }).map((_, i) => (
         <svg
           key={i}

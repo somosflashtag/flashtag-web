@@ -43,7 +43,20 @@ Cada escaneo de un QR dinámico en FlashTag queda registrado en tus [métricas](
 
 Estos datos te permiten saber qué campañas funcionan, en qué horario hay más flujo en tu local y cómo optimizar la ubicación de los carteles.
 
-## 4. Cómo empezar hoy, sin complicaciones
+## 4. Errores que hacen que nadie escanee
+
+Un QR bien configurado no sirve si el cliente no lo escanea. Estos son los tropiezos más comunes en un local:
+
+- **No decir para qué es.** Un cuadrado de puntos sin una frase al lado es un acertijo. Poné una acción clara: "Escaneá y dejá tu reseña", "Escaneá y mirá el menú", "Escaneá y pedí tu turno".
+- **Ponerlo donde nadie lo ve o no puede apuntar.** Detrás de un vaso, a la altura del piso o en una vidriera con reflejos. Probalo vos mismo, parado como un cliente y con el celular en la mano.
+- **Hacerlo demasiado chico.** Si hay que acercarse a medio metro para que enfoque, la mayoría no lo intenta. Pensá el tamaño según la distancia a la que se va a escanear.
+- **Mandar a una página que no se ve bien en el celular.** El cliente escanea desde el teléfono: si el destino tarda en cargar o hay que hacer zoom para leer, se va. Revisá el destino siempre desde el celular.
+- **Dejar un destino viejo.** Una promo vencida o un menú de la temporada pasada le dice al cliente que nadie está atento. Con un QR dinámico lo cambiás en segundos; el error es no acordarte de hacerlo.
+- **No probarlo después de imprimir.** Antes de colgar cualquier cartel, escanealo con un par de celulares distintos, de iOS y de Android.
+
+Un buen hábito: una vez por semana, escaneá tus propios carteles como si fueras un cliente. Si algo falla, lo corregís antes de que lo note alguien más.
+
+## 5. Cómo empezar hoy, sin complicaciones
 
 El proceso es más simple de lo que imaginás:
 

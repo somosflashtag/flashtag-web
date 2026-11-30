@@ -27,6 +27,17 @@ export type Articulo = {
 
 export const articulos: Articulo[] = [
   {
+    slug: "como-conseguir-mas-resenas-en-google",
+    categoria: "Reseñas",
+    titulo: "Cómo conseguir más reseñas en Google para tu negocio",
+    seoTitle: "Cómo conseguir más reseñas en Google",
+    bajada:
+      "Más reseñas no vienen de pedirlas con más insistencia, sino de hacerlo fácil y en el momento justo. Una guía práctica para locales: cuándo pedirlas, cómo y qué evitar.",
+    fecha: "2026-11-30",
+    minutos: 6,
+    cuerpo: "como-conseguir-mas-resenas-en-google",
+  },
+  {
     slug: "qr-dinamicos-para-vender-mas",
     categoria: "QR & Link Pages",
     titulo: "Cómo usar QR dinámicos para vender más en tu local",
