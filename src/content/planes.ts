@@ -197,3 +197,31 @@ const fmtARS = new Intl.NumberFormat("es-AR", {
   maximumFractionDigits: 0,
 });
 export const precioARS = (n: number) => fmtARS.format(n);
+
+/** Qué fila de features de cada plan corresponde a cada página de producto. */
+const filaPorFeature: Record<string, RegExp> = {
+  "qr-dinamicos": /QR dinámicos/,
+  "link-pages": /Link Pages?$/,
+  "resenas-ia": /reseñas con IA/i,
+  ruleta: /ruleta/i,
+  flashcard: /FlashCards?$/,
+  fidelidad: /Programa de fidelidad/,
+};
+
+/**
+ * Cuánto incluye cada plan de una función, en una frase, leído de las
+ * filas de arriba: "Free: hasta 3 QR dinámicos; Starter: hasta 20…". Es el
+ * dato concreto que buscan quien compara y los asistentes que citan. `null`
+ * si la función no tiene una fila con límite.
+ */
+export function porPlan(slug: string): string | null {
+  const re = filaPorFeature[slug];
+  if (!re) return null;
+  const partes = planes.flatMap((p) => {
+    const f = p.features.find((x) => re.test(x.label));
+    if (!f) return [];
+    const valor = !f.incluido ? "no incluido" : f.nota && /\d/.test(f.nota) ? `${f.label.toLowerCase()} (${f.nota})` : f.label.charAt(0).toLowerCase() + f.label.slice(1);
+    return [`${p.nombre}: ${valor}`];
+  });
+  return partes.length > 1 ? partes.join("; ") : null;
+}
