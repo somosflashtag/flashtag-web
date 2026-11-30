@@ -377,7 +377,7 @@ const base: Omit<Feature, "bajada">[] = [
     titular: "Métricas de cómo tus clientes interactúan con tu negocio",
     destacado: "con tu negocio",
     entrada:
-      "Cuántos escanean el cartel de Google, cuántos siguen tu Instagram, cuántos giran la ruleta y cuándo lo hacen. Todo en un panel en tiempo real que te dice qué está funcionando en tu local y qué conviene cambiar.",
+      "FlashTag te muestra cuántos escanean el cartel de Google, cuántos siguen tu Instagram, cuántos giran la ruleta y cuándo lo hacen. Todo en un panel en tiempo real que te dice qué está funcionando en tu local y qué conviene cambiar.",
     ampliacion:
       "Totales, únicos y visitas; día y hora en un mapa de calor; ciudad, dispositivo y qué producto lo generó.",
     casos: [
@@ -438,7 +438,7 @@ const base: Omit<Feature, "bajada">[] = [
     titular: "Tu programa de fidelidad, en la billetera del celular de tu cliente",
     destacado: "de tu cliente",
     entrada:
-      "Sellos, puntos, cashback, descuentos, cupones, membresías, gift cards o packs de sesiones: elegís la modalidad, le ponés tu logo y tu esquema de premios. Tu cliente no descarga ninguna app: escanea y la guarda en Apple Wallet o Google Wallet.",
+      "Con FlashTag armás sellos, puntos, cashback, descuentos, cupones, membresías, gift cards o packs de sesiones: elegís la modalidad, le ponés tu logo y tu esquema de premios. Tu cliente no descarga ninguna app: escanea y la guarda en Apple Wallet o Google Wallet.",
     ampliacion:
       "Con la tarjeta en su billetera, le mandás push gratis, lo saludás en su cumpleaños y lo premiás por traer amigos.",
     analogia:

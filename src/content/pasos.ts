@@ -57,7 +57,7 @@ export const pasosIntro = {
   titular: "Así de simple",
   destacado: "es empezar.",
   bajada:
-    "De elegir el modelo en la tienda a ver la interacción de tu cartel en la app, en menos de 48 horas.",
+    "De elegir tu cartel FlashTag en la tienda a ver su interacción en la app, en menos de 48 horas.",
 };
 
 /** La sección de las cuatro tarjetas. */

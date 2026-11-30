@@ -251,7 +251,14 @@ export function webPageSchema(p: PaginaSchema, conMigas: boolean) {
     isPartOf: { "@id": `${site.domain}/#website` },
     publisher: { "@id": ORGANIZACION_ID },
     ...(conMigas && { breadcrumb: { "@id": `${url}#migas` } }),
-    ...(p.about && { about: { "@id": p.about } }),
+    /* El producto se define en la home y /precios; donde solo se lo
+       referencia, va un nodo mínimo (sin precios) para que se resuelva acá. */
+    ...(p.about && {
+      about:
+        p.about === SOFTWARE_ID
+          ? { "@type": "SoftwareApplication", "@id": SOFTWARE_ID, name: site.name, url: site.urls.app, applicationCategory: "BusinessApplication" }
+          : { "@id": p.about },
+    }),
     ...(p.mainEntity && { mainEntity: typeof p.mainEntity === "string" ? { "@id": p.mainEntity } : p.mainEntity }),
     ...(p.datePublished && { datePublished: p.datePublished }),
     ...(p.dateModified && { dateModified: p.dateModified }),
