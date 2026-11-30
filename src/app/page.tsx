@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { Suspense } from "react";
+import { AlVer } from "@/components/ui/AlVer";
 import Link from "next/link";
 import { JsonLd } from "@/components/JsonLd";
 import { Button } from "@/components/ui/Button";
@@ -422,7 +423,9 @@ export default async function Home() {
             </p>
           </div>
           <div className="mt-8 md:mt-12" data-reveal="zoom">
-            <Jugar />
+            <AlVer reserva="min-h-[1010px] sm:min-h-[1039px] lg:min-h-[590px]">
+              <Jugar />
+            </AlVer>
           </div>
         </Container>
       </section>
@@ -451,7 +454,9 @@ export default async function Home() {
             bajada="Elegí tu rubro: te mostramos en qué puesto salís en 49 puntos alrededor de tu local, quién te gana en cada uno y qué hacer para subir."
           />
           <div data-reveal="zoom">
-            <SimuladorMaps />
+            <AlVer reserva="min-h-[2300px] md:min-h-[2580px] lg:min-h-[1450px] xl:min-h-[1483px]">
+              <SimuladorMaps />
+            </AlVer>
           </div>
           <div className="mt-6 flex flex-col items-center gap-2 text-center">
             <Button href={cta.primary.href} variant="primary" size="lg" arrow>
