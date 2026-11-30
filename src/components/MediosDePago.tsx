@@ -43,7 +43,7 @@ function Grupo({ titulo, children }: { titulo: React.ReactNode; children: React.
 function LogoPago({ src, alt, ancho, alto }: { src: string; alt: string; ancho: number; alto: number }) {
   return (
     // eslint-disable-next-line @next/next/no-img-element
-    <img loading="lazy" src={src} alt={alt} width={ancho} height={alto} style={{ height: alto }} className="w-auto" />
+    <img src={src} alt={alt} width={ancho} height={alto} loading="lazy" decoding="async" style={{ height: alto }} className="w-auto" />
   );
 }
 // Mercado Pago 1080×272.76 → 22px de alto son 87px. Stripe 1080×449.4 → 20px son 48px.

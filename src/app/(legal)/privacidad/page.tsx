@@ -10,5 +10,5 @@ export const metadata = pageMeta({
 });
 
 export default function PrivacidadPage() {
-  return <LegalLayout doc={leerLegal("privacidad")} />;
+  return <LegalLayout doc={leerLegal("privacidad")} path="/privacidad" />;
 }

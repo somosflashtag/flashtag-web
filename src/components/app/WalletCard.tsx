@@ -18,7 +18,7 @@ const paletas = {
 export function WalletCard({ t, className }: { t: TipoTarjeta["tarjeta"]; className?: string }) {
   const p = paletas[t.color];
   return (
-    <div className={cn("overflow-hidden rounded-2xl p-4 shadow-[var(--shadow-float)]", p.fondo, p.texto, className)}>
+    <div data-nosnippet="" className={cn("overflow-hidden rounded-2xl p-4 shadow-[var(--shadow-float)]", p.fondo, p.texto, className)}>
       <div className="flex items-start justify-between gap-3">
         <div className="flex items-center gap-2">
           <span className={cn("flex size-7 items-center justify-center rounded-full text-[11px] font-bold", p.franja)}>

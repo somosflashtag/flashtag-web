@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Button } from "@/components/ui/Button";
 import { Cierre } from "@/components/ui/Cierre";
 import { HeroPagina } from "@/components/ui/HeroPagina";
@@ -5,7 +6,7 @@ import { Pagina } from "@/components/ui/Pagina";
 import { Seccion } from "@/components/ui/Seccion";
 import { Titulo } from "@/components/ui/Titulo";
 import { kitPublicable, mencionesPublicables } from "@/content/prensa";
-import { pageMeta } from "@/lib/seo";
+import { pageMeta, ORGANIZACION_ID } from "@/lib/seo";
 import { site } from "@/lib/site";
 
 export const metadata = pageMeta({
@@ -15,17 +16,22 @@ export const metadata = pageMeta({
   path: "/prensa",
 });
 
-const EMAIL = "prensa@flashtag.tech";
+const EMAIL = site.contacto.prensa;
+
+/* "En los medios" recién cuando hay una nota verificada para mostrar
+   (content/prensa.ts): el titular no promete lo que la página no tiene. */
+const hayMenciones = mencionesPublicables.length > 0;
 
 export default function PrensaPage() {
   return (
     <Pagina>
       <HeroPagina
         migas={[{ label: "Inicio", href: "/" }, { label: "Prensa" }]}
+        pagina={{ path: "/prensa", nombre: "Prensa", tipo: "CollectionPage", about: ORGANIZACION_ID }}
         etiqueta="Prensa"
         glifo="informe"
-        titulo="FlashTag en"
-        destacado="los medios."
+        titulo={hayMenciones ? "FlashTag en" : "Sala de"}
+        destacado={hayMenciones ? "los medios." : "prensa."}
         bajada={
           <>
             Para consultas de prensa, entrevistas o material de marca, escribinos a{" "}
@@ -80,17 +86,27 @@ export default function PrensaPage() {
           <div>
             <Titulo alineado="izq" titulo="Sobre FlashTag" />
             <p data-reveal="blur" className="t-lead measure mt-5 text-muted">
-              FlashTag es una plataforma argentina de marketing phygital para comercios locales. Combina carteles con QR
-              dinámicos, Link Pages, métricas en tiempo real y respuesta de reseñas de Google con IA, en una sola app.
+              {site.sobre}
+            </p>
+            <p data-reveal="blur" className="measure mt-4 text-[15px] leading-relaxed text-muted">
+              Más contexto en{" "}
+              <Link href="/nosotros" className="font-semibold text-brand underline underline-offset-4">
+                quiénes somos
+              </Link>{" "}
+              y en los{" "}
+              <Link href="/casos" className="font-semibold text-brand underline underline-offset-4">
+                casos de comercios que usan FlashTag
+              </Link>
+              .
             </p>
             <p data-reveal="blur" className="t-lead measure mt-4 text-muted">
-              Fundada en 2024 en Buenos Aires, hoy vende carteles, tarjetas y stickers por e-commerce y opera su propia
+              Fundada en {site.proof.fundacion} en Buenos Aires, hoy vende carteles, tarjetas y stickers por e-commerce y opera su propia
               aplicación.
             </p>
             <dl data-reveal className="mt-8 flex flex-wrap gap-4">
               <div className="dato-brand rounded-[1.5rem] px-6 py-5 text-paper">
                 <dt className="text-sm text-paper/85">Fundación</dt>
-                <dd className="mt-1 font-display text-[2rem] font-bold leading-none tracking-[-0.04em] tnum">2024</dd>
+                <dd className="mt-1 font-display text-[2rem] font-bold leading-none tracking-[-0.04em] tnum">{site.proof.fundacion}</dd>
               </div>
               <div className="dato-teal rounded-[1.5rem] px-6 py-5 text-paper">
                 <dt className="text-sm text-paper/85">Sede</dt>

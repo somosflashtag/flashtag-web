@@ -28,7 +28,7 @@ import { casosConDetalle, rubros as rubrosCasos } from "@/content/casos";
 import { features } from "@/content/features";
 import { faqs } from "@/content/faq";
 import { precioARS, productos, tienda } from "@/content/productos";
-import { promoVigente, type Promo } from "@/content/promos";
+import { promoVigente } from "@/content/promos";
 import { paginasRubro } from "@/content/rubros";
 import {
   actividad,
@@ -46,7 +46,7 @@ import {
 } from "@/content/home";
 import { cta, site } from "@/lib/site";
 import { mapaAbierto } from "@/lib/mapa";
-import { faqSchema, ofertasPlanes, pageMeta } from "@/lib/seo";
+import { faqSchema, pageMeta, softwareSchema, SOFTWARE_ID, webPageSchema } from "@/lib/seo";
 import { cn } from "@/lib/cn";
 
 export const metadata = pageMeta({
@@ -58,19 +58,8 @@ export const metadata = pageMeta({
 
 const faqsHome = faqs.filter((f) => f.mostrarEn.includes("home"));
 
-function softwareSchema(promo: Promo | null) {
-  return {
-    "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    name: "FlashTag",
-    applicationCategory: "BusinessApplication",
-    operatingSystem: "Web",
-    url: site.urls.app,
-    publisher: { "@id": `${site.domain}/#organization` },
-    featureList: features.map((f) => f.nombre),
-    offers: ofertasPlanes(promo),
-  };
-}
+/** La home: de qué trata (el producto) y dónde está la definición corta. */
+const homeSchema = webPageSchema({ path: "/", nombre: site.name, about: SOFTWARE_ID }, false);
 
 /** "Desde qué plan" de cada funcionalidad con página propia. */
 const desde: Desde = Object.fromEntries(
@@ -135,7 +124,8 @@ export default async function Home() {
   return (
     <Pagina>
       <div aria-hidden="true" className="ft-progreso fixed inset-x-0 top-0 z-[60] h-[3px] origin-left bg-gold" />
-      <JsonLd id="ld-software" data={softwareSchema(promo)} />
+      <JsonLd id="ld-software" data={softwareSchema(promo, { featureList: features.map((f) => f.nombre) })} />
+      <JsonLd id="ld-pagina" data={homeSchema} />
       <JsonLd id="ld-faq-home" data={faqSchema(faqsHome)} />
 
       {/* ── HERO ─────────────────────────────────────────────── */}
@@ -258,6 +248,10 @@ export default async function Home() {
       <section id="como" className={cn("scroll-mt-24", pad)}>
         <Container>
           <Titulo titulo={loop.titular} bajada={loop.bajada} />
+          {/* La definición corta, la misma de /prensa y /llms.txt (site.sobre). */}
+          <p data-reveal="blur" className="measure mx-auto mt-4 text-center text-[15px] leading-relaxed text-muted md:text-base">
+            {site.sobre}
+          </p>
           <ol className="pasos carrusel carrusel-ancho mt-9 gap-4 md:mt-14 md:grid md:grid-cols-2" data-reveal>
             {loop.pasos.map((p, i) => {
               const mock = mocksPasos[i];
@@ -294,7 +288,7 @@ export default async function Home() {
                       <Glifo id={p.glifo} size={22} />
                     </span>
                     <h3 className="mt-3.5 font-display text-[1.5rem] font-bold leading-[1.08] tracking-[-0.035em]">
-                      <span aria-hidden="true" className="mr-2 text-[13px] font-semibold tracking-normal text-gold tnum">0{i + 1}</span>
+                      <span aria-hidden="true" data-n={`0${i + 1}`} className="mr-2 text-[13px] font-semibold tracking-normal text-gold tnum before:content-[attr(data-n)]" />
                       {p.titulo}
                     </h3>
                     <div className="paso-texto">

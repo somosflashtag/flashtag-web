@@ -8,6 +8,12 @@ export const site = {
   domain: "https://www.flashtag.tech",
   locale: "es_AR",
   lang: "es-AR",
+  /**
+   * Qué es FlashTag, en un párrafo que se entiende solo. Lo usan la home,
+   * /prensa y /llms.txt: es la respuesta a "¿qué es FlashTag?".
+   */
+  sobre:
+    "FlashTag es una plataforma argentina de marketing phygital para comercios locales. Combina carteles con QR dinámicos, Link Pages, métricas en tiempo real y respuesta de reseñas de Google con IA, en una sola app.",
   description:
     "Plataforma de marketing phygital para comercios locales: QR dinámicos, Link Pages, métricas y reseñas de Google respondidas con IA.",
 
@@ -31,6 +37,8 @@ export const site = {
 
   contacto: {
     email: "hola@flashtag.tech",
+    soporte: "soporte@flashtag.tech",
+    prensa: "prensa@flashtag.tech",
     telefono: "+54 11 3213 2506",
   },
 
@@ -43,8 +51,13 @@ export const site = {
    * Es preferible no mostrar nada a mostrar tres números distintos.
    */
   proof: {
-    locales: null as number | null,
-    fundacion: null as number | null,
+    /**
+     * Comercios con carteles FlashTag: "más de 3.000" (Tomás, 30/11/2026).
+     * Se ven en el mapa de comercios (/casos#mapa), que sale de la app.
+     * Se muestra como piso ("3.000+"), nunca como número exacto.
+     */
+    locales: 3000 as number | null,
+    fundacion: 2024 as number | null,
   },
 } as const;
 

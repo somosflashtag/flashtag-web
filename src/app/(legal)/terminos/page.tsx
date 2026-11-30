@@ -10,5 +10,5 @@ export const metadata = pageMeta({
 });
 
 export default function TerminosPage() {
-  return <LegalLayout doc={leerLegal("terminos")} />;
+  return <LegalLayout doc={leerLegal("terminos")} path="/terminos" />;
 }

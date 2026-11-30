@@ -351,7 +351,7 @@ const base: Omit<Feature, "bajada">[] = [
     corto: "Cómo interactúan con cada producto",
     seoDescription:
       "Escaneos totales y únicos, mapa de calor por hora, ranking de ciudades y export a CSV. Mirá qué funciona en tu local y qué conviene cambiar.",
-    seoTitle: "Métricas de QR: qué mide FlashTag en cada escaneo",
+    seoTitle: "Métricas de QR: qué medís en cada escaneo",
     faqs: [
       {
         pregunta: "¿Qué mide FlashTag en cada escaneo?",

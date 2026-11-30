@@ -113,6 +113,7 @@ export default async function CasoPage({
   const schema = {
     "@context": "https://schema.org",
     "@type": "Article",
+    "@id": `${site.domain}/casos/${c.slug}#articulo`,
     headline: c.portada.titular,
     description: c.portada.bajada,
     image: `${site.domain}/casos/${c.slug}/opengraph-image`,
@@ -133,6 +134,7 @@ export default async function CasoPage({
       <HeroPagina
         largo
         migas={[{ label: "Inicio", href: "/" }, { label: "Casos", href: "/casos" }, { label: c.negocio }]}
+        pagina={{ path: `/casos/${c.slug}`, nombre: c.negocio, mainEntity: `${site.domain}/casos/${c.slug}#articulo` }}
         etiqueta={rubro}
         titulo={c.portada.titular}
         bajada={c.portada.bajada}

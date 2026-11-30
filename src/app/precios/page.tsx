@@ -17,7 +17,7 @@ import { BENEFICIO_ANUAL, planes, precioARS } from "@/content/planes";
 import { featurePorSlug } from "@/content/features";
 import { conDescuento, promoVigente, type Promo } from "@/content/promos";
 import { cta, site } from "@/lib/site";
-import { faqSchema, ofertasPlanes, pageMeta } from "@/lib/seo";
+import { faqSchema, pageMeta, softwareSchema, SOFTWARE_ID } from "@/lib/seo";
 import { cn } from "@/lib/cn";
 
 /* Los números de esta página salen de planes.ts (AGENTS.md §3): también los
@@ -58,18 +58,6 @@ const funcionesClave = ["resenas-ia", "qr-dinamicos", "fidelidad"].map((slug) =>
   return f;
 });
 
-/** Las ofertas salen de `ofertasPlanes` (lib/seo): las mismas que el schema de la home. */
-function productSchema(promo: Promo | null) {
-  return {
-    "@context": "https://schema.org",
-    "@type": "Product",
-    name: "FlashTag",
-    image: `${site.domain}/productos/gama.webp`,
-    description: `Planes de FlashTag para comercios locales, agencias y franquicias: ${enumerar(planes.map((p) => p.nombre))}. Precios finales con IVA, sin permanencia.`,
-    brand: { "@id": `${site.domain}/#organization` },
-    offers: ofertasPlanes(promo),
-  };
-}
 
 /**
  * Hasta cuántas cuentas de Google llega el plan más grande: de ahí para
@@ -123,13 +111,19 @@ export default function PreciosPage() {
   const promo = promoVigente();
   return (
     <Pagina>
-      <JsonLd id="ld-product" data={productSchema(promo)} />
+      <JsonLd
+        id="ld-product"
+        data={softwareSchema(promo, {
+          description: `Planes de FlashTag para comercios locales, agencias y franquicias: ${enumerar(planes.map((p) => p.nombre))}. Precios finales con IVA, sin permanencia.`,
+        })}
+      />
       <JsonLd id="ld-faq-precios" data={faqSchema(faqsPrecios)} />
 
       {/* ── HERO ─────────────────────────────────────────────── */}
       <HeroPagina
         compacto
         migas={[{ label: "Inicio", href: "/" }, { label: "Precios" }]}
+        pagina={{ path: "/precios", nombre: "Precios y planes de FlashTag", mainEntity: SOFTWARE_ID }}
         titulo={hero.titulo}
         destacado={hero.destacado}
         bajada={hero.bajada}

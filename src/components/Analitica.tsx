@@ -123,10 +123,10 @@ export function Analitica({
           style={retraso(100)}
           className={cn("dato-teal flex flex-col rounded-[2rem] p-6 text-paper md:p-9", !f && "lg:col-span-2")}
         >
-          <h3 className="flex flex-wrap items-center gap-x-3 gap-y-2 font-display text-[1.5rem] font-bold leading-tight tracking-[-0.03em]">
-            {integraciones.titulo}
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+            <h3 className="font-display text-[1.5rem] font-bold leading-tight tracking-[-0.03em]">{integraciones.titulo}</h3>
             <DesdePlan plan={integraciones.desde} />
-          </h3>
+          </div>
           <p className="mt-3 max-w-[62ch] text-[15px] leading-relaxed text-paper/90">{integraciones.texto}</p>
           <Button href={integraciones.href} variant="blanco" size="md" arrow className="mt-6 w-full sm:w-auto sm:self-start">
             {integraciones.cta}
