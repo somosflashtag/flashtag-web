@@ -79,7 +79,7 @@ function Barra({ label, pct, valor, tono = "brand" }: { label: string; pct: numb
 
 export function Estrellas({ n = 5, className }: { n?: number; className?: string }) {
   return (
-    <span className={cn("inline-flex gap-px align-middle", className)} aria-label={`${n} estrellas`}>
+    <span className={cn("inline-flex gap-px align-middle", className)} role="img" aria-label={`${n} estrellas`}>
       {Array.from({ length: 5 }).map((_, i) => (
         <svg key={i} viewBox="0 0 12 12" width="10" height="10" fill={i < n ? "var(--color-gold)" : "var(--color-line)"} aria-hidden="true">
           <path d="M6 0.8l1.6 3.3 3.6.5-2.6 2.5.6 3.6L6 9l-3.2 1.7.6-3.6L0.8 4.6l3.6-.5z" />

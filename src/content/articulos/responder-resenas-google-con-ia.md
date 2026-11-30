@@ -52,6 +52,18 @@ Tres reglas que funcionan para cualquier rubro:
 2. **En las negativas, reconocé antes de explicar.** El cliente quiere sentirse escuchado primero, y recién después entender qué pasó.
 3. **Cerrá con una invitación concreta.** "Te esperamos" es vacío. "Escribinos por WhatsApp y lo resolvemos" es una acción.
 
+### Tres ejemplos para copiar y adaptar
+
+Estas respuestas son modelos: cambiá los nombres, los detalles y el tono para que suenen a tu negocio.
+
+**Reseña positiva.** "Hola Martina, ¡qué alegría que hayas disfrutado la merienda! Le pasamos tu comentario a Carla, que atiende en el salón. Te esperamos la próxima."
+
+**Reseña intermedia** (tres estrellas, algo bueno y algo a mejorar). "Gracias por contarnos, Diego. Nos alegra que te haya gustado el café y entendemos que la espera se hizo larga. Lo estamos revisando con el equipo. Si querés, escribinos por WhatsApp y lo charlamos."
+
+**Reseña negativa.** "Hola Lucía, lamentamos que tu visita no haya sido la que esperabas. Queremos entender qué pasó: escribinos por WhatsApp con el día y la hora, y lo resolvemos."
+
+Fijate qué tienen en común: agradecen por algo específico, reconocen antes de explicar y cierran con una acción concreta. Ninguna promete cosas que el negocio no puede cumplir, y ninguna discute en público.
+
 ## 6. Cómo conseguir más reseñas para responder
 
 De nada sirve el mejor sistema de respuestas si tenés cinco reseñas. El cuello de botella suele estar antes: el cliente tuvo una buena experiencia, pero nunca la registró en Google.
