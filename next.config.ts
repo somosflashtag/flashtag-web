@@ -1,6 +1,11 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  /* El CSS va inline en el HTML: sin la hoja que bloquea el render antes de
+     pintar el hero (era lo que más pesaba en el LCP de la home). */
+  experimental: {
+    inlineCss: true,
+  },
   images: {
     formats: ["image/avif", "image/webp"],
   },
