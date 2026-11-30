@@ -153,18 +153,13 @@ export function PixelesDetalle() {
             </ul>
           </div>
 
-          {/* La app en código (AGENTS.md §5): la matriz de qué se manda a dónde. */}
+          {/* La pantalla real de «Anuncios y medición» de la app. */}
           {PantallaSeguimiento && (
             <figure
               data-reveal="zoom"
-              aria-label="Pantalla de ejemplo: qué evento se manda a cada herramienta"
-              className="rounded-[2rem] bg-paper p-5 text-ink shadow-[var(--shadow-device)] sm:p-7 lg:rotate-1"
+              aria-label="Anuncios y medición en la app de FlashTag"
+              className="overflow-hidden rounded-[1.5rem] bg-paper text-ink shadow-[var(--shadow-device)] sm:rounded-[2rem] lg:rotate-1"
             >
-              <div aria-hidden="true" className="mb-4 flex gap-1.5">
-                <i className="size-2.5 rounded-full bg-line" />
-                <i className="size-2.5 rounded-full bg-line" />
-                <i className="size-2.5 rounded-full bg-line" />
-              </div>
               <PantallaSeguimiento />
             </figure>
           )}

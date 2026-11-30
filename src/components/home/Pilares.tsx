@@ -94,7 +94,7 @@ export function Pilares({
         })}
       </div>
 
-      <div id="pilar-panel" key={activo} className="ft-fade grid grid-cols-1 items-start gap-5 md:gap-7 lg:grid-cols-[1fr_1.1fr]">
+      <div id="pilar-panel" key={activo} className="ft-fade grid grid-cols-1 items-start gap-5 md:gap-7 lg:grid-cols-[0.8fr_1.2fr]">
         <div>
           <h3 className="t-h3 !text-[1.375rem] sm:!text-[1.875rem]">{pilar.titular}</h3>
           <p className="mb-4 mt-2 text-[15px] leading-relaxed text-muted md:mb-5 md:mt-2.5 md:text-base">{pilar.bajada}</p>
@@ -172,15 +172,15 @@ export function Pilares({
             </span>
             <span className="w-[42px]" />
           </div>
-          <div className="p-4 sm:p-6 lg:min-h-[420px]">
           {funcionActiva && (
-            <p className="mb-3 border-b border-brand-soft pb-3 text-[13px] text-muted lg:hidden">
+            <p className="border-b border-brand-soft px-4 py-3 text-[13px] text-muted lg:hidden">
               <b className="text-ink">{funcionActiva.titulo}:</b> {funcionActiva.texto}
             </p>
           )}
-          <div key={pantalla} className="ft-fade" aria-live="polite">
+          {/* La captura va al ras: ya trae el marco de la app. El alto se
+              reserva para que cambiar de función no mueva la página. */}
+          <div key={pantalla} className="ft-fade aspect-[780/1120] bg-brand-soft/40 sm:aspect-[2240/1600]" aria-live="polite">
             {Pantalla ? <Pantalla /> : pantalla === pantallaInicial ? inicial : null}
-          </div>
           </div>
         </div>
       </div>

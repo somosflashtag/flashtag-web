@@ -50,14 +50,9 @@ export function visualDe(f: Feature): React.ReactNode {
   if (!Pantalla) return undefined;
   return (
     <figure
-      aria-label={`${f.nombre}: pantalla de ejemplo de la app`}
-      className="mx-auto w-full max-w-[520px] rounded-[2rem] bg-paper p-4 text-ink shadow-[var(--shadow-device)] sm:p-6 lg:rotate-1"
+      aria-label={`${f.nombre}: pantalla de la app`}
+      className="mx-auto w-full max-w-[600px] overflow-hidden rounded-[1.5rem] bg-paper text-ink shadow-[var(--shadow-device)] sm:rounded-[2rem] lg:rotate-1"
     >
-      <div aria-hidden="true" className="mb-4 flex gap-1.5">
-        <i className="size-2.5 rounded-full bg-line" />
-        <i className="size-2.5 rounded-full bg-line" />
-        <i className="size-2.5 rounded-full bg-line" />
-      </div>
       <Pantalla />
     </figure>
   );

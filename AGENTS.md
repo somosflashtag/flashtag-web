@@ -76,21 +76,40 @@ generadas para el sitio, sin marcas ni carteles a la vista. Se listan en
 testimonio, un nombre de comercio ni una cifra. La foto de un cliente real
 va en `public/locales/` y solo con su autorización (`casos.ts`).
 
-**5. La app se muestra en código, no en capturas.** Las pantallas de
-my.flashtag.tech viven en `src/components/app/mocks.tsx` (una por sección:
-inicio, QR, links, reseñas, métricas, fidelidad, ruleta, píxeles) dentro de
-`PhoneFrame`. Las del panel de escritorio (pantallas de los pilares de la
-home y el teléfono de cada rubro, en `/para/<rubro>` y en las pestañas de
-rubros de la home) viven en
-`src/components/app/panel.tsx`. Se construyen con tokens y sin JS: el
-componente cliente que las envuelve solo elige cuál se ve. En las pestañas de
-la home (`Pilares`, `RubrosTabs`) el server manda solo la pantalla inicial; el
-resto lo trae `usePanel` como chunk de JS cuando el visitante se acerca. No
-volver a pasarlas todas como props: inflaban el HTML y tiraban el puntaje de
-la home en celular (ver «Performance»). Si la app cambia una
-pantalla, se cambia la maqueta; nunca se sube un PNG que envejece.
-El comercio de las maquetas ("Café Rivas") es ficticio: es demo, no prueba
-social.
+**5. La app se muestra con capturas reales, y las capturas salen de un
+comando.** Las pantallas de my.flashtag.tech que muestra el sitio son
+capturas de la app de verdad, con el comercio de demostración ("Café Rivas",
+ficticio: es demo, no prueba social). Viven en `public/app/*.webp` y se listan
+en `src/content/capturas.ts`. Tres familias:
+
+- **Teléfono** (`tel-*`, 780×1648): van dentro de `PhoneFrame` vía `Mock`
+  (`components/app/mocks.tsx`). Son la app en celular o lo que ve el cliente
+  al escanear (Link Page, carta, ruleta, tarjeta de sellos, FlashCard).
+- **Panel** (un id por función de `home.ts`, 2240×1600, más su variante `-m`
+  de 780×1120 para el sitio visto en celular): `pantallasPilares` en
+  `components/app/panel.tsx`.
+- **Rubros** (`rubro-*`): la Link Page real de un comercio inventado por
+  rubro, en `telefonosRubro`.
+
+**No se sacan a mano ni se sube un PNG suelto.** Las genera
+`scripts/capturas-web.mjs` de flashtag-app contra la app corriendo en local
+con datos sembrados (`scripts/sembrar-demo-web.mjs` allá; nunca producción ni
+datos de clientes). Si la app cambia una pantalla, se vuelve a correr el
+script y se commitean los `.webp`. Sumar una captura es sumarla en las dos
+listas: `capturas-web.lista.mjs` allá y `content/capturas.ts` acá.
+Solo se captura lo que un cliente tiene abierto (§6): el sembrador deja los
+feature flags como en producción.
+En el hero de celular la captura no puede asomar al cargar (pasa a ser el LCP,
+ver «Performance»): `HeroPagina` tiene `visualBajoElPliegue` para eso.
+El simulador de Maps de la home (`SimuladorMaps`) sigue dibujado en código:
+es un juego interactivo, no una pantalla de la app.
+
+~~**5. La app se muestra en código, no en capturas.** Las pantallas vivían
+dibujadas a mano en `mocks.tsx` y `panel.tsx`, con tokens y sin JS; "nunca se
+sube un PNG que envejece".~~
+`@deprecated 2026-11-30: Tomás pidió que el sitio muestre la herramienta real
+y no maquetas. El miedo de la regla vieja (una captura que envejece) se
+resuelve generándolas con un script en vez de prohibirlas.`
 
 **6. Fidelidad, ruleta y píxeles son features publicadas.** Se venden como el
 resto: página propia en `/producto/`, lugar en el bento y el tour, plan en
@@ -110,9 +129,9 @@ se abran: los cobros con Mercado Pago (`mercadopago_integracion`, solo
 administradores) y «eliminar reseñas» (en la app es una pantalla de
 demostración). La carta digital (`carta_digital`) está abierta desde Starter
 (confirmado por Tomás el 30/11/2026; coincide con `planes.ts`) y tiene página
-en `/producto/carta-digital`, con maqueta `carta` en `mocks.tsx`: muestra lo
-que ve el cliente al escanear (secciones, platos y precios), sin prometer
-funciones que no estén confirmadas.
+en `/producto/carta-digital`, con la captura `tel-carta`: lo que ve el
+cliente al escanear (secciones, platos y precios), sin prometer funciones que
+no estén confirmadas.
 
 **El mapa de comercios** (`components/MapaComercios.tsx`) es un iframe de la
 app (`my.flashtag.tech/mapa?embed=1`): los puntos y las cifras salen de allá y
@@ -185,8 +204,7 @@ terminación es la home (`src/app/page.tsx`).
   `vidrio-claro` sobre foto o sobre oscuro.
 - **Fotos.** Solo las de `content/fotos.ts` (§4), con `foto-a`, `foto-b` o
   `foto-c` para la esquina orgánica.
-- **La app.** Maquetas de `components/app/` (§5). Sobre un bloque oscuro, el
-  contenedor de la maqueta lleva `text-ink`.
+- **La app.** Capturas reales vía `components/app/` (§5).
 - **Mobile.** Las listas de tarjetas se deslizan (`carrusel`), los CTAs van
   a todo el ancho y nada baja de 44px de alto.
 - **Header.** Es una píldora flotante que mide cero de alto y lee `data-tono`
@@ -207,7 +225,9 @@ Cada PR corre Lighthouse (`.github/workflows/lighthouse.yml`): seis páginas,
 mobile y desktop, mediana de tres corridas. Si alguna baja de 95, el check
 falla y el PR no se mergea. Lo que lo rompió alguna vez:
 
-- **Una imagen como LCP en celular.** Con texto, el LCP da ~1,2 s; con una
+- **Una imagen como LCP en celular.** (Volvió a pasar el 30/11/2026 con las
+  capturas de la app en el hero de `/producto/*` y `/como-funciona`: 92 y 86.
+  Se resolvió con `visualBajoElPliegue`.) Con texto, el LCP da ~1,2 s; con una
   foto, ~3,5 s. En el hero de celular el titular tiene que ser lo más grande
   que se ve: fotos y visuales chicos o fuera (`max-sm:`), y nada de tiles de
   fondo de más de ~150 px (el grano es de 96 px por esto).
@@ -232,8 +252,6 @@ falla y el PR no se mergea. Lo que lo rompió alguna vez:
 
 - [ ] Fotos ilustrativas para `/para/automotriz` y `/para/hoteleria`
       (`fotos.ts` + `rubrosIntro.fotos`): hoy salen sin foto
-- [ ] Validar la maqueta `carta` de `mocks.tsx` contra la carta digital real
-      de la app (secciones, platos, precios)
 - [ ] `site.proof.locales` — número real de comercios
 - [ ] Cobros con Mercado Pago: volver a sumarlos al sitio (pilar de FlashCard
       en `home.ts`, setup de retail en `rubros.ts`, `fidelidad.ts`) cuando el
@@ -243,8 +261,6 @@ falla y el PR no se mergea. Lo que lo rompió alguna vez:
 - [ ] URLs de las notas de prensa → `prensa.ts` (`verificada`)
 - [ ] Aval institucional UBA → `cursos.ts` (`avalPendiente`)
 - [ ] Sanity Studio (las deps se quitaron hasta montarlo)
-- [ ] Alinear las maquetas de `mocks.tsx` con capturas reales de la app
-      (secciones, nombres de pestañas, copys de botones)
 - [ ] Imágenes OG (`lib/og.tsx`) sin Poppins: Satori necesita el archivo de
       la fuente
 

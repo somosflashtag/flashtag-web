@@ -673,6 +673,7 @@ const base: Omit<Feature, "bajada">[] = [
         texto: "Por QR o por link. Quien la abre te llama, te escribe o guarda tu contacto en un toque.",
       },
     ],
+    mock: "flashcard",
     pantalla: "flashcard",
     glifo: "tarjeta",
     foto: "tienda",
