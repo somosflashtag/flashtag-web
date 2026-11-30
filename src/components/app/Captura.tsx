@@ -10,6 +10,11 @@ import { cn } from "@/lib/cn";
  * `scripts/capturas-web.mjs` en flashtag-app, que las deja en `public/app/`.
  * Si la app cambia una pantalla, se vuelve a correr ese script.
  *
+ * Las de 780 px de ancho (teléfono y variante `-m`) van con `unoptimized`:
+ * ya salen en WebP y al tamaño de un celular a 2x, así que recomprimirlas no
+ * ahorra nada y le costaba al servidor generar cada variante en la primera
+ * visita (el Lighthouse de la home en frío lo sentía).
+ *
  * Tamaños fijos (los define `capturas-web.lista.mjs` allá, a 2x):
  *   teléfono  780 × 1648   va dentro de `PhoneFrame`
  *   panel     2240 × 1600  escritorio, con su variante `-m` (780 × 1120)
@@ -38,6 +43,7 @@ export function CapturaTelefono({
       height={1648}
       sizes={sizes}
       priority={priority}
+      unoptimized
       className={cn("h-full w-full object-cover object-top", className)}
     />
   );
@@ -74,7 +80,7 @@ export function CapturaPanel({
         alt={capturas[id]}
         width={780}
         height={1120}
-        sizes="92vw"
+        unoptimized
         className={cn("h-auto w-full sm:hidden", className)}
       />
     </>
