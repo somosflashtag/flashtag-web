@@ -20,7 +20,7 @@ import { pageMeta } from "@/lib/seo";
 import { cta } from "@/lib/site";
 
 export const metadata = pageMeta({
-  title: "Cómo funciona",
+  title: "Cómo funciona: de tu cartel a las métricas",
   description:
     "De comprar un cartel a ver métricas en el dashboard, en menos de 48 horas. Los cuatro pasos para empezar con FlashTag y un recorrido por la app.",
   path: "/como-funciona",

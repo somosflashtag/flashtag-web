@@ -10,9 +10,9 @@ import { pageMeta } from "@/lib/seo";
 import { cta } from "@/lib/site";
 
 export const metadata = pageMeta({
-  title: "Blog",
+  title: "Blog de marketing para comercios: reseñas y QR",
   description:
-    "Guías, tips y casos reales del marketing digital para comercios en Argentina.",
+    "Guías y tips de marketing digital para comercios en Argentina: cómo usar QR, responder reseñas de Google, medir resultados y fidelizar clientes.",
   path: "/blog",
 });
 

@@ -100,7 +100,7 @@ function Avatar({ children }: { children: React.ReactNode }) {
 function Titulo({ titulo, bajada }: { titulo: string; bajada: React.ReactNode }) {
   return (
     <>
-      <h4 className="font-display text-[16px] font-semibold">{titulo}</h4>
+      <p className="font-display text-[16px] font-semibold">{titulo}</p>
       <p className="mb-3 mt-0.5 text-[12.5px] text-muted">{bajada}</p>
     </>
   );

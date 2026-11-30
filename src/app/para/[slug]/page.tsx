@@ -35,7 +35,7 @@ export async function generateMetadata({
   const r = paginasRubro.find((x) => x.slug === slug);
   if (!r) return {};
   return pageMeta({
-    title: r.nav,
+    title: r.seoTitle ?? r.nav,
     description: r.metaDescripcion,
     path: `/para/${r.slug}`,
   });
@@ -266,7 +266,7 @@ export default async function RubroPage({
     <Pagina key={r.slug}>
       {/* ── HERO ─────────────────────────────────────────────── */}
       <HeroPagina
-        migas={[{ label: "Inicio", href: "/" }, { label: "Para tu rubro", href: "/#rubros" }, { label: r.nav }]}
+        migas={[{ label: "Inicio", href: "/" }, { label: r.nav }]}
         etiqueta={`FlashTag para ${r.nav.toLowerCase()}`}
         glifo={r.glifo}
         titulo={r.titular}

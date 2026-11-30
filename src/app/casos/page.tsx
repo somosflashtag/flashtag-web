@@ -12,9 +12,9 @@ import { pageMeta } from "@/lib/seo";
 import { cta } from "@/lib/site";
 
 export const metadata = pageMeta({
-  title: "Casos",
+  title: "Casos de comercios argentinos con QR y reseñas",
   description:
-    "Comercios argentinos que usan FlashTag para crecer: qué hicieron, con qué herramienta y qué resultado obtuvieron.",
+    "Comercios argentinos que usan FlashTag para sumar reseñas y contactos: qué hicieron, con qué herramienta y qué resultado tuvieron. Mirá los casos.",
   path: "/casos",
 });
 

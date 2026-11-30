@@ -18,9 +18,9 @@ import { faqSchema, pageMeta } from "@/lib/seo";
 import { cta, site } from "@/lib/site";
 
 export const metadata = pageMeta({
-  title: "Activá tu FlashTag",
+  title: "Activá tu cartel, tarjeta o sticker",
   description:
-    "Ingresá el ID/código impreso en tu cartel, tarjeta o sticker para activarlo y empezar a gestionarlo desde la app.",
+    "Ingresá el ID o código impreso en tu cartel, tarjeta o sticker para activarlo y empezar a gestionarlo desde la app de FlashTag.",
   path: "/activar-tu-flashtag",
 });
 

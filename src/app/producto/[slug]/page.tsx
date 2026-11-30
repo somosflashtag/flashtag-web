@@ -76,7 +76,7 @@ export default async function ProductoPage({
   return (
     <Pagina>
       <HeroPagina
-        migas={[{ label: "Inicio", href: "/" }, { label: "Producto", href: "/como-funciona" }, { label: f.nombre }]}
+        migas={[{ label: "Inicio", href: "/" }, { label: f.nombre }]}
         glifo={glifoDe(f)}
         etiqueta={
           <>

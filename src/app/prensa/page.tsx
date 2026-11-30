@@ -9,9 +9,9 @@ import { pageMeta } from "@/lib/seo";
 import { site } from "@/lib/site";
 
 export const metadata = pageMeta({
-  title: "Prensa",
+  title: "Prensa: kit de marca y contacto para medios",
   description:
-    "Contacto de prensa y kit de marca de FlashTag: logo, fotos y datos de la empresa para periodistas y medios.",
+    "Contacto de prensa y kit de marca de FlashTag: logo, fotos y datos de la empresa para periodistas y medios. Mirá el material y escribinos.",
   path: "/prensa",
 });
 
