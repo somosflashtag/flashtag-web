@@ -4,6 +4,7 @@ import { Analitica } from "@/components/Analitica";
 import { Faq } from "@/components/Faq";
 import { JsonLd } from "@/components/JsonLd";
 import { articulosPublicables } from "@/content/blog";
+import { porPlan } from "@/content/planes";
 import { FidelidadDetalle } from "@/components/FidelidadDetalle";
 import { FormatosDescarga } from "@/components/FormatosDescarga";
 import { MetricasDetalle } from "@/components/MetricasDetalle";
@@ -147,6 +148,16 @@ export default async function ProductoPage({
             <div data-reveal className="mx-auto mt-9 max-w-3xl md:mt-14">
               <Faq items={f.faqs} />
             </div>
+            {/* Cuánto incluye cada plan: el dato concreto, desde planes.ts. */}
+            {porPlan(f.slug) && (
+              <p data-reveal="blur" className="mx-auto mt-8 max-w-3xl text-center text-[15px] leading-relaxed text-muted md:text-base">
+                Cuánto incluye cada plan de {f.nombre}: {porPlan(f.slug)}. Detalle completo en{" "}
+                <Link href="/precios" className="font-semibold text-brand underline underline-offset-4">
+                  precios
+                </Link>
+                .
+              </p>
+            )}
             {/* Las guías del blog que explican esta función (blog.ts → features). */}
             {(() => {
               const guias = articulosPublicables.filter((a) => a.features?.includes(f.slug));
