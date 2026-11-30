@@ -4,7 +4,9 @@ import { rutas } from "@/lib/nav";
 import { site } from "@/lib/site";
 
 /** Solo los artículos tienen una fecha real; al resto no se le inventa una. */
-const fechas = new Map(articulosPublicables.map((a) => [`/blog/${a.slug}`, new Date(a.fecha)]));
+const fechas = new Map(
+  articulosPublicables.map((a) => [`/blog/${a.slug}`, new Date(a.actualizado ?? a.fecha)]),
+);
 
 /** El sitemap sale de lib/nav.ts: si una ruta no existe, no se declara. */
 export default function sitemap(): MetadataRoute.Sitemap {

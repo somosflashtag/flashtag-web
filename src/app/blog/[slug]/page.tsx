@@ -70,6 +70,7 @@ export default async function ArticuloPage({
     headline: a.titulo,
     description: a.bajada,
     datePublished: a.fecha,
+    dateModified: a.actualizado ?? a.fecha,
     image: `${site.domain}/blog/${a.slug}/opengraph-image`,
     inLanguage: site.lang,
     author: { "@type": "Organization", name: site.name },
