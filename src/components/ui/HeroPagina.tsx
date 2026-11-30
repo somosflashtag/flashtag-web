@@ -83,6 +83,7 @@ export function HeroPagina({
   glifo,
   children,
   visual,
+  visualBajoElPliegue = false,
   pie,
   centrado = false,
   compacto = false,
@@ -103,6 +104,14 @@ export function HeroPagina({
   children?: React.ReactNode;
   /** Lo que acompaña al texto: teléfono, foto, tarjeta. */
   visual?: React.ReactNode;
+  /**
+   * En celular, el texto ocupa el primer pantallazo entero (centrado en alto)
+   * y el visual arranca recién debajo. Para visuales que son una captura de la app: si asoman al
+   * cargar pasan a ser el LCP y tiran el puntaje de celular (AGENTS.md,
+   * «Performance»). Ni precargarla ni hacerla entrar con opacidad lo evita:
+   * medido con Lighthouse el 30/11/2026, LCP 3,2 a 3,5 s en los dos casos.
+   */
+  visualBajoElPliegue?: boolean;
   /** Una línea chica debajo de los botones (checks, aclaraciones). */
   pie?: React.ReactNode;
   centrado?: boolean;
@@ -129,7 +138,14 @@ export function HeroPagina({
               : "mx-auto flex max-w-[920px] flex-col items-center text-center",
           )}
         >
-          <div className={cn(!dos && "flex flex-col items-center")}>
+          <div
+            className={cn(
+              !dos && "flex flex-col items-center",
+              /* 100svh menos el aire de arriba del hero y el gap de la grilla. */
+              visualBajoElPliegue && "max-lg:flex max-lg:flex-col max-lg:justify-center max-lg:[&>span]:self-start",
+              visualBajoElPliegue && (compacto ? "max-lg:min-h-[calc(100svh-100px-2.5rem)]" : "max-lg:min-h-[calc(100svh-104px-2.5rem)]"),
+            )}
+          >
             {migas && <Migas items={migas} centradas={!dos} path={pagina?.path} />}
             {pagina && <JsonLd id="ld-pagina" data={webPageSchema(pagina, Boolean(migas))} />}
             {etiqueta && (

@@ -97,6 +97,7 @@ export default async function ProductoPage({
         destacado={corta ? f.destacado : undefined}
         bajada={f.entrada}
         visual={visualDe(f)}
+        visualBajoElPliegue
       >
         <Button href={cta.primary.href} variant="oro" size="lg" arrow>
           {cta.primary.label}

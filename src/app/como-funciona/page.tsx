@@ -140,6 +140,7 @@ export default function ComoFuncionaPage() {
         destacado={pasosIntro.destacado}
         bajada={pasosIntro.bajada}
         visual={<Escena />}
+        visualBajoElPliegue
       >
         <Button href={cta.primary.href} variant="oro" size="lg" arrow>
           {cta.primary.label}
