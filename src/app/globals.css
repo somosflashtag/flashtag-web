@@ -1269,6 +1269,19 @@ html[data-reveal="on"] [data-reveal="blur"].is-in {
 .ft-llega {
   animation: ft-llega 900ms var(--ease-fluida) both;
 }
+/* En celular el blur de 14px sobre texto grande es lo más caro de pintar y
+   retrasa el LCP: ahí solo sube. */
+@media (max-width: 767px) {
+  .ft-llega {
+    animation-name: ft-llega-movil;
+    animation-duration: 600ms;
+  }
+}
+@keyframes ft-llega-movil {
+  from {
+    transform: translateY(14px);
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   .ft-llega {
     animation: none;
