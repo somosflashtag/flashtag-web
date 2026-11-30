@@ -93,6 +93,13 @@ export default async function ArticuloPage({
         pie={
           <p>
             <time dateTime={a.fecha}>{fmt.format(new Date(a.fecha))}</time>
+            {/* La misma fecha que dateModified del schema: si el texto cambió, se ve. */}
+            {a.actualizado && a.actualizado !== a.fecha && (
+              <>
+                {" · Actualizado el "}
+                <time dateTime={a.actualizado}>{fmt.format(new Date(a.actualizado))}</time>
+              </>
+            )}
             {" · "}
             <span className="tnum">{a.minutos} min de lectura</span>
             {" · "}

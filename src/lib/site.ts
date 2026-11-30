@@ -31,6 +31,8 @@ export const site = {
 
   contacto: {
     email: "hola@flashtag.tech",
+    soporte: "soporte@flashtag.tech",
+    prensa: "prensa@flashtag.tech",
     telefono: "+54 11 3213 2506",
   },
 

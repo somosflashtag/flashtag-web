@@ -15,7 +15,11 @@ export const metadata = pageMeta({
   path: "/prensa",
 });
 
-const EMAIL = "prensa@flashtag.tech";
+const EMAIL = site.contacto.prensa;
+
+/* "En los medios" recién cuando hay una nota verificada para mostrar
+   (content/prensa.ts): el titular no promete lo que la página no tiene. */
+const hayMenciones = mencionesPublicables.length > 0;
 
 export default function PrensaPage() {
   return (
@@ -24,8 +28,8 @@ export default function PrensaPage() {
         migas={[{ label: "Inicio", href: "/" }, { label: "Prensa" }]}
         etiqueta="Prensa"
         glifo="informe"
-        titulo="FlashTag en"
-        destacado="los medios."
+        titulo={hayMenciones ? "FlashTag en" : "Sala de"}
+        destacado={hayMenciones ? "los medios." : "prensa."}
         bajada={
           <>
             Para consultas de prensa, entrevistas o material de marca, escribinos a{" "}
