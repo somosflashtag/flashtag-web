@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Button } from "@/components/ui/Button";
 import { Cierre } from "@/components/ui/Cierre";
 import { Glifo, type GlifoId } from "@/components/ui/Glifo";
@@ -91,6 +92,21 @@ export default function ContactoPage() {
             </li>
           ))}
         </ul>
+        <p data-reveal="blur" className="mx-auto mt-10 max-w-[60ch] text-center text-[15px] leading-relaxed text-muted md:text-base">
+          Antes de escribir, quizás ya está respondido: mirá las{" "}
+          <Link href="/precios#preguntas" className="font-semibold text-brand underline underline-offset-4">
+            preguntas sobre planes y pagos
+          </Link>
+          ,{" "}
+          <Link href="/como-funciona" className="font-semibold text-brand underline underline-offset-4">
+            cómo funciona FlashTag
+          </Link>{" "}
+          o{" "}
+          <Link href="/activar-tu-flashtag" className="font-semibold text-brand underline underline-offset-4">
+            cómo activar tu cartel
+          </Link>
+          .
+        </p>
       </Seccion>
 
       {/* ── WHATSAPP ─────────────────────────────────────────── */}
