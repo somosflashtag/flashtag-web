@@ -13,7 +13,7 @@ import { Pricing } from "@/components/Pricing";
 import { faqs } from "@/content/faq";
 import { fotos } from "@/content/fotos";
 import { faqHome } from "@/content/home";
-import { BENEFICIO_ANUAL, planes, precioARS } from "@/content/planes";
+import { BENEFICIO_ANUAL, planes, precioARS, topeCuentas } from "@/content/planes";
 import { featurePorSlug } from "@/content/features";
 import { conDescuento, promoVigente, type Promo } from "@/content/promos";
 import { cta, site } from "@/lib/site";
@@ -59,15 +59,8 @@ const funcionesClave = ["resenas-ia", "qr-dinamicos", "fidelidad"].map((slug) =>
 });
 
 
-/**
- * Hasta cuántas cuentas de Google llega el plan más grande: de ahí para
- * arriba, el plan es a medida. Se lee de planes.ts; si la fila cambia de
- * forma y no hay número, el titular va sin cifra.
- */
 const planMayor = planes[planes.length - 1];
-const tope = planMayor.features
-  .map((f) => /(\d+(?:\.\d+)*) cuentas? de Google Business/.exec(f.label)?.[1])
-  .find(Boolean);
+const tope = topeCuentas();
 
 const hero = {
   titulo: "Elegí cómo querés",
@@ -111,19 +104,19 @@ export default function PreciosPage() {
   const promo = promoVigente();
   return (
     <Pagina>
-      <JsonLd
-        id="ld-product"
-        data={softwareSchema(promo, {
-          description: `Planes de FlashTag para comercios locales, agencias y franquicias: ${enumerar(planes.map((p) => p.nombre))}. Precios finales con IVA, sin permanencia.`,
-        })}
-      />
-      <JsonLd id="ld-faq-precios" data={faqSchema(faqsPrecios)} />
+      <JsonLd id="ld-product" data={softwareSchema(promo)} />
+      <JsonLd id="ld-faq-precios" data={faqSchema(faqsPrecios, "/precios")} />
 
       {/* ── HERO ─────────────────────────────────────────────── */}
       <HeroPagina
         compacto
         migas={[{ label: "Inicio", href: "/" }, { label: "Precios" }]}
-        pagina={{ path: "/precios", nombre: "Precios y planes de FlashTag", mainEntity: SOFTWARE_ID }}
+        pagina={{
+          path: "/precios",
+          nombre: "Precios y planes de FlashTag",
+          descripcion: `Planes de FlashTag para comercios locales, agencias y franquicias: ${enumerar(planes.map((p) => p.nombre))}. Precios finales con IVA, sin permanencia.`,
+          mainEntity: SOFTWARE_ID,
+        }}
         titulo={hero.titulo}
         destacado={hero.destacado}
         bajada={hero.bajada}

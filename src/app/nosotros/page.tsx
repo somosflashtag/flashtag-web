@@ -160,6 +160,25 @@ export default function NosotrosPage() {
 
       {/* ── EQUIPO ───────────────────────────────────────────── */}
       <Seccion tono="lila">
+        {/* Quién está detrás: sale de site.equipo (personas que aceptaron aparecer). */}
+        <ul data-reveal className="mx-auto mb-12 flex max-w-3xl flex-wrap justify-center gap-4 md:mb-16">
+          {site.equipo.map((p) => (
+            <li key={p.nombre} className="flex items-center gap-4 rounded-[1.5rem] bg-paper px-6 py-5">
+              <span aria-hidden="true" className="flex size-12 shrink-0 items-center justify-center rounded-full bg-brand font-display text-lg font-bold text-paper">
+                {p.nombre.split(" ").map((n) => n[0]).filter((_, i, a) => i === 0 || i === a.length - 1).join("")}
+              </span>
+              <div>
+                <p className="font-display text-[1.25rem] font-bold leading-tight tracking-[-0.02em]">{p.nombre}</p>
+                <p className="text-[15px] text-muted">{p.cargo} de FlashTag</p>
+                {p.linkedin && (
+                  <a href={p.linkedin} className="inline-flex min-h-11 items-center text-sm font-semibold text-brand underline underline-offset-4">
+                    LinkedIn
+                  </a>
+                )}
+              </div>
+            </li>
+          ))}
+        </ul>
         <Titulo titulo={equipo.titular} bajada={equipo.texto} />
         <div data-reveal className="mt-8 flex justify-center">
           <Button href={`mailto:${equipo.email}`} variant="primary" size="lg" arrow>

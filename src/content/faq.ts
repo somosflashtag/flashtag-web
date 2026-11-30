@@ -1,3 +1,5 @@
+import { topeCuentas } from "./planes";
+
 export type FaqItem = {
   pregunta: string;
   respuesta: string;
@@ -66,7 +68,8 @@ export const faqs: FaqItem[] = [
     mostrarEn: ["home", "precios"],
   },
   {
-    pregunta: "¿Qué pasa si tengo más de 20 comercios?",
+    /* El tope sale de planes.ts (antes decía 20 a mano y quedó viejo). */
+    pregunta: topeCuentas() ? `¿Qué pasa si tengo más de ${topeCuentas()} comercios?` : "¿Qué pasa si tu red no entra en Evolution?",
     respuesta:
       "Armamos un plan a medida: multicuenta, reportes consolidados por cliente y soporte dedicado, pensado para agencias de marketing y grandes franquicias. Escribinos y lo vemos.",
     mostrarEn: ["precios"],

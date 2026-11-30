@@ -17,7 +17,7 @@ export function LegalLayout({ doc, path }: { doc: DocLegal; path: "/terminos" | 
       <HeroPagina
         compacto
         confeti={false}
-        migas={[{ label: "Inicio", href: "/" }, { label: "Legal" }]}
+        migas={[{ label: "Inicio", href: "/" }, { label: doc.titulo }]}
         /* "Vigente desde" es la fecha de la versión actual: publicada y modificada a la vez. */
         pagina={{
           path,

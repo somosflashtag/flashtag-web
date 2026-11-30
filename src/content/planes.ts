@@ -28,6 +28,17 @@ export type Plan = {
 export const DESCUENTO_ANUAL = 0.15;
 
 /**
+ * Hasta cuántas cuentas de Google llega el plan más grande: de ahí para
+ * arriba, el plan es a medida. Se lee de la fila de features del último
+ * plan; si la fila cambia de forma y no hay número, queda `null` y el copy
+ * va sin cifra. Lo usan /precios (titular) y el FAQ.
+ */
+export function topeCuentas(): string | null {
+  const mayor = planes[planes.length - 1];
+  return mayor.features.map((f) => /(\d+(?:\.\d+)*) cuentas? de Google Business/.exec(f.label)?.[1]).find(Boolean) ?? null;
+}
+
+/**
  * Cómo se comunica el plan anual (pedido de Tomás, 27/11/2026): "2 meses
  * gratis" en vez de "−15%". Es el mismo texto que usa la app en Ajustes → Plan.
  * El total anual de Starter y Evolution es exactamente 10 meses; el de Full es

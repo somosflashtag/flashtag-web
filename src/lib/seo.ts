@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { features } from "@/content/features";
 import { planes } from "@/content/planes";
 import { conDescuento, type Promo } from "@/content/promos";
 import { site } from "./site";
@@ -58,6 +59,15 @@ export const organizationSchema = {
   logo: `${site.domain}/marca/logo-flashtag.svg`,
   description: site.description,
   ...(site.proof.fundacion !== null && { foundingDate: String(site.proof.fundacion) }),
+  founder: site.equipo
+    .filter((p) => p.cargo === "Fundador")
+    .map((p) => ({
+      "@type": "Person",
+      name: p.nombre,
+      jobTitle: p.cargo,
+      worksFor: { "@id": `${site.domain}/#organization` },
+      ...(p.linkedin && { sameAs: [p.linkedin] }),
+    })),
   address: {
     "@type": "PostalAddress",
     addressLocality: "Buenos Aires",
@@ -101,10 +111,12 @@ export const websiteSchema = {
   publisher: { "@id": `${site.domain}/#organization` },
 };
 
-export function faqSchema(items: { pregunta: string; respuesta: string }[]) {
+export function faqSchema(items: { pregunta: string; respuesta: string }[], path?: string) {
+  const url = path !== undefined ? `${site.domain}${path}` : undefined;
   return {
     "@context": "https://schema.org",
     "@type": "FAQPage",
+    ...(url && { "@id": `${url}#faq`, url, inLanguage: site.lang, isPartOf: { "@id": `${url}#webpage` } }),
     mainEntity: items.map((f) => ({
       "@type": "Question",
       name: f.pregunta,
@@ -169,6 +181,8 @@ export function howToSchema({
   return {
     "@context": "https://schema.org",
     "@type": "HowTo",
+    "@id": `${url}#howto`,
+    isPartOf: { "@id": `${url}#webpage` },
     name: nombre,
     description: descripcion,
     inLanguage: site.lang,
@@ -200,6 +214,7 @@ export function softwareSchema(promo: Promo | null, extra: Record<string, unknow
     image: `${site.domain}/productos/gama.webp`,
     brand: { "@id": ORGANIZACION_ID },
     publisher: { "@id": ORGANIZACION_ID },
+    featureList: features.map((f) => f.nombre),
     offers: ofertasPlanes(promo),
     ...extra,
   };
@@ -212,6 +227,8 @@ export function softwareSchema(promo: Promo | null, extra: Record<string, unknow
 export type PaginaSchema = {
   path: string;
   nombre: string;
+  /** La misma description que recibe pageMeta(): una sola fuente. */
+  descripcion?: string;
   tipo?: "WebPage" | "AboutPage" | "ContactPage" | "CollectionPage";
   /** @id del tema de la página: SOFTWARE_ID u ORGANIZACION_ID. */
   about?: string;
@@ -229,11 +246,19 @@ export function webPageSchema(p: PaginaSchema, conMigas: boolean) {
     "@id": `${url}#webpage`,
     url,
     name: p.nombre,
+    ...(p.descripcion && { description: recortar(p.descripcion) }),
     inLanguage: site.lang,
     isPartOf: { "@id": `${site.domain}/#website` },
     publisher: { "@id": ORGANIZACION_ID },
     ...(conMigas && { breadcrumb: { "@id": `${url}#migas` } }),
-    ...(p.about && { about: { "@id": p.about } }),
+    /* El producto se define en la home y /precios; donde solo se lo
+       referencia, va un nodo mínimo (sin precios) para que se resuelva acá. */
+    ...(p.about && {
+      about:
+        p.about === SOFTWARE_ID
+          ? { "@type": "SoftwareApplication", "@id": SOFTWARE_ID, name: site.name, url: site.urls.app, applicationCategory: "BusinessApplication" }
+          : { "@id": p.about },
+    }),
     ...(p.mainEntity && { mainEntity: typeof p.mainEntity === "string" ? { "@id": p.mainEntity } : p.mainEntity }),
     ...(p.datePublished && { datePublished: p.datePublished }),
     ...(p.dateModified && { dateModified: p.dateModified }),

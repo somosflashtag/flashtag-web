@@ -35,6 +35,13 @@ export const site = {
     linkedin: "",
   },
 
+  /**
+   * Quiénes están detrás (confirmado por Tomás el 30/11/2026). Solo personas
+   * que aceptaron aparecer. `linkedin` va cuando se confirme la URL: no se
+   * adivina.
+   */
+  equipo: [{ nombre: "Tomás Martín Cazalá", cargo: "Fundador", linkedin: null as string | null }],
+
   contacto: {
     email: "hola@flashtag.tech",
     soporte: "soporte@flashtag.tech",
