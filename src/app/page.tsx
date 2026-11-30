@@ -1,4 +1,6 @@
 import Image from "next/image";
+import { Suspense } from "react";
+import { AlVer } from "@/components/ui/AlVer";
 import Link from "next/link";
 import { JsonLd } from "@/components/JsonLd";
 import { Button } from "@/components/ui/Button";
@@ -104,12 +106,9 @@ export default async function Home() {
   const mapa = await mapaAbierto();
   const promo = promoVigente();
 
-  const pantallas = Object.fromEntries(
-    Object.entries(pantallasPilares).map(([id, Pantalla]) => [id, <Pantalla key={id} />]),
-  );
-  const telefonos = Object.fromEntries(
-    Object.entries(telefonosRubro).map(([slug, Telefono]) => [slug, <Telefono key={slug} />]),
-  );
+  /* Solo la pantalla y el teléfono que se ven al cargar; el resto lo trae
+     `usePanel` cuando el visitante se acerca a las pestañas. */
+  const PantallaInicial = pantallasPilares[pilares[0].funciones[0].pantalla];
   const rubros = paginasRubro.map((r) => ({
     slug: r.slug,
     nombre: r.nav,
@@ -119,6 +118,7 @@ export default async function Home() {
     claves: r.claves,
     foto: rubrosIntro.fotos[r.slug],
   }));
+  const TelefonoInicial = telefonosRubro[rubros[0].slug];
 
   return (
     <Pagina>
@@ -214,16 +214,16 @@ export default async function Home() {
         {/* Fotos: a los costados en pantallas anchas, en par debajo del texto en el resto. */}
         <div className="relative mx-auto mt-10 flex max-w-[520px] justify-center gap-5 px-7 pb-6 xl:pointer-events-none xl:absolute xl:inset-0 xl:mt-0 xl:max-w-none xl:px-0 xl:pb-0">
           <figure
-            className="ft-sube relative aspect-[4/5] w-1/2 -rotate-6 xl:absolute xl:left-[-2%] xl:top-[13%] xl:w-[21vw] xl:max-w-[320px]"
+            className="ft-sube relative aspect-[4/5] w-1/2 max-sm:w-[36%] -rotate-6 xl:absolute xl:left-[-2%] xl:top-[13%] xl:w-[21vw] xl:max-w-[320px]"
             style={{ "--viaje": "-70px" } as React.CSSProperties}
           >
             <div className="foto-a relative size-full overflow-hidden shadow-[var(--shadow-device)]">
-              <Image src={hero.fotos[0].src} alt={hero.fotos[0].alt} fill priority sizes="(min-width: 1280px) 320px, 45vw" className="object-cover" />
+              <Image src={hero.fotos[0].src} alt={hero.fotos[0].alt} fill priority fetchPriority="high" sizes="(min-width: 1280px) 320px, 45vw" className="object-cover" />
             </div>
             <Aviso item={actividad[0]} className="-right-4 bottom-[14%] rotate-6 xl:-right-14" />
           </figure>
           <figure
-            className="ft-sube relative mt-7 aspect-[4/5] w-1/2 rotate-[7deg] xl:absolute xl:right-[-2%] xl:top-[34%] xl:mt-0 xl:w-[21vw] xl:max-w-[320px]"
+            className="ft-sube relative mt-7 aspect-[4/5] w-1/2 max-sm:w-[36%] rotate-[7deg] xl:absolute xl:right-[-2%] xl:top-[34%] xl:mt-0 xl:w-[21vw] xl:max-w-[320px]"
             style={{ "--viaje": "-140px" } as React.CSSProperties}
           >
             <div className="foto-b relative size-full overflow-hidden shadow-[var(--shadow-device)]">
@@ -243,6 +243,7 @@ export default async function Home() {
       </section>
 
       {/* ── CÓMO FUNCIONA: cuatro tarjetas que se ensanchan ──── */}
+      <Suspense>
       <section id="como" className={cn("scroll-mt-24", pad)}>
         <Container>
           <Titulo titulo={loop.titular} bajada={loop.bajada} />
@@ -332,8 +333,10 @@ export default async function Home() {
           </p>
         </Container>
       </section>
+      </Suspense>
 
       {/* ── ES PARA VOS SI…: los dolores, con foto ───────────── */}
+      <Suspense>
       <section id="para-vos" data-tono="noche" className="blk noche grano scroll-mt-24 overflow-hidden py-14 md:py-24">
         <Container>
           <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between md:gap-10">
@@ -388,18 +391,22 @@ export default async function Home() {
           </div>
         </div>
       </section>
+      </Suspense>
 
       {/* ── PILARES: la app por dentro ───────────────────────── */}
+      <Suspense>
       <section id="producto" className={cn("blk scroll-mt-24 bg-brand-soft", pad)}>
         <Container>
           <Titulo titulo={pilaresIntro.titular} bajada={pilaresIntro.bajada} />
           <div data-reveal style={{ "--reveal-delay": "100ms" } as React.CSSProperties}>
-            <Pilares pilares={pilares} pantallas={pantallas} desde={desde} />
+            <Pilares pilares={pilares} inicial={PantallaInicial ? <PantallaInicial /> : null} desde={desde} />
           </div>
         </Container>
       </section>
+      </Suspense>
 
       {/* ── PROBALO VOS: el juego ───────────────────────────── */}
+      <Suspense>
       <section id="probalo" data-tono="noche" className="blk noche grano relative scroll-mt-24 overflow-hidden py-14 md:py-24">
         <Container className="relative">
           <div className="mx-auto max-w-4xl text-center">
@@ -414,24 +421,30 @@ export default async function Home() {
             </p>
           </div>
           <div className="mt-8 md:mt-12" data-reveal="zoom">
-            <Jugar />
+            <AlVer reserva="min-h-[1010px] sm:min-h-[1039px] lg:min-h-[590px]">
+              <Jugar />
+            </AlVer>
           </div>
         </Container>
       </section>
+      </Suspense>
 
       {/* ── RUBROS: pestañas con foto y teléfono ─────────────── */}
+      <Suspense>
       <section id="rubros" className={cn("blk scroll-mt-24 bg-surface", pad)}>
         <Container>
           <h2 data-reveal="blur" className="t-mega max-w-[19ch] text-balance">
             {rubrosIntro.titular} <span className="text-brand">{rubrosIntro.titular2}</span>
           </h2>
           <div data-reveal style={{ "--reveal-delay": "100ms" } as React.CSSProperties}>
-            <RubrosTabs rubros={rubros} telefonos={telefonos} nota={rubrosIntro.bajada} />
+            <RubrosTabs rubros={rubros} inicial={TelefonoInicial ? <TelefonoInicial /> : null} nota={rubrosIntro.bajada} />
           </div>
         </Container>
       </section>
+      </Suspense>
 
       {/* ── SIMULADOR DE MAPS ────────────────────────────────── */}
+      <Suspense>
       <section id="simulador" className={pad}>
         <Container>
           <Titulo
@@ -439,7 +452,9 @@ export default async function Home() {
             bajada="Elegí tu rubro: te mostramos en qué puesto salís en 49 puntos alrededor de tu local, quién te gana en cada uno y qué hacer para subir."
           />
           <div data-reveal="zoom">
-            <SimuladorMaps />
+            <AlVer reserva="min-h-[2300px] md:min-h-[2580px] lg:min-h-[1450px] xl:min-h-[1483px]">
+              <SimuladorMaps />
+            </AlVer>
           </div>
           <div className="mt-6 flex flex-col items-center gap-2 text-center">
             <Button href={cta.primary.href} variant="primary" size="lg" arrow>
@@ -449,8 +464,10 @@ export default async function Home() {
           </div>
         </Container>
       </section>
+      </Suspense>
 
       {/* ── FLASHY ───────────────────────────────────────────── */}
+      <Suspense>
       <section data-tono="noche" className="blk noche grano relative overflow-hidden">
         <Container>
           <div className="relative grid items-center gap-8 py-14 md:gap-12 md:py-24 lg:grid-cols-2">
@@ -475,8 +492,10 @@ export default async function Home() {
           </div>
         </Container>
       </section>
+      </Suspense>
 
       {/* ── CASOS ────────────────────────────────────────────── */}
+      <Suspense>
       <section id="casos" className={cn("blk scroll-mt-24 bg-surface", pad)}>
         <Container>
           <Titulo
@@ -496,8 +515,10 @@ export default async function Home() {
           )}
         </Container>
       </section>
+      </Suspense>
 
       {/* ── TIENDA ───────────────────────────────────────────── */}
+      <Suspense>
       <section id="tienda" className={pad}>
         <Container>
           <div className="grid grid-cols-1 items-center gap-7 lg:grid-cols-[1fr_2fr] lg:gap-10">
@@ -547,8 +568,10 @@ export default async function Home() {
           </div>
         </Container>
       </section>
+      </Suspense>
 
       {/* ── PRECIOS ──────────────────────────────────────────── */}
+      <Suspense>
       <section id="precios" className={cn("blk bg-brand-soft", pad)}>
         <Container>
           <Titulo
@@ -565,8 +588,10 @@ export default async function Home() {
           </p>
         </Container>
       </section>
+      </Suspense>
 
       {/* ── FAQ: título fijo a la izquierda, tarjetas a la derecha ── */}
+      <Suspense>
       <section id="preguntas" className={pad}>
         <Container>
           <div className="grid gap-9 lg:grid-cols-[minmax(0,0.82fr)_minmax(0,1.18fr)] lg:gap-16">
@@ -604,6 +629,7 @@ export default async function Home() {
           </div>
         </Container>
       </section>
+      </Suspense>
 
       {/* ── CIERRE ───────────────────────────────────────────── */}
       <Cierre />

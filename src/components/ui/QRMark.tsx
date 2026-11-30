@@ -25,6 +25,7 @@ export function QRMark({
   return (
     // eslint-disable-next-line @next/next/no-img-element
     <img
+      loading="lazy"
       src="/icon.svg"
       alt=""
       aria-hidden="true"

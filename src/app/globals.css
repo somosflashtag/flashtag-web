@@ -859,7 +859,9 @@ html[data-reveal="on"] [data-reveal-hijos].is-in > * {
     pointer-events: none;
     opacity: 0.32;
     mix-blend-mode: soft-light;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+    /* Tile de 96px: un tile mayor (220px = 48.400 px²) le ganaba al titular
+       como elemento LCP en celular y lo hacía contar como imagen. */
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
   }
 
   /* Vidrio: chips y etiquetas sobre foto o fondo oscuro. */
@@ -1295,4 +1297,12 @@ main:not(:has([data-hero])) {
 }
 html {
   scroll-padding-top: 5.5rem;
+}
+
+/* Secciones bajo el hero: el navegador no las renderiza (ni baja sus fotos)
+   hasta que se acercan. Con el ancho de banda de un celular lento, esas
+   fotos competían con la del hero por el LCP. */
+main section:not([data-hero], [data-hero] section) {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 900px;
 }

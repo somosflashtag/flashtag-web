@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { Glifo } from "@/components/ui/Glifo";
+import { usePanel } from "@/components/app/usePanel";
 import type { Pilar, PilarId } from "@/content/home";
 import { cn } from "@/lib/cn";
 import { site } from "@/lib/site";
@@ -20,8 +21,9 @@ export type Desde = Record<string, { desde: string; href: string; nombre: string
 
 /**
  * La app ordenada por lo que el comercio quiere lograr: cinco pestañas,
- * cuatro funciones por pestaña y una pantalla por función. Las pantallas
- * vienen renderizadas del server; acá solo se elige cuál se ve.
+ * cuatro funciones por pestaña y una pantalla por función. La pantalla
+ * inicial viene renderizada del server (`inicial`); las demás se cargan
+ * cuando el visitante se acerca a las pestañas (`usePanel`).
  *
  * Pestañas con `aria-pressed` y no un tablist completo: cada grupo es un
  * conjunto de botones que cambia el panel de al lado, y así se recorre con
@@ -29,13 +31,15 @@ export type Desde = Record<string, { desde: string; href: string; nombre: string
  */
 export function Pilares({
   pilares,
-  pantallas,
+  inicial,
   desde,
 }: {
   pilares: Pilar[];
-  pantallas: Record<string, React.ReactNode>;
+  inicial: React.ReactNode;
   desde: Desde;
 }) {
+  const { panel, cargar } = usePanel();
+  const pantallaInicial = pilares[0].funciones[0].pantalla;
   const [activo, setActivo] = useState<PilarId>(pilares[0].id);
   const [funcion, setFuncion] = useState<Record<PilarId, string>>(
     () => Object.fromEntries(pilares.map((p) => [p.id, p.funciones[0].pantalla])) as Record<PilarId, string>,
@@ -51,8 +55,10 @@ export function Pilares({
     ).values(),
   ];
 
+  const Pantalla = panel?.pantallasPilares[pantalla];
+
   return (
-    <>
+    <div onPointerEnter={cargar} onTouchStart={cargar} onFocus={cargar}>
       <div className="-mx-5 mb-6 mt-7 flex gap-2 overflow-x-auto px-5 pb-2 pt-1 [scrollbar-width:none] md:mx-0 md:mb-8 md:mt-11 md:grid md:grid-cols-3 md:gap-3 md:overflow-visible md:px-0 md:pb-0 lg:grid-cols-5 [&::-webkit-scrollbar]:hidden">
         {pilares.map((p) => {
           const on = p.id === activo;
@@ -173,11 +179,11 @@ export function Pilares({
             </p>
           )}
           <div key={pantalla} className="ft-fade" aria-live="polite">
-            {pantallas[pantalla]}
+            {Pantalla ? <Pantalla /> : pantalla === pantallaInicial ? inicial : null}
           </div>
           </div>
         </div>
       </div>
-    </>
+    </div>
   );
 }

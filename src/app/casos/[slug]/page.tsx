@@ -148,7 +148,7 @@ export default async function CasoPage({
           </ul>
         }
         visual={
-          <figure className="relative mx-auto w-full max-w-[460px]">
+          <figure className="relative mx-auto w-[40%] min-w-[140px] max-w-[460px] sm:w-full">
             <div className="foto-b relative aspect-square overflow-hidden shadow-[var(--shadow-device)]">
               <Image
                 src={c.foto?.src ?? "/productos/cartel-google.webp"}
@@ -160,7 +160,7 @@ export default async function CasoPage({
               />
             </div>
             {/* El logo viaja desde la tarjeta del caso. Siempre sobre ink. */}
-            <figcaption className="absolute -bottom-5 left-4 flex h-[76px] items-center rounded-[1.5rem] border border-paper/15 bg-ink px-5 shadow-[var(--shadow-device)] md:-left-6">
+            <figcaption className="relative left-1/2 -mt-5 flex h-[76px] w-max max-w-[calc(100vw-2.5rem)] -translate-x-1/2 whitespace-nowrap sm:absolute sm:-bottom-5 sm:left-4 sm:mt-0 sm:w-auto sm:max-w-none sm:translate-x-0 items-center rounded-[1.5rem] border border-paper/15 bg-ink px-5 shadow-[var(--shadow-device)] md:-left-6">
               <Viaja nombre={`caso-${c.slug}`}>
                 <div className="flex h-14 items-center">
                   {c.logo ? (
