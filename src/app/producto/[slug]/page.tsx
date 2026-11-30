@@ -1,7 +1,9 @@
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Analitica } from "@/components/Analitica";
 import { Faq } from "@/components/Faq";
 import { JsonLd } from "@/components/JsonLd";
+import { articulosPublicables } from "@/content/blog";
 import { FidelidadDetalle } from "@/components/FidelidadDetalle";
 import { FormatosDescarga } from "@/components/FormatosDescarga";
 import { MetricasDetalle } from "@/components/MetricasDetalle";
@@ -145,6 +147,25 @@ export default async function ProductoPage({
             <div data-reveal className="mx-auto mt-9 max-w-3xl md:mt-14">
               <Faq items={f.faqs} />
             </div>
+            {/* Las guías del blog que explican esta función (blog.ts → features). */}
+            {(() => {
+              const guias = articulosPublicables.filter((a) => a.features?.includes(f.slug));
+              if (guias.length === 0) return null;
+              return (
+                <p data-reveal="blur" className="mx-auto mt-8 max-w-3xl text-center text-[15px] leading-relaxed text-muted md:text-base">
+                  Para leer más:{" "}
+                  {guias.map((a, i) => (
+                    <span key={a.slug}>
+                      <Link href={`/blog/${a.slug}`} className="font-semibold text-brand underline underline-offset-4">
+                        «{a.titulo}»
+                      </Link>
+                      {i < guias.length - 2 ? ", " : i === guias.length - 2 ? " y " : ""}
+                    </span>
+                  ))}
+                  .
+                </p>
+              );
+            })()}
           </Seccion>
         </>
       )}

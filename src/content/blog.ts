@@ -23,6 +23,8 @@ export type Articulo = {
   minutos: number;
   /** Nombre del .md en content/articulos/. Sin esto no se publica. */
   cuerpo: string | null;
+  /** Slugs de features.ts que la guía explica: la página de esa función la enlaza. */
+  features?: string[];
   /** El caso usa una marca de tercero: requiere autorización (AGENTS.md §5). */
   requiereAutorizacion?: boolean;
 };
@@ -30,6 +32,7 @@ export type Articulo = {
 export const articulos: Articulo[] = [
   {
     slug: "como-conseguir-mas-resenas-en-google",
+    features: ["resenas-ia", "ficha-de-google"],
     categoria: "Reseñas",
     titulo: "Cómo conseguir más reseñas en Google para tu negocio",
     seoTitle: "Cómo conseguir más reseñas en Google",
@@ -41,6 +44,7 @@ export const articulos: Articulo[] = [
   },
   {
     slug: "qr-dinamicos-para-vender-mas",
+    features: ["qr-dinamicos"],
     categoria: "QR & Link Pages",
     titulo: "Cómo usar QR dinámicos para vender más en tu local",
     seoTitle: "Cómo usar QR dinámicos para vender más",
@@ -53,6 +57,7 @@ export const articulos: Articulo[] = [
   },
   {
     slug: "responder-resenas-google-con-ia",
+    features: ["resenas-ia"],
     categoria: "Reseñas con IA",
     titulo: "Guía completa: respondé las reseñas de Google con IA en minutos",
     seoTitle: "Cómo responder reseñas de Google con IA",
@@ -65,6 +70,7 @@ export const articulos: Articulo[] = [
   },
   {
     slug: "5-metricas-comercio-local",
+    features: ["metricas"],
     categoria: "Métricas",
     titulo: "Las 5 métricas que todo comercio local debería mirar cada semana",
     seoTitle: "5 métricas que todo comercio local debe mirar",
@@ -76,6 +82,7 @@ export const articulos: Articulo[] = [
   },
   {
     slug: "programas-de-fidelidad-argentina",
+    features: ["fidelidad"],
     categoria: "Fidelización",
     titulo:
       "Programas de fidelidad para comercios: qué funcionan y qué no en Argentina",
@@ -99,6 +106,7 @@ export const articulos: Articulo[] = [
   },
   {
     slug: "link-page-vs-linktree",
+    features: ["link-pages"],
     categoria: "Link Pages",
     titulo: "Link Page de FlashTag vs Linktree: ¿cuál conviene para tu negocio?",
     seoTitle: "Link Page vs Linktree: cuál conviene a tu negocio",
