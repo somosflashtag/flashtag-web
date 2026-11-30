@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { AppTour } from "@/components/AppTour";
+import { JsonLd } from "@/components/JsonLd";
 import { CartelCodigo } from "@/components/CartelCodigo";
 import { PhoneFrame } from "@/components/app/PhoneFrame";
 import { Mock } from "@/components/app/mocks";
@@ -16,7 +17,7 @@ import { actividad, pilares } from "@/content/home";
 import { cierreComo, formatosIntro, pasos, pasosIntro, pasosSeccion, recorrido } from "@/content/pasos";
 import { formatos, productos } from "@/content/productos";
 import { cn } from "@/lib/cn";
-import { pageMeta } from "@/lib/seo";
+import { howToSchema, pageMeta } from "@/lib/seo";
 import { cta } from "@/lib/site";
 
 export const metadata = pageMeta({
@@ -25,6 +26,15 @@ export const metadata = pageMeta({
     "De comprar un cartel a ver métricas en el dashboard, en menos de 48 horas. Los cuatro pasos para empezar con FlashTag y un recorrido por la app.",
   path: "/como-funciona",
 });
+
+/**
+ * La respuesta corta a "¿cómo empiezo con FlashTag?", armada con los títulos
+ * de los pasos: es la que leen los buscadores y los asistentes.
+ */
+const resumenPasos = `${pasos
+  .map((p, i) => (i === 0 ? p.titulo : p.titulo.charAt(0).toLowerCase() + p.titulo.slice(1)))
+  .join(", ")
+  .replace(/, ([^,]*)$/, " y $1")}. ${pasosIntro.bajada}`;
 
 /** El ícono de cada función del recorrido: el mismo que lleva en los pilares de la home. */
 const glifos = Object.fromEntries(
@@ -112,6 +122,15 @@ export default function ComoFuncionaPage() {
 
   return (
     <Pagina>
+      <JsonLd
+        id="ld-howto"
+        data={howToSchema({
+          nombre: "Cómo empezar con FlashTag",
+          descripcion: pasosIntro.bajada,
+          path: "/como-funciona",
+          pasos,
+        })}
+      />
       {/* ── HERO ─────────────────────────────────────────────── */}
       <HeroPagina
         migas={[{ label: "Inicio", href: "/" }, { label: "Cómo funciona" }]}
@@ -137,14 +156,16 @@ export default function ComoFuncionaPage() {
               {pasosSeccion.titular} <span className="text-brand">{pasosSeccion.destacado}</span>
             </>
           }
+          bajada={resumenPasos}
         />
         <ol className="pasos carrusel carrusel-ancho mt-9 gap-4 md:mt-14 md:grid md:grid-cols-2" data-reveal>
           {pasos.map((p, i) => (
             <li
               key={p.titulo}
+              id={`paso-${i + 1}`}
               tabIndex={0}
               className={cn(
-                "paso group relative flex h-[470px] flex-col justify-end overflow-hidden rounded-[2rem] p-6 text-paper outline-offset-4 md:h-[500px] lg:h-auto lg:p-7",
+                "paso group scroll-mt-24 relative flex h-[470px] flex-col justify-end overflow-hidden rounded-[2rem] p-6 text-paper outline-offset-4 md:h-[500px] lg:h-auto lg:p-7",
                 `paso-${p.tono}`,
               )}
             >
