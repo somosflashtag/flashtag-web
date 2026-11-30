@@ -59,6 +59,15 @@ export const organizationSchema = {
   logo: `${site.domain}/marca/logo-flashtag.svg`,
   description: site.description,
   ...(site.proof.fundacion !== null && { foundingDate: String(site.proof.fundacion) }),
+  founder: site.equipo
+    .filter((p) => p.cargo === "Fundador")
+    .map((p) => ({
+      "@type": "Person",
+      name: p.nombre,
+      jobTitle: p.cargo,
+      worksFor: { "@id": `${site.domain}/#organization` },
+      ...(p.linkedin && { sameAs: [p.linkedin] }),
+    })),
   address: {
     "@type": "PostalAddress",
     addressLocality: "Buenos Aires",

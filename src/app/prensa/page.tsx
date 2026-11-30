@@ -100,7 +100,7 @@ export default function PrensaPage() {
               .
             </p>
             <p data-reveal="blur" className="t-lead measure mt-4 text-muted">
-              Fundada en {site.proof.fundacion} en Buenos Aires, hoy vende carteles, tarjetas y stickers por e-commerce y opera su propia
+              Fundada en {site.proof.fundacion} en Buenos Aires por {site.equipo[0].nombre}, hoy vende carteles, tarjetas y stickers por e-commerce y opera su propia
               aplicación.
             </p>
             <dl data-reveal className="mt-8 flex flex-wrap gap-4">
