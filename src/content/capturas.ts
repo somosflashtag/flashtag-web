@@ -19,6 +19,7 @@ export const capturas = {
   "tel-fidelidad": "Tarjeta de sellos del programa de fidelidad, como la ve el cliente en su celular",
   "tel-ruleta": "Ruleta de premios de FlashTag, como la ve el cliente al escanear",
   "tel-pixeles": "Anuncios y medición en la app de FlashTag: GA4, Meta Pixel y Tag Manager",
+  "tel-flashcard": "FlashCard de un vendedor, como la ve quien escanea su QR",
   "tel-carta": "Carta digital de un comercio hecha con FlashTag, vista en el celular",
 
   /* El ejemplo de cada rubro: una Link Page real */
