@@ -26,9 +26,8 @@ import { pantallasPilares, telefonosRubro } from "@/components/app/panel";
 import { casosConDetalle, rubros as rubrosCasos } from "@/content/casos";
 import { features } from "@/content/features";
 import { faqs } from "@/content/faq";
-import { planes } from "@/content/planes";
 import { precioARS, productos, tienda } from "@/content/productos";
-import { promoVigente } from "@/content/promos";
+import { promoVigente, type Promo } from "@/content/promos";
 import { paginasRubro } from "@/content/rubros";
 import {
   actividad,
@@ -46,11 +45,11 @@ import {
 } from "@/content/home";
 import { cta, site } from "@/lib/site";
 import { mapaAbierto } from "@/lib/mapa";
-import { faqSchema, pageMeta } from "@/lib/seo";
+import { faqSchema, ofertasPlanes, pageMeta } from "@/lib/seo";
 import { cn } from "@/lib/cn";
 
 export const metadata = pageMeta({
-  title: "FlashTag — Carteles con QR y NFC, reseñas con IA y fidelidad para tu local",
+  title: "Carteles QR y NFC con reseñas IA para tu local — FlashTag",
   description:
     "Carteles con QR y NFC conectados a una app: reseñas de Google respondidas con IA, contactos, club de fidelidad en la Wallet y métricas. Probala gratis.",
   path: "/",
@@ -58,23 +57,19 @@ export const metadata = pageMeta({
 
 const faqsHome = faqs.filter((f) => f.mostrarEn.includes("home"));
 
-const softwareSchema = {
-  "@context": "https://schema.org",
-  "@type": "SoftwareApplication",
-  name: "FlashTag",
-  applicationCategory: "BusinessApplication",
-  operatingSystem: "Web",
-  url: site.urls.app,
-  publisher: { "@id": `${site.domain}/#organization` },
-  featureList: features.map((f) => f.nombre),
-  offers: planes.map((p) => ({
-    "@type": "Offer",
-    name: p.nombre,
-    price: String(p.precioMensual),
-    priceCurrency: "USD",
-    description: p.paraQuien,
-  })),
-};
+function softwareSchema(promo: Promo | null) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    name: "FlashTag",
+    applicationCategory: "BusinessApplication",
+    operatingSystem: "Web",
+    url: site.urls.app,
+    publisher: { "@id": `${site.domain}/#organization` },
+    featureList: features.map((f) => f.nombre),
+    offers: ofertasPlanes(promo),
+  };
+}
 
 /** "Desde qué plan" de cada funcionalidad con página propia. */
 const desde: Desde = Object.fromEntries(
@@ -139,7 +134,7 @@ export default async function Home() {
   return (
     <Pagina>
       <div aria-hidden="true" className="ft-progreso fixed inset-x-0 top-0 z-[60] h-[3px] origin-left bg-gold" />
-      <JsonLd id="ld-software" data={softwareSchema} />
+      <JsonLd id="ld-software" data={softwareSchema(promo)} />
       <JsonLd id="ld-faq-home" data={faqSchema(faqsHome)} />
 
       {/* ── HERO ─────────────────────────────────────────────── */}
@@ -147,13 +142,16 @@ export default async function Home() {
         <Confeti piezas={confetiHero} />
         <Container className="relative z-10">
           <div className="mx-auto max-w-[760px] pt-[104px] text-center md:pt-[136px] xl:pt-[148px]">
-            <h1 className="font-display text-[clamp(1.75rem,0.75rem+4.6vw,4.5rem)] font-bold leading-[1.04] tracking-[-0.045em]">
-              <span className="sr-only">{hero.accesible}</span>
-              <span aria-hidden="true" className="ft-llega block">
-                {hero.titular}
-              </span>
+            {/* El h1 trae solo la oración completa; el titular que rota es visual y va aparte,
+                así buscadores y lectores no leen las seis frases pegadas. */}
+            <h1 className="sr-only">{hero.accesible}</h1>
+            <div
+              aria-hidden="true"
+              className="font-display text-[clamp(1.75rem,0.75rem+4.6vw,4.5rem)] font-bold leading-[1.04] tracking-[-0.045em]"
+            >
+              <span className="ft-llega block">{hero.titular}</span>
               <FraseRota frases={hero.frases} />
-            </h1>
+            </div>
             <p
               className="ft-llega t-lead mx-auto mt-5 max-w-[46ch] text-paper/80 md:mt-7"
               style={{ animationDelay: "120ms" }}
@@ -239,7 +237,8 @@ export default async function Home() {
             style={{ "--viaje": "-140px" } as React.CSSProperties}
           >
             <div className="foto-b relative size-full overflow-hidden shadow-[var(--shadow-device)]">
-              <Image src={hero.fotos[1].src} alt={hero.fotos[1].alt} fill priority fetchPriority="high" sizes="(min-width: 1280px) 320px, 45vw" className="object-cover" />
+              {/* Una sola imagen con prioridad (la primera, que es el LCP): dos compiten por la red. */}
+              <Image src={hero.fotos[1].src} alt={hero.fotos[1].alt} fill loading="eager" sizes="(min-width: 1280px) 320px, 45vw" className="object-cover" />
             </div>
             <Aviso item={actividad[1]} className="-left-4 top-[12%] -rotate-[7deg] [animation-delay:-2.5s] xl:-left-16" />
           </figure>
@@ -293,7 +292,7 @@ export default async function Home() {
                       <Glifo id={p.glifo} size={22} />
                     </span>
                     <h3 className="mt-3.5 font-display text-[1.5rem] font-bold leading-[1.08] tracking-[-0.035em]">
-                      <span className="mr-2 text-[13px] font-semibold tracking-normal text-gold tnum">0{i + 1}</span>
+                      <span aria-hidden="true" className="mr-2 text-[13px] font-semibold tracking-normal text-gold tnum">0{i + 1}</span>
                       {p.titulo}
                     </h3>
                     <div className="paso-texto">
@@ -332,6 +331,11 @@ export default async function Home() {
               </li>
             ))}
           </ul>
+          <p className="mt-8 text-center">
+            <Link href="/como-funciona" className="t-caption font-semibold text-brand underline underline-offset-4">
+              Ver cómo funciona, paso a paso
+            </Link>
+          </p>
         </Container>
       </section>
 
@@ -364,9 +368,16 @@ export default async function Home() {
                       <Image src={d.foto.src} alt={copia === 0 ? d.foto.alt : ""} fill sizes="360px" className="object-cover" />
                       <span aria-hidden="true" className="velo absolute inset-0" />
                       <span className="vidrio absolute left-5 top-5 rounded-full px-3.5 py-1.5 text-[13px] font-bold">{d.etiqueta}</span>
-                      <h3 className="relative font-display text-[1.5rem] font-semibold leading-[1.12] tracking-[-0.035em] text-paper/80 md:text-[1.625rem]">
-                        {d.dolor} <b className="font-bold text-paper">{d.remate}</b>
-                      </h3>
+                      {/* La segunda copia es solo el loop visual: no suma headings repetidos. */}
+                      {copia === 0 ? (
+                        <h3 className="relative font-display text-[1.5rem] font-semibold leading-[1.12] tracking-[-0.035em] text-paper/80 md:text-[1.625rem]">
+                          {d.dolor} <b className="font-bold text-paper">{d.remate}</b>
+                        </h3>
+                      ) : (
+                        <p className="relative font-display text-[1.5rem] font-semibold leading-[1.12] tracking-[-0.035em] text-paper/80 md:text-[1.625rem]">
+                          {d.dolor} <b className="font-bold text-paper">{d.remate}</b>
+                        </p>
+                      )}
                       <div className="dolor-solucion relative">
                         <div>
                           <p className="flex gap-2 pt-3 text-[15px] leading-snug text-paper">
@@ -567,7 +578,7 @@ export default async function Home() {
           <div className="grid gap-9 lg:grid-cols-[minmax(0,0.82fr)_minmax(0,1.18fr)] lg:gap-16">
             <div className="lg:sticky lg:top-28 lg:self-start">
               <h2 data-reveal="blur" className="t-mega">
-                {faqHome.titular}
+                {faqHome.titular}{" "}
                 <br />
                 {faqHome.titular2}
               </h2>

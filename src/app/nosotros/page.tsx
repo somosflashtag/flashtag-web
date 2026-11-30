@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import { Button } from "@/components/ui/Button";
 import { Cierre } from "@/components/ui/Cierre";
 import { Glifo, type GlifoId } from "@/components/ui/Glifo";
@@ -13,7 +14,7 @@ import { pageMeta } from "@/lib/seo";
 import { cta, site } from "@/lib/site";
 
 export const metadata = pageMeta({
-  title: "Nosotros",
+  title: "Nosotros: marketing para comercios locales",
   description:
     "FlashTag nació en Buenos Aires con una convicción simple: los comercios locales merecen las mismas herramientas de marketing que las grandes marcas.",
   path: "/nosotros",
@@ -61,6 +62,22 @@ export default function NosotrosPage() {
                 {p}
               </p>
             ))}
+
+            <p data-reveal="blur" className="measure mt-5 text-[15px] leading-relaxed text-muted">
+              Si querés ver qué hacemos en concreto: mirá{" "}
+              <Link href="/como-funciona" className="font-semibold text-brand underline underline-offset-4">
+                cómo funciona FlashTag
+              </Link>
+              , los{" "}
+              <Link href="/casos" className="font-semibold text-brand underline underline-offset-4">
+                casos de comercios que lo usan
+              </Link>{" "}
+              y los{" "}
+              <Link href="/precios" className="font-semibold text-brand underline underline-offset-4">
+                planes y precios
+              </Link>
+              .
+            </p>
 
             {/* Un solo dato duro: el año. El contador de comercios queda fuera
                 hasta que site.proof tenga un número que podamos sostener. */}

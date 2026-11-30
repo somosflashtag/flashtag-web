@@ -59,6 +59,11 @@ export type Feature = {
   bajada: string;
   analogia?: string;
   casos: string[];
+  /**
+   * Preguntas frecuentes de esta página. Salen de lo que la propia página ya
+   * dice (entrada, pasos, plan): nada que no esté publicado. Suman FAQPage.
+   */
+  faqs?: { pregunta: string; respuesta: string }[];
   /** Cómo funciona, en tres pasos. */
   pasos: { titulo: string; texto: string }[];
   /**
@@ -97,6 +102,29 @@ const base: Omit<Feature, "bajada">[] = [
     slug: "qr-dinamicos",
     nombre: "QR dinámicos",
     corto: "Un QR para lo que necesites hoy",
+    seoTitle: "QR dinámicos editables con métricas de escaneo",
+    faqs: [
+      {
+        pregunta: "¿Qué diferencia hay entre un QR dinámico y uno estático?",
+        respuesta:
+          "Un QR estático lleva el destino codificado en el dibujo: si querés cambiarlo, tenés que generar otro e imprimir de nuevo. En un QR dinámico el dibujo impreso no cambia y el destino lo editás desde la app.",
+      },
+      {
+        pregunta: "¿Puedo cambiar a dónde apunta el QR después de imprimirlo?",
+        respuesta:
+          "Sí. Cambiás el destino cuando quieras desde el celular, al instante: una promo, el menú de temporada, un formulario de turnos. El QR impreso sigue siendo el mismo.",
+      },
+      {
+        pregunta: "¿En qué formatos puedo descargar el QR?",
+        respuesta:
+          "En PNG para las redes y en EPS o PDF en CMYK para la imprenta, así se lo pasás directo a tu diseñador.",
+      },
+      {
+        pregunta: "¿Qué puedo medir de cada escaneo?",
+        respuesta:
+          "Cuántos escaneos hubo, cuántas personas distintas fueron, a qué hora y desde qué dispositivo. Los QR dinámicos están incluidos desde el plan Free.",
+      },
+    ],
     seoDescription:
       "Creá un QR y cambiá su destino cuando quieras desde el celular: una promo, un menú, un formulario. Con métricas de cada escaneo. Gratis en el plan Free.",
     titular: "Creá un QR que apunta a lo que vos decidas",
@@ -137,9 +165,92 @@ const base: Omit<Feature, "bajada">[] = [
     desde: "Free",
   },
   {
+    slug: "carta-digital",
+    nombre: "Carta digital y menú QR",
+    corto: "Tu menú en el celular de cada mesa",
+    seoTitle: "Carta digital y menú QR para tu restaurante",
+    seoDescription:
+      "Tu menú en un QR: el cliente escanea en la mesa y ve tu carta en el celular. Cambiás platos y precios desde la app, sin reimprimir. Desde el plan Starter.",
+    faqs: [
+      {
+        pregunta: "¿Qué es una carta digital con QR?",
+        respuesta:
+          "Es tu menú en el celular del cliente: escanea el QR de la mesa y ve tu carta al instante, sin descargar ninguna app.",
+      },
+      {
+        pregunta: "¿Puedo cambiar platos y precios sin reimprimir?",
+        respuesta:
+          "Sí. Los cambiás desde la app y el cambio se ve en todas las mesas. El QR impreso sigue siendo el mismo.",
+      },
+      {
+        pregunta: "¿Sirve solo para restaurantes?",
+        respuesta:
+          "No. Sirve para cualquier local con un menú o una lista de precios: cafés, bares, heladerías, panaderías o el restaurante de un hotel.",
+      },
+      {
+        pregunta: "¿Desde qué plan está incluida?",
+        respuesta: "Desde el plan Starter. El plan Free no la incluye.",
+      },
+    ],
+    titular: "Tu carta, en el celular de cada mesa",
+    destacado: "de cada mesa",
+    entrada:
+      "Tu cliente escanea el QR de la mesa y ve tu carta al instante, sin descargar nada. Vos cambiás platos y precios desde la app, y el cambio se ve en todas las mesas.",
+    ampliacion:
+      "Como el QR no cambia, no reimprimís nada cuando sube un precio o sale el plato del día. Y como es un QR de FlashTag, cada escaneo queda medido en tus métricas.",
+    analogia: "Es la carta de siempre, pero no la volvés a imprimir nunca más.",
+    casos: [
+      "Subir precios sin reimprimir la carta",
+      "El plato del día, cargado a la mañana",
+      "La misma carta en las mesas y en tu Link Page",
+      "Saber a qué hora se abre más la carta",
+    ],
+    pasos: [
+      {
+        titulo: "Cargás tu carta",
+        texto: "Tus platos y tus precios, desde la app. Sin diseñador ni imprenta.",
+      },
+      {
+        titulo: "La conectás al QR de la mesa",
+        texto: "Un cartel o un sticker de FlashTag en cada mesa, o un QR dinámico donde lo necesites.",
+      },
+      {
+        titulo: "La cambiás cuando quieras",
+        texto: "Un precio nuevo o un plato del día: lo cambiás y ya se ve en todas las mesas.",
+      },
+    ],
+    mock: "carta",
+    glifo: "menu",
+    foto: "restaurante",
+    planes: ["carta digital"],
+    desde: "Starter",
+  },
+  {
     slug: "link-pages",
     nombre: "Link Pages",
     corto: "Tu minisitio con métricas por botón",
+    seoTitle: "Link Pages: tu minisitio con WhatsApp y menú",
+    faqs: [
+      {
+        pregunta: "¿Qué es una Link Page?",
+        respuesta:
+          "Es un minisitio propio con botones a WhatsApp, Google Maps, menú, catálogo, redes y promos. Lleva tu marca y lo editás en un minuto.",
+      },
+      {
+        pregunta: "¿Necesito un diseñador o saber programar?",
+        respuesta: "No. Elegís tu logo, tus colores y los botones que quieras, sin diseñador ni código.",
+      },
+      {
+        pregunta: "¿Puedo saber qué botones usan mis clientes?",
+        respuesta:
+          "Sí. Ves las visitas, los clics por botón y de dónde llegó cada una. Si nadie toca \"Reservar\", ya sabés qué cambiar.",
+      },
+      {
+        pregunta: "¿La Link Page tiene costo?",
+        respuesta:
+          "No. La Link Page está incluida en el plan Free, que es gratis para siempre: creás tu cuenta y la armás sin tarjeta. Los planes pagos suman más Link Pages por cuenta.",
+      },
+    ],
     seoDescription:
       "Tu minisitio con botones a WhatsApp, menú, reservas y redes. Con tu marca, editable en un minuto y con los clics medidos por botón. Gratis en el plan Free.",
     titular: "Tu minisitio, conectado al cartel de tu local",
@@ -177,6 +288,29 @@ const base: Omit<Feature, "bajada">[] = [
     slug: "resenas-ia",
     nombre: "Reseñas con IA",
     corto: "Respuestas automáticas con la voz de tu marca",
+    seoTitle: "Responder reseñas de Google con IA, automático",
+    faqs: [
+      {
+        pregunta: "¿Cómo responde FlashTag mis reseñas de Google?",
+        respuesta:
+          "Conectás tu cuenta de Google Business y FlashTag responde cada reseña con la voz de tu marca. Vos definís el tono, el saludo, la firma y las palabras que usás y las que no.",
+      },
+      {
+        pregunta: "¿Puedo aprobar las respuestas antes de que se publiquen?",
+        respuesta:
+          "Sí. Podés revisar cada respuesta antes de publicar o dejar que salgan solas. Las reseñas de 1 a 3 estrellas siempre requieren tu aprobación.",
+      },
+      {
+        pregunta: "¿Qué es el filtro de reseñas?",
+        respuesta:
+          "Es una landing previa que activás en tus carteles de Google: el cliente contento sigue a Google y el disconforme te escribe a vos, antes de que sea una reseña pública.",
+      },
+      {
+        pregunta: "¿Desde qué plan puedo usar Reseñas con IA?",
+        respuesta:
+          "Desde el plan Starter. El plan Free no la incluye. Para usarla conectás tu cuenta de Google Business, y cada plan pago trae un cupo mensual de reseñas respondidas con IA que podés ver en Precios.",
+      },
+    ],
     seoDescription:
       "Conectá tu Google Business y FlashTag responde cada reseña con la voz de tu marca. Vos definís el tono y aprobás antes de publicar. Desde el plan Starter.",
     titular: "Tus reseñas de Google, respondidas solas y con tu voz",
@@ -218,6 +352,28 @@ const base: Omit<Feature, "bajada">[] = [
     seoDescription:
       "Escaneos totales y únicos, mapa de calor por hora, ranking de ciudades y export a CSV. Mirá qué funciona en tu local y qué conviene cambiar.",
     seoTitle: "Métricas de QR: qué mide FlashTag en cada escaneo",
+    faqs: [
+      {
+        pregunta: "¿Qué mide FlashTag en cada escaneo?",
+        respuesta:
+          "Totales, únicos y visitas; el día y la hora en un mapa de calor; la ciudad, el dispositivo y qué producto lo generó.",
+      },
+      {
+        pregunta: "¿Tengo que configurar algo para medir?",
+        respuesta:
+          "No. Cada escaneo, toque NFC, giro de ruleta y canje queda registrado sin configurar nada.",
+      },
+      {
+        pregunta: "¿Puedo exportar los datos?",
+        respuesta:
+          "Sí. Desde el plan Starter exportás las métricas a CSV y las abrís en Excel o Google Sheets para cruzarlas con tus ventas. En el plan Free las ves en el panel, sin exportación.",
+      },
+      {
+        pregunta: "¿Desde qué plan puedo ver las métricas?",
+        respuesta:
+          "Desde el plan Free, que es gratis: ves los escaneos y los clics de tus QR. Los planes pagos suman las métricas avanzadas de Google Business y la exportación a CSV.",
+      },
+    ],
     titular: "Métricas de cómo tus clientes interactúan con tu negocio",
     destacado: "con tu negocio",
     entrada:
@@ -254,6 +410,29 @@ const base: Omit<Feature, "bajada">[] = [
     slug: "fidelidad",
     nombre: "Programa de fidelidad",
     corto: "Una comunidad que te elige y vuelve",
+    seoTitle: "Fidelidad digital en Apple y Google Wallet",
+    faqs: [
+      {
+        pregunta: "¿Mis clientes tienen que descargar una app?",
+        respuesta:
+          "No. Escanean el QR o apoyan el teléfono y guardan la tarjeta en Apple Wallet o Google Wallet.",
+      },
+      {
+        pregunta: "¿Qué tipos de programa puedo armar?",
+        respuesta:
+          "Sellos, puntos, cashback, descuentos, cupones, membresías, gift cards o packs de sesiones. Elegís la modalidad, ponés tu logo y definís tu esquema de premios.",
+      },
+      {
+        pregunta: "¿Cómo canjea un premio el cliente?",
+        respuesta:
+          "Muestra el código desde su celular, vos lo validás en la app y el canje queda registrado.",
+      },
+      {
+        pregunta: "¿Desde qué plan está incluido?",
+        respuesta:
+          "Desde el plan Starter; el plan Free no lo incluye. Cada plan pago tiene un tope de miembros activos que crece con el plan: el detalle está en la página de Precios.",
+      },
+    ],
     seoDescription:
       "Sellos, puntos, cashback o membresías en Apple Wallet y Google Wallet. Tu cliente no descarga ninguna app: escanea y la guarda. Desde el plan Starter.",
     titular: "Tu programa de fidelidad, en la billetera del celular de tu cliente",
@@ -294,6 +473,7 @@ const base: Omit<Feature, "bajada">[] = [
     slug: "ruleta",
     nombre: "Ruleta de premios",
     corto: "Una experiencia gamificada con tu marca",
+    seoTitle: "Ruleta de premios con QR para tu local",
     seoDescription:
       "El cliente escanea, gira y se lleva un premio. Vos elegís premios, colores y porcentaje de suerte. Gratis con la compra de tu producto FlashTag.",
     titular: "Divertí a tus clientes y dales algo a cambio",
@@ -382,7 +562,7 @@ const base: Omit<Feature, "bajada">[] = [
     slug: "posicion-en-maps",
     nombre: "Posición en Maps",
     corto: "En qué puesto salís, cuadra por cuadra",
-    seoTitle: "Posición en Google Maps: medí en qué puesto aparece tu local",
+    seoTitle: "Posición en Google Maps: medí tu puesto",
     seoDescription:
       "Elegí una búsqueda y mirá en qué puesto aparece tu local en Google Maps desde cada punto del barrio, y quién te gana. Desde el plan Starter.",
     titular: "Mirá en qué puesto aparece tu local en Maps, cuadra por cuadra",
@@ -424,7 +604,7 @@ const base: Omit<Feature, "bajada">[] = [
     slug: "ficha-de-google",
     nombre: "Ficha de Google",
     corto: "Tu ficha al día y protegida, sin entrar a Google",
-    seoTitle: "Ficha de Google Business: gestionala y protegela desde FlashTag",
+    seoTitle: "Ficha de Google Business: gestión y protección",
     seoDescription:
       "Editá horarios, feriados, fotos y publicaciones de tu ficha de Google desde FlashTag. Con auditoría sobre 100 y protección ante cambios de terceros.",
     titular: "Tu ficha de Google al día y protegida, sin entrar a Google",

@@ -42,7 +42,7 @@ export async function generateMetadata({
   const a = articulos.find((x) => x.slug === slug);
   if (!a) return {};
   return pageMeta({
-    title: a.titulo,
+    title: a.seoTitle ?? a.titulo,
     description: a.bajada,
     path: `/blog/${a.slug}`,
   });
@@ -70,6 +70,8 @@ export default async function ArticuloPage({
     headline: a.titulo,
     description: a.bajada,
     datePublished: a.fecha,
+    dateModified: a.actualizado ?? a.fecha,
+    image: `${site.domain}/blog/${a.slug}/opengraph-image`,
     inLanguage: site.lang,
     author: { "@type": "Organization", name: site.name },
     publisher: { "@id": `${site.domain}/#organization` },

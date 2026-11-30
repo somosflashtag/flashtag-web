@@ -1,5 +1,7 @@
 import { notFound } from "next/navigation";
 import { Analitica } from "@/components/Analitica";
+import { Faq } from "@/components/Faq";
+import { JsonLd } from "@/components/JsonLd";
 import { FidelidadDetalle } from "@/components/FidelidadDetalle";
 import { FormatosDescarga } from "@/components/FormatosDescarga";
 import { MetricasDetalle } from "@/components/MetricasDetalle";
@@ -13,7 +15,7 @@ import { HeroPagina } from "@/components/ui/HeroPagina";
 import { Pagina } from "@/components/ui/Pagina";
 import { analiticaPara } from "@/content/analitica";
 import { features } from "@/content/features";
-import { pageMeta } from "@/lib/seo";
+import { faqSchema, pageMeta } from "@/lib/seo";
 import { cta } from "@/lib/site";
 import { EnQuePlan, glifoDe, Pasos, RestoDeLaApp, Usos, visualDe } from "./secciones";
 
@@ -76,7 +78,7 @@ export default async function ProductoPage({
   return (
     <Pagina>
       <HeroPagina
-        migas={[{ label: "Inicio", href: "/" }, { label: "Producto", href: "/como-funciona" }, { label: f.nombre }]}
+        migas={[{ label: "Inicio", href: "/" }, { label: f.nombre }]}
         glifo={glifoDe(f)}
         etiqueta={
           <>
@@ -126,6 +128,25 @@ export default async function ProductoPage({
       <EnQuePlan f={f} />
 
       <RestoDeLaApp otras={otras} />
+
+      {f.faqs && (
+        <>
+          <JsonLd id="ld-faq-producto" data={faqSchema(f.faqs)} />
+          <Seccion tono="lila" id="preguntas" ariaLabelledby="faq-titulo">
+            <Titulo
+              id="faq-titulo"
+              titulo={
+                <>
+                  Preguntas frecuentes sobre <span className="text-brand">{f.nombre}</span>
+                </>
+              }
+            />
+            <div data-reveal className="mx-auto mt-9 max-w-3xl md:mt-14">
+              <Faq items={f.faqs} />
+            </div>
+          </Seccion>
+        </>
+      )}
 
       <Cierre titular="Probalo" destacado="en tu local." bajada="Empezá gratis, sin tarjeta de crédito. Setup en minutos." />
     </Pagina>

@@ -1,10 +1,19 @@
 import type { Metadata } from "next";
+import { planes } from "@/content/planes";
+import { conDescuento, type Promo } from "@/content/promos";
 import { site } from "./site";
+
+/** Google corta la meta description cerca de los 160 caracteres: se corta en una palabra entera. */
+export function recortar(texto: string, max = 158): string {
+  if (texto.length <= max) return texto;
+  const corte = texto.slice(0, max - 1);
+  return `${corte.slice(0, corte.lastIndexOf(" ")).replace(/[\s.,;:¿¡-]+$/, "")}…`;
+}
 
 /** Construye metadata por página: title, description, canonical y OG. */
 export function pageMeta({
   title,
-  description,
+  description: descripcion,
   path,
   ogImage,
 }: {
@@ -14,6 +23,7 @@ export function pageMeta({
   ogImage?: string;
 }): Metadata {
   const url = `${site.domain}${path}`;
+  const description = recortar(descripcion);
 
   /* La imagen OG la genera cada segmento con opengraph-image.tsx (ver lib/og).
      Solo se fuerza una acá cuando la página trae la suya. */
@@ -45,12 +55,29 @@ export const organizationSchema = {
   "@id": `${site.domain}/#organization`,
   name: site.name,
   url: `${site.domain}/`,
+  logo: `${site.domain}/marca/logo-flashtag.svg`,
   description: site.description,
   address: {
     "@type": "PostalAddress",
     addressLocality: "Buenos Aires",
     addressCountry: "AR",
   },
+  contactPoint: [
+    {
+      "@type": "ContactPoint",
+      contactType: "sales",
+      url: site.urls.whatsapp,
+      areaServed: "AR",
+      availableLanguage: "es",
+    },
+    {
+      "@type": "ContactPoint",
+      contactType: "customer support",
+      url: site.urls.whatsapp,
+      areaServed: "AR",
+      availableLanguage: "es",
+    },
+  ],
   sameAs: Object.values(site.social).filter(Boolean),
 };
 
@@ -72,6 +99,76 @@ export function faqSchema(items: { pregunta: string; respuesta: string }[]) {
       "@type": "Question",
       name: f.pregunta,
       acceptedAnswer: { "@type": "Answer", text: f.respuesta },
+    })),
+  };
+}
+
+/** `hasta` es exclusivo y en UTC (promos.ts): el último día válido es el anterior, en hora argentina. */
+const ultimoDiaPromo = (promo: Promo) => new Date(Date.parse(promo.hasta) - 3 * 3_600_000 - 1).toISOString().slice(0, 10);
+
+/**
+ * Una oferta por plan y por moneda, con el precio mensual que muestran las
+ * tarjetas de /precios (pesos por defecto, dólares con el selector). Con una
+ * promo vigente lleva el precio rebajado y hasta cuándo vale: lo que leen
+ * Google y los asistentes tiene que coincidir con lo que ve el visitante.
+ */
+export function ofertasPlanes(promo: Promo | null) {
+  return planes.flatMap((p) => {
+    const rebaja = promo !== null && p.precioMensual > 0;
+    return (
+      [
+        ["ARS", p.precioARS],
+        ["USD", p.precioMensual],
+      ] as const
+    ).map(([moneda, lista]) => {
+      const price = String(rebaja ? conDescuento(lista, promo) : lista);
+      return {
+        "@type": "Offer",
+        name: `Plan ${p.nombre}`,
+        description: p.paraQuien,
+        price,
+        priceCurrency: moneda,
+        availability: "https://schema.org/InStock",
+        url: `${site.domain}/precios`,
+        ...(rebaja && { priceValidUntil: ultimoDiaPromo(promo) }),
+        priceSpecification: {
+          "@type": "UnitPriceSpecification",
+          price,
+          priceCurrency: moneda,
+          valueAddedTaxIncluded: true,
+          referenceQuantity: { "@type": "QuantitativeValue", value: 1, unitCode: "MON" },
+        },
+      };
+    });
+  });
+}
+
+/** Pasos numerados (HowTo): los motores de respuesta los citan como secuencia. */
+export function howToSchema({
+  nombre,
+  descripcion,
+  path,
+  pasos,
+}: {
+  nombre: string;
+  descripcion: string;
+  path: string;
+  pasos: { titulo: string; texto: string }[];
+}) {
+  const url = `${site.domain}${path}`;
+  return {
+    "@context": "https://schema.org",
+    "@type": "HowTo",
+    name: nombre,
+    description: descripcion,
+    inLanguage: site.lang,
+    url,
+    step: pasos.map((p, i) => ({
+      "@type": "HowToStep",
+      position: i + 1,
+      name: p.titulo,
+      text: p.texto,
+      url: `${url}#paso-${i + 1}`,
     })),
   };
 }

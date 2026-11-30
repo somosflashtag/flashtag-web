@@ -15,7 +15,7 @@ export function Faq({
   inicial,
   variante = "lista",
 }: {
-  items: FaqItem[];
+  items: Pick<FaqItem, "pregunta" | "respuesta">[];
   inicial?: number;
   variante?: "lista" | "tarjetas";
 }) {
@@ -44,7 +44,7 @@ export function Faq({
                   aria-controls={`faq-panel-${i}`}
                   className="flex w-full items-center gap-3.5 rounded-[1.5rem] px-5 py-5 text-left sm:gap-4 sm:px-7 sm:py-6"
                 >
-                  <span className="w-6 shrink-0 text-[13px] font-bold text-brand tnum">{String(i + 1).padStart(2, "0")}</span>
+                  <span aria-hidden="true" className="w-6 shrink-0 text-[13px] font-bold text-brand tnum">{String(i + 1).padStart(2, "0")}</span>
                   <span className="flex-1 font-display text-[1.0625rem] font-semibold leading-snug tracking-[-0.02em] sm:text-[1.25rem]">
                     {item.pregunta}
                   </span>

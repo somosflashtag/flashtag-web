@@ -12,6 +12,8 @@
  * para lo que va dentro de un texto). El caso sale de `casos.ts` por slug, y
  * solo se muestra si está autorizado y verificado. La foto del hero es la
  * misma de las pestañas de la home (`rubrosIntro.fotos` en `home.ts`).
+ * Automotriz y hotelería todavía no tienen foto en `fotos.ts` (AGENTS.md §4):
+ * sus páginas y su pestaña salen sin foto hasta que se sume una.
  *
  * Lo que se promete acá tiene que existir en la app y estar abierto a los
  * clientes (AGENTS.md §6 y §7). El cobro con Mercado Pago salió del setup de
@@ -48,6 +50,8 @@ export type PaginaRubro = {
   /** Clave del rubro en casos.ts. */
   rubro: Rubro;
   nav: string;
+  /** Title de la página para Google. Sin esto sale `nav`, que es una sola palabra. */
+  seoTitle?: string;
   glifo: GlifoId;
   /** Tarjeta de la home: a quién le habla y tres cosas que se lleva. */
   resumen: string;
@@ -94,60 +98,63 @@ export const paginasRubro: PaginaRubro[] = [
     slug: "gastronomia",
     rubro: "gastronomia",
     nav: "Gastronomía",
+    seoTitle: "Carta digital con QR y reseñas para restaurantes",
     glifo: "taza",
-    resumen: "Cafés, restaurantes y heladerías.",
-    claves: ["Club de sellos", "Tarjetas NFC para mozos", "Reseñas en la mesa"],
+    resumen: "Restaurantes, cafés, bares y heladerías.",
+    claves: ["Carta digital y menú QR", "Club de sellos", "Tarjetas NFC para mozos"],
     titular: "Que la mesa de hoy sea",
     destacado: "la reserva de mañana.",
     bajada:
-      "Reseñas en el momento justo, un club de sellos en la Wallet del cliente y cada mozo con su tarjeta NFC. Todo desde el mismo panel.",
+      "Tu carta digital en cada mesa, reseñas en el momento justo, un club de sellos en la Wallet del cliente y cada mozo con su tarjeta NFC. Todo desde el mismo panel.",
     metaDescripcion:
-      "Carta digital por QR, reseñas de Google respondidas con IA, club de sellos en la Wallet y tarjetas NFC para mozos. Para cafés, restaurantes y heladerías.",
+      "Carta digital y menú QR, reseñas de Google respondidas con IA, club de sellos en la Wallet y tarjetas NFC para mozos. Para restaurantes, cafés y bares.",
     actividad: [
+      { glifo: "menu", titulo: "Mesa 7 abrió la carta" },
       { glifo: "estrella", titulo: "Mesa 4 dejó 5 ★" },
       { glifo: "trofeo", titulo: "Sofi sumó otra reseña" },
       { glifo: "corona", titulo: "Lucía canjeó su café" },
     ],
     setup: {
       titulo: "Lo que conviene poner en tu local",
-      bajada: "Cuatro piezas, cada una en su lugar: la caja, el mozo, la mesa y la Wallet de tu cliente.",
+      bajada: "Cuatro piezas, cada una en su lugar: la mesa, la caja, el mozo y la Wallet de tu cliente.",
       piezas: [
-        { glifo: "cartel", titulo: "Cartel de Google en la caja", texto: "El cliente escanea mientras paga, que es cuando está más contento.", etiqueta: "Cartel 14 × 14", cartel: CARTEL_GOOGLE },
+        { glifo: "menu", titulo: "Carta digital en cada mesa", texto: "El cliente escanea y ve tu menú en el celular. Cambiás platos y precios desde la app, sin reimprimir.", etiqueta: "Carta digital", feature: "carta-digital" },
+        { glifo: "cartel", titulo: "Cartel de Google en la caja", texto: "El cliente escanea mientras paga, que es cuando está más contento.", etiqueta: "Cartel 14 × 14", feature: "resenas-ia", cartel: CARTEL_GOOGLE },
         { glifo: "tarjeta", titulo: "Una tarjeta NFC por mozo", texto: "La apoyan en el celular al cobrar y la reseña suma en el ranking del equipo.", etiqueta: "Tarjeta NFC" },
-        { glifo: "menu", titulo: "Menú por QR dinámico", texto: "Cambiás precios y platos del día sin reimprimir nada.", etiqueta: "QR dinámico", feature: "qr-dinamicos" },
         { glifo: "corona", titulo: "Club de sellos", texto: "“El 10° café es gratis”, en Apple y Google Wallet.", etiqueta: "Programa de fidelidad", feature: "fidelidad", cartel: CARTEL_CLUB },
       ],
     },
     dia: {
       titulo: "Un día con FlashTag",
       momentos: [
-        { momento: "Mañana", glifo: "corona", titulo: "Llegan los del café de siempre", texto: "El modo caja suma el sello en un segundo y les avisa cuántos les faltan.", foto: fotos.panaderia },
-        { momento: "Mediodía", glifo: "estrella", titulo: "Pico de mesas", texto: "Los mozos piden la reseña con su tarjeta y la IA las responde sola.", foto: fotos.restaurante },
-        { momento: "Noche", glifo: "barras", titulo: "Cerrás y mirás el panel", texto: "Ves qué mozo sumó más y quién cumple años esta semana.", foto: fotos.dueno },
+        { momento: "Mañana", glifo: "menu", titulo: "Cargás el plato del día", texto: "Lo subís a la carta desde el celular y ya está en todas las mesas. El modo caja suma los sellos de los de siempre.", foto: fotos.panaderia },
+        { momento: "Mediodía", glifo: "estrella", titulo: "Pico de mesas", texto: "Escanean la carta, piden, y los mozos piden la reseña con su tarjeta. La IA las responde sola.", foto: fotos.restaurante },
+        { momento: "Noche", glifo: "barras", titulo: "Cerrás y mirás el panel", texto: "Ves qué mozo sumó más reseñas, a qué hora se abrió más la carta y quién cumple años esta semana.", foto: fotos.dueno },
       ],
     },
     caso: "betular-patisserie",
     plan: {
       ids: ["full"],
-      claves: ["Club de sellos en la Wallet", "Ranking de mozos", "Menú por QR dinámico", "Cumpleaños por WhatsApp"],
+      claves: ["Carta digital y menú QR", "Club de sellos en la Wallet", "Ranking de mozos", "Cumpleaños por WhatsApp"],
     },
     cierre: {
       titular: "Probalo en",
       destacado: "tu local.",
-      bajada: "Empezá por el cartel de la caja. El club de sellos y las tarjetas de los mozos los sumás cuando quieras.",
+      bajada: "Empezá por la carta digital y el cartel de la caja. El club de sellos y las tarjetas de los mozos los sumás cuando quieras.",
     },
   },
   {
     slug: "retail",
     rubro: "retail",
     nav: "Retail",
+    seoTitle: "QR y fidelidad para tiendas y comercios",
     glifo: "bolsa",
     resumen: "Tiendas de ropa, deco y electrónica.",
     claves: ["Cashback y gift cards", "Sticker en la vidriera", "WhatsApp del vendedor"],
     titular: "Que el que entra a mirar",
     destacado: "vuelva a comprar.",
     bajada:
-      "Un sticker en la vidriera para el que pasa, el WhatsApp de cada vendedor para el que duda y cashback para el que ya compró.",
+      "Un sticker en la vidriera para el que pasa, el WhatsApp de cada vendedor para el que duda, reseñas respondidas con IA y cashback para el que ya compró.",
     metaDescripcion:
       "Sticker con QR y NFC en la vidriera, FlashCard por vendedor, cashback y gift cards en la Wallet y reseñas con IA. Para tiendas de ropa, deco y electrónica.",
     actividad: [
@@ -188,15 +195,16 @@ export const paginasRubro: PaginaRubro[] = [
     slug: "servicios",
     rubro: "servicios",
     nav: "Servicios",
+    seoTitle: "Turnos y reseñas con QR para servicios",
     glifo: "tijera",
     resumen: "Estética, salud, peluquerías y gimnasios.",
     claves: ["Multipases y membresías", "Cumpleaños por WhatsApp", "Filtro de reseñas"],
     titular: "Que cada turno",
     destacado: "traiga el próximo.",
     bajada:
-      "Multipases, membresías y un saludo de cumple que llega solo. Y si algo salió mal, te enterás vos antes que Google.",
+      "Multipases y membresías en la Wallet, un WiFi que te deja el teléfono del cliente y un saludo de cumple que llega solo. Y si algo salió mal, te enterás vos antes que Google.",
     metaDescripcion:
-      "Multipases y membresías en la Wallet, cumpleaños por WhatsApp, filtro de reseñas negativas y Link Page para turnos. Para estética, salud, peluquerías y gimnasios.",
+      "Multipases y membresías en la Wallet, cumpleaños por WhatsApp, filtro de reseñas negativas y Link Page para turnos. Para estética, salud y gimnasios.",
     actividad: [
       { glifo: "ticket", titulo: "Sesión descontada del pack" },
       { glifo: "escudo", titulo: "Queja privada recibida" },
@@ -235,16 +243,112 @@ export const paginasRubro: PaginaRubro[] = [
     },
   },
   {
+    slug: "automotriz",
+    rubro: "automotriz",
+    nav: "Automotriz",
+    seoTitle: "Reseñas y contactos con QR para concesionarios",
+    glifo: "auto",
+    resumen: "Concesionarios, usados y talleres.",
+    claves: ["Reseña en la entrega", "FlashCard por vendedor", "Remarketing con Meta"],
+    titular: "Que cada entrega",
+    destacado: "venda el próximo auto.",
+    bajada:
+      "Una reseña en el momento de la entrega, el WhatsApp de cada vendedor guardado en el celular del cliente y una campaña para quien visitó el salón y todavía no compró.",
+    metaDescripcion:
+      "Carteles de reseñas para la entrega, FlashCard con el WhatsApp de cada vendedor, reseñas respondidas con IA y píxel de Meta. Para concesionarios y talleres.",
+    actividad: [
+      { glifo: "estrella", titulo: "Entrega del día: 5 ★" },
+      { glifo: "tarjeta", titulo: "Martín sumó un contacto" },
+      { glifo: "trofeo", titulo: "Taller: otra reseña" },
+    ],
+    setup: {
+      titulo: "Lo que conviene poner en tu concesionario",
+      bajada: "Una pieza para cada momento: la entrega, el vendedor, el equipo y el que todavía no se decidió.",
+      piezas: [
+        { glifo: "estrella", titulo: "Cartel de Google en la entrega", texto: "El cliente deja la reseña cuando recibe las llaves, que es su mejor momento.", etiqueta: "Cartel 14 × 14", feature: "resenas-ia", cartel: CARTEL_GOOGLE },
+        { glifo: "tarjeta", titulo: "FlashCard por vendedor", texto: "Su WhatsApp y sus datos en un toque: el cliente guarda el contacto y le escribe cuando se decide.", etiqueta: "FlashCard", feature: "flashcard" },
+        { glifo: "trofeo", titulo: "Ranking del equipo", texto: "Cada vendedor con su tarjeta NFC: ves quién suma más reseñas en el salón y en el taller.", etiqueta: "Tarjeta NFC" },
+        { glifo: "infinito", titulo: "Remarketing a quien visitó el salón", texto: "El píxel de Meta y GA4 en tus páginas: le mostrás el anuncio a quien escaneó y no volvió.", etiqueta: "Píxeles", feature: "pixeles" },
+      ],
+    },
+    dia: {
+      titulo: "Una semana con FlashTag",
+      momentos: [
+        { momento: "Lunes", glifo: "persona", titulo: "Alguien mira un 0 km", texto: "El vendedor le pasa su FlashCard y el contacto queda guardado en el celular del cliente." },
+        { momento: "Jueves", glifo: "estrella", titulo: "Entrega de unidades", texto: "El cliente escanea el cartel con las llaves en la mano y la IA responde su reseña con el tono de la marca." },
+        { momento: "Siempre", glifo: "ubicacion", titulo: "Te buscan en Maps", texto: "Medís en qué puesto aparece tu concesionario cuando buscan tu marca en la zona, y quién te gana." },
+      ],
+    },
+    caso: "fiat-autodrive",
+    plan: {
+      ids: ["full"],
+      claves: ["FlashCards para tu equipo de ventas", "Reseñas con IA", "Píxel de Meta y GA4", "Ranking del equipo"],
+    },
+    cierre: {
+      titular: "Probalo en",
+      destacado: "tu concesionario.",
+      bajada: "Empezá por el cartel de la entrega. Las FlashCards de tus vendedores las sumás cuando quieras.",
+    },
+  },
+  {
+    slug: "hoteleria",
+    rubro: "hoteleria",
+    nav: "Hotelería",
+    seoTitle: "Reseñas, WiFi y fidelidad con QR para hoteles",
+    glifo: "cama",
+    resumen: "Hoteles, apart hoteles y hostels.",
+    claves: ["Reseñas en el check-out", "WiFi que te deja el contacto", "Carta del restaurante"],
+    titular: "Que cada huésped",
+    destacado: "vuelva a reservar.",
+    bajada:
+      "Reseñas de Google y Tripadvisor en el check-out, un WiFi que te deja el contacto del huésped, la carta del restaurante en un QR y un saludo de cumpleaños con un beneficio para volver.",
+    metaDescripcion:
+      "Reseñas de Google y Tripadvisor en el check-out, WiFi que guarda el contacto del huésped, carta digital y fidelidad en la Wallet. Para hoteles y hostels.",
+    actividad: [
+      { glifo: "estrella", titulo: "Habitación 204 dejó 5 ★" },
+      { glifo: "wifi", titulo: "Nuevo huésped en el WiFi" },
+      { glifo: "torta", titulo: "Saludo de cumple enviado" },
+    ],
+    setup: {
+      titulo: "Lo que conviene poner en tu hotel",
+      bajada: "Una pieza para cada momento: la recepción, la habitación, el restaurante y el regreso.",
+      piezas: [
+        { glifo: "estrella", titulo: "Cartel de reseñas en recepción", texto: "El huésped deja su reseña en el check-out. Hay carteles de Google y de Tripadvisor.", etiqueta: "Cartel 14 × 14", feature: "resenas-ia", cartel: CARTEL_GOOGLE },
+        { glifo: "wifi", titulo: "WiFi dinámico", texto: "Antes de conectarse, el huésped deja su teléfono y su cumpleaños.", etiqueta: "WiFi dinámico" },
+        { glifo: "menu", titulo: "Carta del restaurante", texto: "El menú del restaurante o del room service en un QR, actualizado desde la app.", etiqueta: "Carta digital", feature: "carta-digital" },
+        { glifo: "torta", titulo: "Cumpleaños con beneficio", texto: "Un saludo por WhatsApp unos días antes, con un código para su próxima estadía.", etiqueta: "Cumpleaños" },
+      ],
+    },
+    dia: {
+      titulo: "Una estadía con FlashTag",
+      momentos: [
+        { momento: "Check-in", glifo: "link", titulo: "Llega el huésped", texto: "En la habitación, un QR con el WiFi, el WhatsApp de recepción y la carta del restaurante." },
+        { momento: "Durante", glifo: "menu", titulo: "Cena en el hotel", texto: "Ve la carta en el celular y vos cambiás el plato del día sin reimprimir." },
+        { momento: "Check-out", glifo: "estrella", titulo: "Se va contento", texto: "Deja su reseña en recepción y la IA la responde con el tono del hotel." },
+      ],
+    },
+    plan: {
+      ids: ["full"],
+      claves: ["Carta digital y menú QR", "Reseñas con IA", "Cumpleaños por WhatsApp", "Programa de fidelidad"],
+    },
+    cierre: {
+      titular: "Probalo en",
+      destacado: "tu hotel.",
+      bajada: "Empezá por el cartel de recepción. El WiFi y la carta del restaurante los sumás cuando quieras.",
+    },
+  },
+  {
     slug: "agencias",
     rubro: "corporativo",
     nav: "Agencias",
+    seoTitle: "Panel de reseñas y QR para agencias",
     glifo: "capas",
     resumen: "Gestionás FlashTag para varias marcas.",
     claves: ["Las fichas de todos tus clientes", "Informes por cliente", "Píxeles por cuenta"],
     titular: "Todas las marcas de tus clientes,",
     destacado: "en un solo panel.",
     bajada:
-      "Fichas de Google de todos tus clientes, informes listos para mandar y la señal de cada local conectada a las cuentas publicitarias que ya manejás.",
+      "Las fichas de Google de todos tus clientes, su posición en Maps, informes listos para mandar y la señal de cada local conectada a las cuentas publicitarias que ya manejás.",
     metaDescripcion: `Panel multi-cliente con ${minuscula(cuentasEvolution)}, reseñas con IA, informes por cliente y píxeles por cuenta, para agencias y franquicias.`,
     actividad: [
       { glifo: "informe", titulo: "Informe del cliente listo" },

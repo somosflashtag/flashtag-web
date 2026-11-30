@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Button } from "@/components/ui/Button";
 import { Cierre } from "@/components/ui/Cierre";
 import { Glifo } from "@/components/ui/Glifo";
@@ -5,15 +6,16 @@ import { HeroPagina } from "@/components/ui/HeroPagina";
 import { Pagina } from "@/components/ui/Pagina";
 import { Seccion } from "@/components/ui/Seccion";
 import { Titulo } from "@/components/ui/Titulo";
+import { articulosPublicables } from "@/content/blog";
 import { cursos, type Curso } from "@/content/cursos";
 import { cn } from "@/lib/cn";
 import { pageMeta } from "@/lib/seo";
 import { cta } from "@/lib/site";
 
 export const metadata = pageMeta({
-  title: "Cursos",
+  title: "Cursos de marketing digital para comercios",
   description:
-    "Cursos prácticos de marketing digital para dueños de comercios argentinos. Sin tecnicismos, con resultados concretos.",
+    "Cursos prácticos de marketing digital para dueños de comercios argentinos. Sin tecnicismos, con pasos concretos para aplicar en tu negocio.",
   path: "/cursos",
 });
 
@@ -28,6 +30,9 @@ function Duracion({ modulos, horas }: { modulos: number; horas: number }) {
 
 /** El nombre de la institución solo aparece con aval confirmado. */
 const institucionDe = (c: Curso) => (c.institucion && !c.institucion.avalPendiente ? c.institucion.nombre : null);
+
+/** Tres guías del blog para seguir aprendiendo: links en el cuerpo, no solo en el footer. */
+const guias = articulosPublicables.slice(0, 3);
 
 const tonos = ["paso-brand", "paso-teal", "paso-coral", "paso-gold"];
 
@@ -83,6 +88,20 @@ export default function CursosPage() {
             );
           })}
         </ul>
+        {guias.length > 0 && (
+          <p data-reveal="blur" className="mx-auto mt-10 max-w-[64ch] text-center text-[15px] leading-relaxed text-muted md:text-base">
+            ¿Preferís leer? Las guías del blog son gratis:{" "}
+            {guias.map((a, i) => (
+              <span key={a.slug}>
+                <Link href={`/blog/${a.slug}`} className="font-semibold text-brand underline underline-offset-4">
+                  «{a.titulo}»
+                </Link>
+                {i < guias.length - 2 ? ", " : i === guias.length - 2 ? " y " : ""}
+              </span>
+            ))}
+            .
+          </p>
+        )}
       </Seccion>
 
       {/* ── PRÓXIMAMENTE ─────────────────────────────────────── */}

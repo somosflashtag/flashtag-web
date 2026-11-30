@@ -79,7 +79,7 @@ function Barra({ label, pct, valor, tono = "brand" }: { label: string; pct: numb
 
 export function Estrellas({ n = 5, className }: { n?: number; className?: string }) {
   return (
-    <span className={cn("inline-flex gap-px align-middle", className)} aria-label={`${n} estrellas`}>
+    <span className={cn("inline-flex gap-px align-middle", className)} role="img" aria-label={`${n} estrellas`}>
       {Array.from({ length: 5 }).map((_, i) => (
         <svg key={i} viewBox="0 0 12 12" width="10" height="10" fill={i < n ? "var(--color-gold)" : "var(--color-line)"} aria-hidden="true">
           <path d="M6 0.8l1.6 3.3 3.6.5-2.6 2.5.6 3.6L6 9l-3.2 1.7.6-3.6L0.8 4.6l3.6-.5z" />
@@ -100,7 +100,7 @@ function Avatar({ children }: { children: React.ReactNode }) {
 function Titulo({ titulo, bajada }: { titulo: string; bajada: React.ReactNode }) {
   return (
     <>
-      <h4 className="font-display text-[16px] font-semibold">{titulo}</h4>
+      <p className="font-display text-[16px] font-semibold">{titulo}</p>
       <p className="mb-3 mt-0.5 text-[12.5px] text-muted">{bajada}</p>
     </>
   );
@@ -810,8 +810,38 @@ function TelGastronomia() {
           <b className="text-[12px]">Te faltan 3 para tu café gratis</b>
         </div>
       </div>
-      <BotonLP>Ver el menú</BotonLP>
+      <BotonLP className="border-brand bg-brand text-paper">Ver la carta</BotonLP>
       <BotonLP>Dejanos tu reseña</BotonLP>
+    </TelefonoRubro>
+  );
+}
+
+function TelAutomotriz() {
+  return (
+    <TelefonoRubro>
+      <b className="font-display text-[15px]">Autos del Sur</b>
+      <p className="text-[11px] text-muted">Concesionario oficial · 0 km y usados</p>
+      <div className="mt-3.5 rounded-2xl bg-ink p-4 text-left text-paper">
+        <b className="text-[13px]">Martín · Asesor comercial</b>
+        <p className="mt-1 text-[11px] text-white/70">Guardá mi contacto y escribime cuando quieras</p>
+      </div>
+      <BotonLP className="border-brand bg-brand text-paper">Escribile a Martín por WhatsApp</BotonLP>
+      <BotonLP>Agendá un test drive</BotonLP>
+      <BotonLP>Contanos cómo fue la entrega</BotonLP>
+    </TelefonoRubro>
+  );
+}
+
+function TelHoteleria() {
+  return (
+    <TelefonoRubro>
+      <b className="font-display text-[15px]">Hotel Alameda</b>
+      <p className="text-[11px] text-muted">Bienvenido · Habitación 204</p>
+      <BotonLP className="border-brand bg-brand text-paper">Conectate al WiFi</BotonLP>
+      <BotonLP>Escribile a recepción</BotonLP>
+      <BotonLP>Ver la carta del restaurante</BotonLP>
+      <BotonLP>Dejanos tu reseña</BotonLP>
+      <Burbuja>¡Feliz cumple, Laura! Tenés un 15% en tu próxima estadía.</Burbuja>
     </TelefonoRubro>
   );
 }
@@ -864,4 +894,6 @@ export const telefonosRubro: Record<string, () => React.JSX.Element> = {
   retail: TelRetail,
   servicios: TelServicios,
   agencias: TelAgencias,
+  automotriz: TelAutomotriz,
+  hoteleria: TelHoteleria,
 };

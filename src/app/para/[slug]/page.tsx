@@ -35,7 +35,7 @@ export async function generateMetadata({
   const r = paginasRubro.find((x) => x.slug === slug);
   if (!r) return {};
   return pageMeta({
-    title: r.nav,
+    title: r.seoTitle ?? r.nav,
     description: r.metaDescripcion,
     path: `/para/${r.slug}`,
   });
@@ -104,10 +104,22 @@ function VisualHero({ r }: { r: PaginaRubro }) {
             </Viaja>
           </div>
         )}
+        {!foto && (
+          <Glifo
+            id={r.glifo}
+            size={300}
+            className="pointer-events-none absolute -left-6 top-0 -rotate-12 text-paper/10"
+          />
+        )}
         {Telefono && (
           <div
             aria-hidden="true"
-            className="absolute bottom-0 right-0 origin-bottom-right rotate-[4deg] scale-[0.66] text-ink sm:scale-[0.8] lg:scale-[0.72] xl:scale-[0.8]"
+            className={cn(
+              "absolute bottom-0 text-ink",
+              foto
+                ? "right-0 origin-bottom-right rotate-[4deg] scale-[0.66] sm:scale-[0.8] lg:scale-[0.72] xl:scale-[0.8]"
+                : "left-1/2 -translate-x-1/2 origin-bottom rotate-[2deg] scale-[0.78] sm:scale-[0.9]",
+            )}
           >
             <Telefono />
           </div>
@@ -266,7 +278,7 @@ export default async function RubroPage({
     <Pagina key={r.slug}>
       {/* ── HERO ─────────────────────────────────────────────── */}
       <HeroPagina
-        migas={[{ label: "Inicio", href: "/" }, { label: "Para tu rubro", href: "/#rubros" }, { label: r.nav }]}
+        migas={[{ label: "Inicio", href: "/" }, { label: r.nav }]}
         etiqueta={`FlashTag para ${r.nav.toLowerCase()}`}
         glifo={r.glifo}
         titulo={r.titular}

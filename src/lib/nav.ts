@@ -55,7 +55,11 @@ export const menuProducto = {
       color: "bg-coral",
       items: [feature("qr-dinamicos"), feature("link-pages"), feature("ruleta"), feature("flashcard")],
     },
-    { titulo: "Que vuelvan y vendas más", color: "bg-teal", items: [feature("fidelidad"), feature("metricas"), feature("pixeles")] },
+    {
+      titulo: "Que vuelvan y vendas más",
+      color: "bg-teal",
+      items: [feature("fidelidad"), feature("carta-digital"), feature("metricas"), feature("pixeles")],
+    },
   ],
   extra: [
     { label: "Cómo funciona", href: "/como-funciona" },

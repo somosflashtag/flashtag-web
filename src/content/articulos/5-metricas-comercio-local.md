@@ -60,3 +60,5 @@ El punto 4 es el que importa. Mirar métricas sin cambiar nada es entretenimient
 ## En resumen
 
 Cinco números, quince minutos, una decisión por semana. Eso es todo lo que hace falta para que los datos de tu local empiecen a trabajar para vos.
+
+Si querés ver los escaneos y las horas pico sin armar planillas, las [métricas de FlashTag](/producto/metricas) te los muestran por cartel y por día.

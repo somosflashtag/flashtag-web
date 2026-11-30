@@ -23,7 +23,8 @@ export type RubroTab = {
   resumen: string;
   promesa: string;
   claves: string[];
-  foto: { src: string; alt: string };
+  /** Sin foto (rubros nuevos, hasta sumar una a fotos.ts), la tarjeta queda en ink con el glifo. */
+  foto?: { src: string; alt: string };
 };
 
 export function RubrosTabs({
@@ -91,15 +92,23 @@ export function RubrosTabs({
           className="ft-entra group relative flex min-h-[420px] flex-col justify-end overflow-hidden rounded-[2rem] bg-ink p-6 text-paper sm:min-h-[520px] md:p-8"
         >
           {/* La foto viaja al hero de /para/<rubro> al navegar. */}
-          <Viaja nombre={`rubro-${r.slug}`}>
-            <Image
-              src={r.foto.src}
-              alt={r.foto.alt}
-              fill
-              sizes="(min-width: 1024px) 460px, (min-width: 640px) 55vw, 100vw"
-              className="object-cover transition-transform duration-[900ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105"
+          {r.foto ? (
+            <Viaja nombre={`rubro-${r.slug}`}>
+              <Image
+                src={r.foto.src}
+                alt={r.foto.alt}
+                fill
+                sizes="(min-width: 1024px) 460px, (min-width: 640px) 55vw, 100vw"
+                className="object-cover transition-transform duration-[900ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105"
+              />
+            </Viaja>
+          ) : (
+            <Glifo
+              id={r.glifo}
+              size={260}
+              className="pointer-events-none absolute -right-10 -top-8 rotate-[12deg] text-paper/10 transition-[rotate,scale] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:rotate-[4deg] group-hover:scale-105"
             />
-          </Viaja>
+          )}
           <span aria-hidden="true" className="velo absolute inset-0" />
           <span className="vidrio absolute left-5 top-5 inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-[13px] font-semibold">
             <Glifo id={r.glifo} size={15} />

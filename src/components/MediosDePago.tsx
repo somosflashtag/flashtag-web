@@ -21,7 +21,7 @@ function Badge({ children, ancho = 44 }: { children: React.ReactNode; ancho?: nu
 
 function Mastercard() {
   return (
-    <span className="flex h-7 w-11 items-center justify-center rounded-md border border-white/20 bg-white/10" aria-label="Mastercard">
+    <span className="flex h-7 w-11 items-center justify-center rounded-md border border-white/20 bg-white/10" role="img" aria-label="Mastercard">
       <span className="flex">
         <span className="size-3.5 rounded-full bg-coral" />
         <span className="-ml-1.5 size-3.5 rounded-full bg-gold opacity-90" />

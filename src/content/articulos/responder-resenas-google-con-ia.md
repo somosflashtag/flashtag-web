@@ -22,11 +22,11 @@ Un caso concreto: Betular Pâtisserie tiene más de 5.200 reseñas en Google. A 
 
 ## 3. Cómo funciona la respuesta con IA en FlashTag
 
-El flujo es simple y siempre tenés la última palabra.
+El flujo de [Reseñas con IA](/producto/resenas-ia) es simple y siempre tenés la última palabra.
 
 ### Conectás tu Google Business Profile
 
-Desde la app, en la sección Reseñas, hacés clic en "Conectar Google". Te lleva al login de Google con los permisos necesarios. En un par de minutos ves todas las reseñas de tus fichas en el dashboard.
+Desde la app, en la sección Reseñas, hacés clic en "Conectar Google". Te lleva al login de Google con los permisos necesarios. En un par de minutos ves todas las reseñas de tus [fichas de Google](/producto/ficha-de-google) en el dashboard.
 
 ### Configurás el tono de tu marca
 
@@ -51,6 +51,18 @@ Tres reglas que funcionan para cualquier rubro:
 1. **Agradecé por lo específico, no por genérico.** "Gracias por destacar la atención de Carla" vale más que "gracias por tu comentario".
 2. **En las negativas, reconocé antes de explicar.** El cliente quiere sentirse escuchado primero, y recién después entender qué pasó.
 3. **Cerrá con una invitación concreta.** "Te esperamos" es vacío. "Escribinos por WhatsApp y lo resolvemos" es una acción.
+
+### Tres ejemplos para copiar y adaptar
+
+Estas respuestas son modelos: cambiá los nombres, los detalles y el tono para que suenen a tu negocio.
+
+**Reseña positiva.** "Hola Martina, ¡qué alegría que hayas disfrutado la merienda! Le pasamos tu comentario a Carla, que atiende en el salón. Te esperamos la próxima."
+
+**Reseña intermedia** (tres estrellas, algo bueno y algo a mejorar). "Gracias por contarnos, Diego. Nos alegra que te haya gustado el café y entendemos que la espera se hizo larga. Lo estamos revisando con el equipo. Si querés, escribinos por WhatsApp y lo charlamos."
+
+**Reseña negativa.** "Hola Lucía, lamentamos que tu visita no haya sido la que esperabas. Queremos entender qué pasó: escribinos por WhatsApp con el día y la hora, y lo resolvemos."
+
+Fijate qué tienen en común: agradecen por algo específico, reconocen antes de explicar y cierran con una acción concreta. Ninguna promete cosas que el negocio no puede cumplir, y ninguna discute en público.
 
 ## 6. Cómo conseguir más reseñas para responder
 

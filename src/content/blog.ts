@@ -14,8 +14,12 @@ export type Articulo = {
   slug: string;
   categoria: string;
   titulo: string;
+  /** Title para Google (≤ 49 caracteres: el sitio suma " — FlashTag"). Sin esto sale `titulo`. */
+  seoTitle?: string;
   bajada: string;
   fecha: string; // ISO
+  /** Última actualización real del texto (ISO). Sin esto vale `fecha`. */
+  actualizado?: string;
   minutos: number;
   /** Nombre del .md en content/articulos/. Sin esto no se publica. */
   cuerpo: string | null;
@@ -25,12 +29,25 @@ export type Articulo = {
 
 export const articulos: Articulo[] = [
   {
+    slug: "como-conseguir-mas-resenas-en-google",
+    categoria: "Reseñas",
+    titulo: "Cómo conseguir más reseñas en Google para tu negocio",
+    seoTitle: "Cómo conseguir más reseñas en Google",
+    bajada:
+      "Más reseñas no vienen de pedirlas con más insistencia, sino de hacerlo fácil y en el momento justo. Una guía práctica para locales: cuándo pedirlas, cómo y qué evitar.",
+    fecha: "2026-11-30",
+    minutos: 6,
+    cuerpo: "como-conseguir-mas-resenas-en-google",
+  },
+  {
     slug: "qr-dinamicos-para-vender-mas",
     categoria: "QR & Link Pages",
     titulo: "Cómo usar QR dinámicos para vender más en tu local",
+    seoTitle: "Cómo usar QR dinámicos para vender más",
     bajada:
       "Un QR estático es un link que no podés cambiar. Un QR dinámico es una herramienta de marketing. Te explicamos la diferencia y cómo sacarle provecho desde el primer día.",
     fecha: "2026-04-10",
+    actualizado: "2026-11-30",
     minutos: 5,
     cuerpo: "qr-dinamicos-para-vender-mas",
   },
@@ -38,9 +55,11 @@ export const articulos: Articulo[] = [
     slug: "responder-resenas-google-con-ia",
     categoria: "Reseñas con IA",
     titulo: "Guía completa: respondé las reseñas de Google con IA en minutos",
+    seoTitle: "Cómo responder reseñas de Google con IA",
     bajada:
-      "El 90% de los consumidores lee reseñas antes de visitar un local. Acá te mostramos cómo FlashTag te ayuda a responder cada una con tono profesional y personalizado, automáticamente.",
+      "Quien no te conoce mira tus reseñas antes de visitar tu local. Acá te mostramos cómo FlashTag te ayuda a responder cada una con tono profesional y personalizado, automáticamente.",
     fecha: "2026-04-03",
+    actualizado: "2026-11-30",
     minutos: 7,
     cuerpo: "responder-resenas-google-con-ia",
   },
@@ -48,6 +67,7 @@ export const articulos: Articulo[] = [
     slug: "5-metricas-comercio-local",
     categoria: "Métricas",
     titulo: "Las 5 métricas que todo comercio local debería mirar cada semana",
+    seoTitle: "5 métricas que todo comercio local debe mirar",
     bajada:
       "No necesitás ser analista de datos. Solo necesitás saber dónde mirar. Te contamos cuáles son los números que realmente importan para tomar decisiones en tu negocio.",
     fecha: "2026-03-28",
@@ -59,6 +79,7 @@ export const articulos: Articulo[] = [
     categoria: "Fidelización",
     titulo:
       "Programas de fidelidad para comercios: qué funcionan y qué no en Argentina",
+    seoTitle: "Programas de fidelidad en Argentina: qué funciona",
     bajada:
       "Las tarjetas de puntos pasaron de moda. Los clientes quieren recompensas digitales, instantáneas y sin fricciones. Te mostramos el modelo que funciona hoy.",
     fecha: "2026-03-21",
@@ -69,6 +90,7 @@ export const articulos: Articulo[] = [
     slug: "caso-betular-patisserie",
     categoria: "Casos reales",
     titulo: "Cómo Betular Patisserie usa FlashTag para conectar con sus clientes",
+    seoTitle: "Betular Patisserie: +5.200 reseñas en Google",
     bajada:
       "Más de 5.200 reseñas en Google. Lo interesante no es el número: son las cuatro decisiones de diseño detrás, y ninguna requiere ser famoso. Se copian en un local de diez mesas.",
     fecha: "2026-03-14",
@@ -79,6 +101,7 @@ export const articulos: Articulo[] = [
     slug: "link-page-vs-linktree",
     categoria: "Link Pages",
     titulo: "Link Page de FlashTag vs Linktree: ¿cuál conviene para tu negocio?",
+    seoTitle: "Link Page vs Linktree: cuál conviene a tu negocio",
     bajada:
       "Linktree es genial para creadores de contenido. Para un comercio con stock, precios y QR físicos, hay una herramienta mucho más completa. Acá hacemos la comparación.",
     fecha: "2026-03-07",
