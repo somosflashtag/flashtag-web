@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 import { Glifo, type GlifoId } from "@/components/ui/Glifo";
+import { usePanel } from "@/components/app/usePanel";
 import { Viaja } from "@/components/ui/Pagina";
 import { cn } from "@/lib/cn";
 
@@ -12,8 +13,8 @@ import { cn } from "@/lib/cn";
  * rubro con su promesa y el teléfono de ejemplo. Botones con `aria-pressed`,
  * igual que Pilares: se recorren con Tab, sin flechas que aprender.
  *
- * Los teléfonos llegan ya renderizados desde el server (`telefonos`): este
- * componente solo decide cuál se ve. Al cambiar, lo nuevo entra desenfocado
+ * El teléfono del primer rubro llega renderizado del server (`inicial`); los
+ * demás se cargan cuando el visitante se acerca a las pestañas (`usePanel`). Al cambiar, lo nuevo entra desenfocado
  * y se aclara (`.ft-entra`), con `key` para que la animación se repita.
  */
 export type RubroTab = {
@@ -29,18 +30,20 @@ export type RubroTab = {
 
 export function RubrosTabs({
   rubros,
-  telefonos,
+  inicial,
   nota,
 }: {
   rubros: RubroTab[];
-  telefonos: Record<string, React.ReactNode>;
+  inicial: React.ReactNode;
   nota: string;
 }) {
   const [activo, setActivo] = useState(0);
+  const { panel, cargar } = usePanel();
   const r = rubros[activo];
+  const Telefono = panel?.telefonosRubro[r.slug];
 
   return (
-    <div className="mt-8 grid grid-cols-1 gap-6 md:mt-12 lg:grid-cols-[minmax(0,300px)_minmax(0,1fr)] lg:gap-10">
+    <div onPointerEnter={cargar} onTouchStart={cargar} onFocus={cargar} className="mt-8 grid grid-cols-1 gap-6 md:mt-12 lg:grid-cols-[minmax(0,300px)_minmax(0,1fr)] lg:gap-10">
       <div className="flex min-w-0 flex-col">
         <div
           role="group"
@@ -133,7 +136,7 @@ export function RubrosTabs({
 
         <div className="noche grano group relative hidden items-end justify-center overflow-hidden rounded-[2rem] px-4 pt-10 sm:flex">
           <div key={`tel-${r.slug}`} className="ft-entra -mb-10 text-ink">
-            {telefonos[r.slug]}
+            {Telefono ? <Telefono /> : activo === 0 ? inicial : null}
           </div>
         </div>
       </div>

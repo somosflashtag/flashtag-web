@@ -83,7 +83,11 @@ inicio, QR, links, reseñas, métricas, fidelidad, ruleta, píxeles) dentro de
 home y el teléfono de cada rubro, en `/para/<rubro>` y en las pestañas de
 rubros de la home) viven en
 `src/components/app/panel.tsx`. Se construyen con tokens y sin JS: el
-componente cliente que las envuelve solo elige cuál se ve. Si la app cambia una
+componente cliente que las envuelve solo elige cuál se ve. En las pestañas de
+la home (`Pilares`, `RubrosTabs`) el server manda solo la pantalla inicial; el
+resto lo trae `usePanel` como chunk de JS cuando el visitante se acerca. No
+volver a pasarlas todas como props: inflaban el HTML y tiraban el puntaje de
+la home en celular (ver «Performance»). Si la app cambia una
 pantalla, se cambia la maqueta; nunca se sube un PNG que envejece.
 El comercio de las maquetas ("Café Rivas") es ficticio: es demo, no prueba
 social.
@@ -196,6 +200,24 @@ terminación es la home (`src/app/page.tsx`).
   «HOME FLUIDA»). No se agrega CSS por página.
 - **Fuera de uso:** `ui/Section`, `.t-display`, `.t-h2`, `.hero-halo`,
   `.cta-final`, `.text-glow`, `.text-glow-warm`. No usarlos en código nuevo.
+
+## Performance — piso 95 en celular y escritorio
+
+Cada PR corre Lighthouse (`.github/workflows/lighthouse.yml`): seis páginas,
+mobile y desktop, mediana de tres corridas. Si alguna baja de 95, el check
+falla y el PR no se mergea. Lo que lo rompió alguna vez:
+
+- **Una imagen como LCP en celular.** Con texto, el LCP da ~1,2 s; con una
+  foto, ~3,5 s. En el hero de celular el titular tiene que ser lo más grande
+  que se ve: fotos y visuales chicos o fuera (`max-sm:`), y nada de tiles de
+  fondo de más de ~150 px (el grano es de 96 px por esto).
+- **Blur sobre texto grande en la entrada del hero.** `ft-llega` en celular
+  solo sube.
+- **HTML pesado.** Todo lo que el server renderiza viaja dos veces (HTML +
+  payload RSC). Pantallas que no se ven al cargar no van como props:
+  `usePanel` o `ui/AlVer` (monta al acercarse, reservando el alto).
+- **GTM al cargar.** Se carga en la primera interacción o a los 8 s
+  (`analytics/GoogleTagManager.tsx`).
 
 ## Accesibilidad — piso, no aspiración
 

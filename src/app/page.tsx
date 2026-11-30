@@ -106,12 +106,9 @@ export default async function Home() {
   const mapa = await mapaAbierto();
   const promo = promoVigente();
 
-  const pantallas = Object.fromEntries(
-    Object.entries(pantallasPilares).map(([id, Pantalla]) => [id, <Pantalla key={id} />]),
-  );
-  const telefonos = Object.fromEntries(
-    Object.entries(telefonosRubro).map(([slug, Telefono]) => [slug, <Telefono key={slug} />]),
-  );
+  /* Solo la pantalla y el teléfono que se ven al cargar; el resto lo trae
+     `usePanel` cuando el visitante se acerca a las pestañas. */
+  const PantallaInicial = pantallasPilares[pilares[0].funciones[0].pantalla];
   const rubros = paginasRubro.map((r) => ({
     slug: r.slug,
     nombre: r.nav,
@@ -121,6 +118,7 @@ export default async function Home() {
     claves: r.claves,
     foto: rubrosIntro.fotos[r.slug],
   }));
+  const TelefonoInicial = telefonosRubro[rubros[0].slug];
 
   return (
     <Pagina>
@@ -401,7 +399,7 @@ export default async function Home() {
         <Container>
           <Titulo titulo={pilaresIntro.titular} bajada={pilaresIntro.bajada} />
           <div data-reveal style={{ "--reveal-delay": "100ms" } as React.CSSProperties}>
-            <Pilares pilares={pilares} pantallas={pantallas} desde={desde} />
+            <Pilares pilares={pilares} inicial={PantallaInicial ? <PantallaInicial /> : null} desde={desde} />
           </div>
         </Container>
       </section>
@@ -439,7 +437,7 @@ export default async function Home() {
             {rubrosIntro.titular} <span className="text-brand">{rubrosIntro.titular2}</span>
           </h2>
           <div data-reveal style={{ "--reveal-delay": "100ms" } as React.CSSProperties}>
-            <RubrosTabs rubros={rubros} telefonos={telefonos} nota={rubrosIntro.bajada} />
+            <RubrosTabs rubros={rubros} inicial={TelefonoInicial ? <TelefonoInicial /> : null} nota={rubrosIntro.bajada} />
           </div>
         </Container>
       </section>
