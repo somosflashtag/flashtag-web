@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { CasoCard } from "@/components/CasoCard";
+import { JsonLd } from "@/components/JsonLd";
 import { Button } from "@/components/ui/Button";
 import { Cierre } from "@/components/ui/Cierre";
 import { Container } from "@/components/ui/Container";
@@ -107,8 +108,28 @@ export default async function CasoPage({
     .sort((a, b) => Number(b.rubro === c.rubro) - Number(a.rubro === c.rubro))
     .slice(0, 3);
 
+  /* Un caso es un artículo sobre un comercio real (autorizado). Sin fecha:
+     el contenido no la tiene y no se inventa. */
+  const schema = {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: c.portada.titular,
+    description: c.portada.bajada,
+    image: `${site.domain}/casos/${c.slug}/opengraph-image`,
+    inLanguage: site.lang,
+    about: {
+      "@type": "LocalBusiness",
+      name: c.negocio,
+      address: { "@type": "PostalAddress", addressLocality: c.ciudad, addressCountry: "AR" },
+    },
+    author: { "@id": `${site.domain}/#organization` },
+    publisher: { "@id": `${site.domain}/#organization` },
+    mainEntityOfPage: `${site.domain}/casos/${c.slug}`,
+  };
+
   return (
     <Pagina>
+      <JsonLd id="ld-caso" data={schema} />
       <HeroPagina
         largo
         migas={[{ label: "Inicio", href: "/" }, { label: "Casos", href: "/casos" }, { label: c.negocio }]}

@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import { JsonLd } from "@/components/JsonLd";
 import { Button } from "@/components/ui/Button";
 import { Cierre } from "@/components/ui/Cierre";
@@ -12,16 +13,16 @@ import { Pricing } from "@/components/Pricing";
 import { faqs } from "@/content/faq";
 import { fotos } from "@/content/fotos";
 import { faqHome } from "@/content/home";
-import { planes } from "@/content/planes";
-import { promoVigente } from "@/content/promos";
+import { BENEFICIO_ANUAL, planes, precioARS } from "@/content/planes";
+import { featurePorSlug } from "@/content/features";
+import { conDescuento, promoVigente, type Promo } from "@/content/promos";
 import { cta, site } from "@/lib/site";
-import { faqSchema, pageMeta } from "@/lib/seo";
+import { faqSchema, ofertasPlanes, pageMeta } from "@/lib/seo";
 import { cn } from "@/lib/cn";
 
 /* Los números de esta página salen de planes.ts (AGENTS.md §3): también los
    que van a Google en la descripción y en el JSON-LD. */
 const pagos = planes.filter((p) => p.precioMensual > 0);
-const precios = planes.map((p) => p.precioMensual);
 
 /** "a, b y c" */
 const enumerar = (items: string[]) =>
@@ -37,22 +38,38 @@ export const metadata = pageMeta({
 
 const faqsPrecios = faqs.filter((f) => f.mostrarEn.includes("precios"));
 
-const productSchema = {
-  "@context": "https://schema.org",
-  "@type": "Product",
-  name: "FlashTag — Planes",
-  image: `${site.domain}/productos/gama.webp`,
-  description: `Planes de FlashTag para comercios locales, agencias y franquicias: ${enumerar(planes.map((p) => p.nombre))}.`,
-  brand: { "@id": `${site.domain}/#organization` },
-  offers: {
-    "@type": "AggregateOffer",
-    lowPrice: String(Math.min(...precios)),
-    highPrice: String(Math.max(...precios)),
-    priceCurrency: "USD",
-    offerCount: planes.length,
-    url: `${site.domain}/precios`,
-  },
-};
+/**
+ * Los cuatro planes en una frase, para quien busca "cuánto cuesta FlashTag" y
+ * para los asistentes que citan la respuesta: en las tarjetas el precio está
+ * repartido. Mismos números que las tarjetas (pesos y dólares, con la promo si hay).
+ */
+function resumenPlanes(promo: Promo | null): string {
+  const conPromo = (n: number) => (promo ? conDescuento(n, promo) : n);
+  const [gratis, ...resto] = planes;
+  const pagos = resto.map((p) => `${p.nombre} ${precioARS(conPromo(p.precioARS))} (USD ${conPromo(p.precioMensual)})`);
+  const promoTexto = promo ? ` Precios con ${promo.nombre}, hasta el ${promo.hastaTexto}.` : "";
+  return `En resumen: ${gratis.nombre} es gratis para siempre; por mes, ${enumerar(pagos)}. Son precios finales con IVA, sin permanencia, y pagando el año tenés ${BENEFICIO_ANUAL}.${promoTexto}`;
+}
+
+/** Las páginas de producto que más se consultan antes de elegir plan. */
+const funcionesClave = ["resenas-ia", "qr-dinamicos", "fidelidad"].map((slug) => {
+  const f = featurePorSlug(slug);
+  if (!f) throw new Error(`precios: no existe la feature "${slug}"`);
+  return f;
+});
+
+/** Las ofertas salen de `ofertasPlanes` (lib/seo): las mismas que el schema de la home. */
+function productSchema(promo: Promo | null) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    name: "FlashTag",
+    image: `${site.domain}/productos/gama.webp`,
+    description: `Planes de FlashTag para comercios locales, agencias y franquicias: ${enumerar(planes.map((p) => p.nombre))}. Precios finales con IVA, sin permanencia.`,
+    brand: { "@id": `${site.domain}/#organization` },
+    offers: ofertasPlanes(promo),
+  };
+}
 
 /**
  * Hasta cuántas cuentas de Google llega el plan más grande: de ahí para
@@ -106,7 +123,7 @@ export default function PreciosPage() {
   const promo = promoVigente();
   return (
     <Pagina>
-      <JsonLd id="ld-product" data={productSchema} />
+      <JsonLd id="ld-product" data={productSchema(promo)} />
       <JsonLd id="ld-faq-precios" data={faqSchema(faqsPrecios)} />
 
       {/* ── HERO ─────────────────────────────────────────────── */}
@@ -145,6 +162,9 @@ export default function PreciosPage() {
           <div data-reveal>
             <Pricing promo={promo} />
           </div>
+          <p data-reveal="blur" className="mx-auto mt-10 max-w-[68ch] text-center text-[15px] leading-relaxed text-muted md:text-base">
+            {resumenPlanes(promo)}
+          </p>
         </div>
       </Seccion>
 
@@ -254,6 +274,22 @@ export default function PreciosPage() {
             </h2>
             <p data-reveal="blur" className="t-lead mt-4 max-w-[34ch] text-muted">
               Qué incluye cada plan, cómo se paga y qué pasa si después querés cambiar.
+            </p>
+            <p data-reveal="blur" className="mt-4 max-w-[38ch] text-[15px] leading-relaxed text-muted">
+              Si querés ver una función antes de elegir:{" "}
+              {funcionesClave.map((f, i) => (
+                <span key={f.slug}>
+                  <Link href={`/producto/${f.slug}`} className="font-semibold text-brand underline underline-offset-4">
+                    {f.nombre}
+                  </Link>
+                  {i < funcionesClave.length - 2 ? ", " : i === funcionesClave.length - 2 ? " y " : ""}
+                </span>
+              ))}
+              . O mirá{" "}
+              <Link href="/como-funciona" className="font-semibold text-brand underline underline-offset-4">
+                cómo funciona
+              </Link>{" "}
+              de punta a punta.
             </p>
             <div
               data-reveal
