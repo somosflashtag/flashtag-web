@@ -217,6 +217,7 @@ export type PaginaSchema = {
   /** @id o nodo de la entidad principal (un ItemList, el producto). */
   mainEntity?: string | object;
   datePublished?: string;
+  dateModified?: string;
 };
 
 export function webPageSchema(p: PaginaSchema, conMigas: boolean) {
@@ -234,5 +235,6 @@ export function webPageSchema(p: PaginaSchema, conMigas: boolean) {
     ...(p.about && { about: { "@id": p.about } }),
     ...(p.mainEntity && { mainEntity: typeof p.mainEntity === "string" ? { "@id": p.mainEntity } : p.mainEntity }),
     ...(p.datePublished && { datePublished: p.datePublished }),
+    ...(p.dateModified && { dateModified: p.dateModified }),
   };
 }
