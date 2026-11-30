@@ -6,7 +6,7 @@ En este artículo te explicamos cómo aprovechar los QR dinámicos para aumentar
 
 Un QR estático tiene la URL codificada en el propio patrón de puntos. Si querés cambiar el destino, tenés que generar un QR nuevo y reimprimir el cartel.
 
-Un QR dinámico, en cambio, apunta a una URL corta de redirección que vos controlás desde un panel. El patrón impreso nunca cambia; cambiás el destino desde la app.
+Un [QR dinámico](/producto/qr-dinamicos), en cambio, apunta a una URL corta de redirección que vos controlás desde un panel. El patrón impreso nunca cambia; cambiás el destino desde la app.
 
 > **Ejemplo real:** Betular Pâtisserie actualiza su carta de temporada cada dos semanas. Con un QR dinámico, el QR en la mesa sigue siendo el mismo: solo se actualiza la URL de destino desde FlashTag, en 30 segundos.
 
@@ -26,15 +26,15 @@ En locales de ropa, deco o electrónica, podés vincular cada cartel de góndola
 
 ### Link Page con todos tus canales
 
-Una página con tus redes, menú, WhatsApp, pedidos online y más. El cliente escanea, accede a todo y vos ves cuántas personas interactuaron y qué botón clickearon más.
+Una [página de links](/producto/link-pages) con tus redes, menú, WhatsApp, pedidos online y más. El cliente escanea, accede a todo y vos ves cuántas personas interactuaron y qué botón clickearon más.
 
 ### Solicitar reseñas de Google
 
-El momento ideal para pedir una reseña es justo cuando el cliente terminó de consumir. Un QR en la mesa o en el ticket apuntando directo a tu ficha de Google Maps multiplica las reseñas sin pedir nada verbalmente.
+El momento ideal para pedir una reseña es justo cuando el cliente terminó de consumir. Un QR en la mesa o en el ticket apuntando directo a tu ficha de Google Maps multiplica las [reseñas de Google](/producto/resenas-ia) sin pedir nada verbalmente.
 
 ## 3. Cómo medís el impacto con métricas reales
 
-Cada escaneo de un QR dinámico en FlashTag queda registrado. Podés ver:
+Cada escaneo de un QR dinámico en FlashTag queda registrado en tus [métricas](/producto/metricas). Podés ver:
 
 - Cuántos escaneos tuvo cada QR por día, semana y mes
 - A qué hora del día escanean más tus clientes

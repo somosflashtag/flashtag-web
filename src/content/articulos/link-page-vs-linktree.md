@@ -16,7 +16,7 @@ Si lo único que necesitás es una página de links para tu bio de Instagram, **
 
 Esta es la diferencia de fondo. Linktree vive en internet: se llega por un link.
 
-Una Link Page de FlashTag está atada a un objeto que está en tu local. Un cartel en la mesa, un sticker en la vidriera, una tarjeta en el mostrador. El cliente que ya está en tu negocio llega sin escribir nada: escanea el QR o apoya el teléfono.
+Una [Link Page de FlashTag](/producto/link-pages) está atada a un objeto que está en tu local. Un cartel en la mesa, un sticker en la vidriera, una tarjeta en el mostrador. El cliente que ya está en tu negocio llega sin escribir nada: escanea el QR o apoya el teléfono.
 
 Para un creador de contenido eso no sirve de nada. Para un local, es la mitad del valor.
 
@@ -28,13 +28,13 @@ En la práctica: el mismo cartel de vidriera apunta al 2×1 el lunes y a la liqu
 
 ### Reseñas de Google integradas
 
-FlashTag conecta tu Google Business Profile, trae tus reseñas y te ayuda a responderlas con IA. Linktree no hace esto — y no tendría por qué, no es su negocio.
+FlashTag conecta tu Google Business Profile, trae tus reseñas y te ayuda a [responderlas con IA](/producto/resenas-ia). Linktree no hace esto — y no tendría por qué, no es su negocio.
 
 Si tu principal canal de captación son las búsquedas locales ("pizzería en Palermo"), esto pesa más que cualquier otra función.
 
 ### Métricas del mundo físico
 
-Linktree te dice cuántos clics tuvo cada botón. FlashTag además te dice cuántos escaneos tuvo cada cartel físico, a qué hora y desde qué dispositivo, y te deja comparar el rendimiento entre el cartel de la mesa y el de la caja.
+Linktree te dice cuántos clics tuvo cada botón. FlashTag además, con sus [métricas](/producto/metricas), te dice cuántos escaneos tuvo cada cartel físico, a qué hora y desde qué dispositivo, y te deja comparar el rendimiento entre el cartel de la mesa y el de la caja.
 
 ## Cuándo conviene cada una
 

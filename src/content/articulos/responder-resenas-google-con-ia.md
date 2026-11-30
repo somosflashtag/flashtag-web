@@ -22,11 +22,11 @@ Un caso concreto: Betular Pâtisserie tiene más de 5.200 reseñas en Google. A 
 
 ## 3. Cómo funciona la respuesta con IA en FlashTag
 
-El flujo es simple y siempre tenés la última palabra.
+El flujo de [Reseñas con IA](/producto/resenas-ia) es simple y siempre tenés la última palabra.
 
 ### Conectás tu Google Business Profile
 
-Desde la app, en la sección Reseñas, hacés clic en "Conectar Google". Te lleva al login de Google con los permisos necesarios. En un par de minutos ves todas las reseñas de tus fichas en el dashboard.
+Desde la app, en la sección Reseñas, hacés clic en "Conectar Google". Te lleva al login de Google con los permisos necesarios. En un par de minutos ves todas las reseñas de tus [fichas de Google](/producto/ficha-de-google) en el dashboard.
 
 ### Configurás el tono de tu marca
 

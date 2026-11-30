@@ -1,10 +1,17 @@
 import type { Metadata } from "next";
 import { site } from "./site";
 
+/** Google corta la meta description cerca de los 160 caracteres: se corta en una palabra entera. */
+export function recortar(texto: string, max = 158): string {
+  if (texto.length <= max) return texto;
+  const corte = texto.slice(0, max - 1);
+  return `${corte.slice(0, corte.lastIndexOf(" ")).replace(/[\s.,;:¿¡-]+$/, "")}…`;
+}
+
 /** Construye metadata por página: title, description, canonical y OG. */
 export function pageMeta({
   title,
-  description,
+  description: descripcion,
   path,
   ogImage,
 }: {
@@ -14,6 +21,7 @@ export function pageMeta({
   ogImage?: string;
 }): Metadata {
   const url = `${site.domain}${path}`;
+  const description = recortar(descripcion);
 
   /* La imagen OG la genera cada segmento con opengraph-image.tsx (ver lib/og).
      Solo se fuerza una acá cuando la página trae la suya. */
@@ -45,12 +53,29 @@ export const organizationSchema = {
   "@id": `${site.domain}/#organization`,
   name: site.name,
   url: `${site.domain}/`,
+  logo: `${site.domain}/marca/logo-flashtag.svg`,
   description: site.description,
   address: {
     "@type": "PostalAddress",
     addressLocality: "Buenos Aires",
     addressCountry: "AR",
   },
+  contactPoint: [
+    {
+      "@type": "ContactPoint",
+      contactType: "sales",
+      url: site.urls.whatsapp,
+      areaServed: "AR",
+      availableLanguage: "es",
+    },
+    {
+      "@type": "ContactPoint",
+      contactType: "customer support",
+      url: site.urls.whatsapp,
+      areaServed: "AR",
+      availableLanguage: "es",
+    },
+  ],
   sameAs: Object.values(site.social).filter(Boolean),
 };
 
