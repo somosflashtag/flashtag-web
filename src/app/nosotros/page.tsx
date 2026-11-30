@@ -85,11 +85,11 @@ export default function NosotrosPage() {
             <dl data-reveal className="mt-8 flex flex-wrap gap-4">
               <div className="dato-brand rounded-[1.5rem] px-6 py-5 text-paper">
                 <dt className="text-sm text-paper/85">Año de fundación</dt>
-                <dd className="mt-1 font-display text-[2.5rem] font-bold leading-none tracking-[-0.045em] tnum">2024</dd>
+                <dd className="mt-1 font-display text-[2.5rem] font-bold leading-none tracking-[-0.045em] tnum">{site.proof.fundacion}</dd>
               </div>
               {site.proof.locales !== null && (
                 <div className="dato-teal rounded-[1.5rem] px-6 py-5 text-paper">
-                  <dt className="text-sm text-paper/85">Comercios activos</dt>
+                  <dt className="text-sm text-paper/85">Comercios con FlashTag</dt>
                   <dd className="mt-1 font-display text-[2.5rem] font-bold leading-none tracking-[-0.045em] tnum">
                     {site.proof.locales.toLocaleString("es-AR")}+
                   </dd>
