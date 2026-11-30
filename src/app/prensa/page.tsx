@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Button } from "@/components/ui/Button";
 import { Cierre } from "@/components/ui/Cierre";
 import { HeroPagina } from "@/components/ui/HeroPagina";
@@ -5,7 +6,7 @@ import { Pagina } from "@/components/ui/Pagina";
 import { Seccion } from "@/components/ui/Seccion";
 import { Titulo } from "@/components/ui/Titulo";
 import { kitPublicable, mencionesPublicables } from "@/content/prensa";
-import { pageMeta } from "@/lib/seo";
+import { pageMeta, ORGANIZACION_ID } from "@/lib/seo";
 import { site } from "@/lib/site";
 
 export const metadata = pageMeta({
@@ -26,6 +27,7 @@ export default function PrensaPage() {
     <Pagina>
       <HeroPagina
         migas={[{ label: "Inicio", href: "/" }, { label: "Prensa" }]}
+        pagina={{ path: "/prensa", nombre: "Prensa", tipo: "CollectionPage", about: ORGANIZACION_ID }}
         etiqueta="Prensa"
         glifo="informe"
         titulo={hayMenciones ? "FlashTag en" : "Sala de"}
@@ -84,8 +86,18 @@ export default function PrensaPage() {
           <div>
             <Titulo alineado="izq" titulo="Sobre FlashTag" />
             <p data-reveal="blur" className="t-lead measure mt-5 text-muted">
-              FlashTag es una plataforma argentina de marketing phygital para comercios locales. Combina carteles con QR
-              dinámicos, Link Pages, métricas en tiempo real y respuesta de reseñas de Google con IA, en una sola app.
+              {site.sobre}
+            </p>
+            <p data-reveal="blur" className="measure mt-4 text-[15px] leading-relaxed text-muted">
+              Más contexto en{" "}
+              <Link href="/nosotros" className="font-semibold text-brand underline underline-offset-4">
+                quiénes somos
+              </Link>{" "}
+              y en los{" "}
+              <Link href="/casos" className="font-semibold text-brand underline underline-offset-4">
+                casos de comercios que usan FlashTag
+              </Link>
+              .
             </p>
             <p data-reveal="blur" className="t-lead measure mt-4 text-muted">
               Fundada en 2024 en Buenos Aires, hoy vende carteles, tarjetas y stickers por e-commerce y opera su propia

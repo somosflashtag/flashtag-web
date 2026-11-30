@@ -102,6 +102,7 @@ export const columnasFooter: { titulo: string; glifo: GlifoId; links: NavItem[];
     titulo: "Recursos",
     glifo: "libro",
     links: [
+      { label: "Cómo funciona", href: "/como-funciona" },
       { label: "Cursos", href: "/cursos" },
       { label: "Blog", href: "/blog" },
       { label: "Activá tu FlashTag", href: "/activar-tu-flashtag" },

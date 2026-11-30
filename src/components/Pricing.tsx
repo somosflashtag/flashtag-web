@@ -351,10 +351,10 @@ function NotaFacturacion() {
       <strong className="font-semibold text-ink">Todos los precios son finales: ya incluyen IVA.</strong>{" "}
       Facturación A/B/C en Argentina. Pagá en dólares con tarjeta internacional vía
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src="/pagos/stripe-color.svg" alt="Stripe" width={43} height={18} className={logo} style={{ height: 18 }} />
+      <img src="/pagos/stripe-color.svg" alt="Stripe" width={43} height={18} loading="lazy" decoding="async" className={logo} style={{ height: 18 }} />
       o en pesos con
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src="/pagos/mercado-pago-color.svg" alt="Mercado Pago" width={87} height={22} className={logo} style={{ height: 22 }} />
+      <img src="/pagos/mercado-pago-color.svg" alt="Mercado Pago" width={87} height={22} loading="lazy" decoding="async" className={logo} style={{ height: 22 }} />
     </p>
   );
 }

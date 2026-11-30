@@ -63,7 +63,7 @@ export function AppShell({
   className?: string;
 }) {
   return (
-    <div className={cn("flex h-full flex-col bg-surface", className)}>
+    <div data-nosnippet="" className={cn("flex h-full flex-col bg-surface", className)}>
       {/* Barra superior */}
       <div className="flex items-center justify-between px-4 pb-2 pt-9">
         <div className="flex items-center gap-2">

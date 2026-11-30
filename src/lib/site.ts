@@ -8,6 +8,12 @@ export const site = {
   domain: "https://www.flashtag.tech",
   locale: "es_AR",
   lang: "es-AR",
+  /**
+   * Qué es FlashTag, en un párrafo que se entiende solo. Lo usan la home,
+   * /prensa y /llms.txt: es la respuesta a "¿qué es FlashTag?".
+   */
+  sobre:
+    "FlashTag es una plataforma argentina de marketing phygital para comercios locales. Combina carteles con QR dinámicos, Link Pages, métricas en tiempo real y respuesta de reseñas de Google con IA, en una sola app.",
   description:
     "Plataforma de marketing phygital para comercios locales: QR dinámicos, Link Pages, métricas y reseñas de Google respondidas con IA.",
 

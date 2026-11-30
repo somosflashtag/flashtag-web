@@ -8,7 +8,7 @@ import { Pagina } from "@/components/ui/Pagina";
 import { Seccion } from "@/components/ui/Seccion";
 import { Titulo } from "@/components/ui/Titulo";
 import { cn } from "@/lib/cn";
-import { pageMeta } from "@/lib/seo";
+import { pageMeta, ORGANIZACION_ID } from "@/lib/seo";
 import { site } from "@/lib/site";
 
 export const metadata = pageMeta({
@@ -54,6 +54,7 @@ export default function ContactoPage() {
     <Pagina>
       <HeroPagina
         migas={[{ label: "Inicio", href: "/" }, { label: "Contacto" }]}
+        pagina={{ path: "/contacto", nombre: "Contacto", tipo: "ContactPage", about: ORGANIZACION_ID }}
         etiqueta="Contacto"
         glifo="celular"
         titulo="Hablemos."

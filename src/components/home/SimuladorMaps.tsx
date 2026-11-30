@@ -71,7 +71,8 @@ export function SimuladorMaps() {
   const enPunto = punto !== null ? quienSale(sim, punto) : null;
 
   return (
-    <div className="mt-8 md:mt-11">
+    /* data-nosnippet: el resultado es una simulación con comercios ficticios. */
+    <div data-nosnippet="" className="mt-8 md:mt-11">
       {/* ── Búsqueda ───────────────────────────────────────── */}
       <form
         onSubmit={(e) => {

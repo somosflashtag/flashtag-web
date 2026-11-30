@@ -11,13 +11,14 @@ import type { DocLegal } from "@/lib/legal";
  * Solo cambia el envoltorio: el texto sale tal cual de `src/content/legal/*.md`
  * (un export de la app; ver «Documentos legales» en AGENTS.md).
  */
-export function LegalLayout({ doc }: { doc: DocLegal }) {
+export function LegalLayout({ doc, path }: { doc: DocLegal; path: "/terminos" | "/privacidad" }) {
   return (
     <Pagina>
       <HeroPagina
         compacto
         confeti={false}
         migas={[{ label: "Inicio", href: "/" }, { label: "Legal" }]}
+        pagina={{ path, nombre: doc.titulo, ...(doc.vigenciaISO && { datePublished: doc.vigenciaISO }) }}
         etiqueta="Legal"
         glifo="escudo"
         titulo={doc.titulo}

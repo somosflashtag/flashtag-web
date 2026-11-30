@@ -81,6 +81,6 @@ export const puntosImprenta: PuntoImprenta[] = [
   {
     titulo: "Zona de silencio incluida",
     texto:
-      "Todo archivo sale con el margen blanco que pide la norma ISO. Es lo primero que se come un diseño apretado y la razón número uno por la que un QR impreso no escanea.",
+      "Todo archivo sale con el margen blanco (la «zona de silencio») que pide la norma del código QR, ISO/IEC 18004. Es lo primero que se come un diseño apretado y una de las razones más comunes por las que un QR impreso no escanea.",
   },
 ];

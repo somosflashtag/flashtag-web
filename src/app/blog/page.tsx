@@ -1,4 +1,5 @@
 import { ArticuloCard } from "@/components/ArticuloCard";
+import { JsonLd } from "@/components/JsonLd";
 import { Button } from "@/components/ui/Button";
 import { Cierre } from "@/components/ui/Cierre";
 import { HeroPagina } from "@/components/ui/HeroPagina";
@@ -7,7 +8,7 @@ import { Seccion } from "@/components/ui/Seccion";
 import { Titulo } from "@/components/ui/Titulo";
 import { articulosPublicables } from "@/content/blog";
 import { pageMeta } from "@/lib/seo";
-import { cta } from "@/lib/site";
+import { cta, site } from "@/lib/site";
 
 export const metadata = pageMeta({
   title: "Blog de marketing para comercios: reseñas y QR",
@@ -16,13 +17,29 @@ export const metadata = pageMeta({
   path: "/blog",
 });
 
+/** Los artículos que muestra la página, como lista: la misma fuente que las tarjetas. */
+const listaArticulos = {
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  "@id": `${site.domain}/blog#lista`,
+  name: "Guías del blog de FlashTag",
+  itemListElement: articulosPublicables.map((a, i) => ({
+    "@type": "ListItem",
+    position: i + 1,
+    name: a.titulo,
+    url: `${site.domain}/blog/${a.slug}`,
+  })),
+};
+
 export default function BlogPage() {
   const [primero, ...resto] = articulosPublicables;
 
   return (
     <Pagina>
+      <JsonLd id="ld-blog" data={listaArticulos} />
       <HeroPagina
         migas={[{ label: "Inicio", href: "/" }, { label: "Blog" }]}
+        pagina={{ path: "/blog", nombre: "Blog de FlashTag", tipo: "CollectionPage", mainEntity: `${site.domain}/blog#lista` }}
         etiqueta="Blog"
         glifo="informe"
         titulo="Aprendé a crecer"

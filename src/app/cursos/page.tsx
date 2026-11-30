@@ -9,7 +9,7 @@ import { Titulo } from "@/components/ui/Titulo";
 import { articulosPublicables } from "@/content/blog";
 import { cursos, type Curso } from "@/content/cursos";
 import { cn } from "@/lib/cn";
-import { pageMeta } from "@/lib/seo";
+import { pageMeta, ORGANIZACION_ID } from "@/lib/seo";
 import { cta } from "@/lib/site";
 
 export const metadata = pageMeta({
@@ -44,6 +44,7 @@ export default function CursosPage() {
     <Pagina>
       <HeroPagina
         migas={[{ label: "Inicio", href: "/" }, { label: "Cursos" }]}
+        pagina={{ path: "/cursos", nombre: "Cursos de marketing digital para comercios", tipo: "CollectionPage", about: ORGANIZACION_ID }}
         etiqueta="Cursos"
         glifo="capas"
         titulo="Aprendé a hacer crecer"

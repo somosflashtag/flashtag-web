@@ -33,7 +33,7 @@ function contenido(): string {
     "",
     `> ${site.description}`,
     "",
-    "FlashTag es una empresa argentina (Buenos Aires). Vende carteles, stickers y tarjetas con QR y chip NFC para comercios, y una app web (my.flashtag.tech) para gestionarlos: QR dinámicos, Link Pages, reseñas de Google respondidas con IA, métricas y fidelización. Atiende en castellano.",
+    `${site.sobre} Tiene sede en Buenos Aires, vende carteles, stickers y tarjetas con QR y chip NFC, y la app (my.flashtag.tech) se usa desde el navegador. Atiende en castellano.`,
     "",
     "## Planes",
     "",

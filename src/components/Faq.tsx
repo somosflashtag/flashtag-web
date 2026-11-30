@@ -22,16 +22,20 @@ export function Faq({
   const [abierto, setAbierto] = useState<number | null>(0);
   /* `inicial`: cuántas se ven de entrada; el resto, con "Ver más preguntas". */
   const [todas, setTodas] = useState(!inicial);
-  const visibles = todas ? items : items.slice(0, inicial);
+  /* Todas van al HTML, porque el FAQPage de la página las declara a todas:
+     las que pasan de `inicial` quedan con `hidden` hasta "Ver más". */
+  const oculta = (i: number) => !todas && inicial !== undefined && i >= inicial;
+  const extra = inicial !== undefined ? Math.max(items.length - inicial, 0) : 0;
 
   if (variante === "tarjetas") {
     return (
       <div className="grid gap-3">
-        {visibles.map((item, i) => {
+        {items.map((item, i) => {
           const open = abierto === i;
           return (
             <div
               key={item.pregunta}
+              hidden={oculta(i) || undefined}
               className={`rounded-[1.5rem] border transition-[background-color,box-shadow,border-color] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                 open ? "border-line bg-paper shadow-[var(--shadow-float)]" : "border-transparent bg-brand-soft/70 hover:bg-brand-soft"
               }`}
@@ -44,7 +48,7 @@ export function Faq({
                   aria-controls={`faq-panel-${i}`}
                   className="flex w-full items-center gap-3.5 rounded-[1.5rem] px-5 py-5 text-left sm:gap-4 sm:px-7 sm:py-6"
                 >
-                  <span aria-hidden="true" className="w-6 shrink-0 text-[13px] font-bold text-brand tnum">{String(i + 1).padStart(2, "0")}</span>
+                  <span aria-hidden="true" data-n={String(i + 1).padStart(2, "0")} className="w-6 shrink-0 text-[13px] font-bold text-brand tnum before:content-[attr(data-n)]" />
                   <span className="flex-1 font-display text-[1.0625rem] font-semibold leading-snug tracking-[-0.02em] sm:text-[1.25rem]">
                     {item.pregunta}
                   </span>
@@ -75,14 +79,14 @@ export function Faq({
             </div>
           );
         })}
-        {!todas && items.length > visibles.length && (
+        {!todas && extra > 0 && (
           <div className="pt-2">
             <button
               type="button"
               onClick={() => setTodas(true)}
               className="min-h-11 rounded-full border border-ink/20 px-5 text-sm font-semibold transition-[translate,border-color,background-color] duration-500 ease-fluida hover:-translate-y-0.5 hover:border-ink hover:bg-ink/[0.04]"
             >
-              Ver {items.length - visibles.length} preguntas más
+              Ver {extra} preguntas más
             </button>
           </div>
         )}
@@ -92,10 +96,10 @@ export function Faq({
 
   return (
     <div className="divide-y divide-line border-y border-line">
-      {visibles.map((item, i) => {
+      {items.map((item, i) => {
         const open = abierto === i;
         return (
-          <div key={item.pregunta}>
+          <div key={item.pregunta} hidden={oculta(i) || undefined}>
             <h3>
               <button
                 type="button"
@@ -126,14 +130,14 @@ export function Faq({
           </div>
         );
       })}
-      {!todas && items.length > visibles.length && (
+      {!todas && extra > 0 && (
         <div className="py-4 text-center">
           <button
             type="button"
             onClick={() => setTodas(true)}
             className="min-h-11 rounded-full border border-line px-5 text-sm font-semibold transition-colors hover:border-ink"
           >
-            Ver {items.length - visibles.length} preguntas más
+            Ver {extra} preguntas más
           </button>
         </div>
       )}

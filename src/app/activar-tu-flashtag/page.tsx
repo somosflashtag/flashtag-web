@@ -14,7 +14,7 @@ import type { FaqItem } from "@/content/faq";
 import { fotos } from "@/content/fotos";
 import { faqHome } from "@/content/home";
 import { cn } from "@/lib/cn";
-import { faqSchema, pageMeta } from "@/lib/seo";
+import { faqSchema, pageMeta, SOFTWARE_ID } from "@/lib/seo";
 import { cta, site } from "@/lib/site";
 
 export const metadata = pageMeta({
@@ -37,6 +37,7 @@ export default function ActivarPage() {
       {/* ── HERO: el formulario del código, antes que nada ───── */}
       <HeroPagina
         migas={[{ label: "Inicio", href: "/" }, { label: "Activá tu FlashTag" }]}
+        pagina={{ path: "/activar-tu-flashtag", nombre: "Activá tu FlashTag", about: SOFTWARE_ID }}
         titulo={activar.titular}
         destacado={activar.destacado}
         bajada={activar.bajada}
