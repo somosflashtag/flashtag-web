@@ -28,7 +28,7 @@ const enumerar = (items: string[]) =>
   items.length > 1 ? `${items.slice(0, -1).join(", ")} y ${items[items.length - 1]}` : items.join("");
 
 export const metadata = pageMeta({
-  title: "Precios y planes",
+  title: "Precios y planes de QR y reseñas con IA",
   description: `Plan gratis para siempre, ${enumerar(
     pagos.map((p) => `${p.nombre} USD ${p.precioMensual}`),
   )}, con precio en pesos. Sin permanencia y con factura A/B/C en Argentina.`,
@@ -41,6 +41,7 @@ const productSchema = {
   "@context": "https://schema.org",
   "@type": "Product",
   name: "FlashTag — Planes",
+  image: `${site.domain}/productos/gama.webp`,
   description: `Planes de FlashTag para comercios locales, agencias y franquicias: ${enumerar(planes.map((p) => p.nombre))}.`,
   brand: { "@id": `${site.domain}/#organization` },
   offers: {

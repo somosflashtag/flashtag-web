@@ -141,6 +141,7 @@ const base: Omit<Feature, "bajada">[] = [
     slug: "link-pages",
     nombre: "Link Pages",
     corto: "Tu minisitio con métricas por botón",
+    seoTitle: "Link Pages: tu minisitio con WhatsApp y menú",
     seoDescription:
       "Tu minisitio con botones a WhatsApp, menú, reservas y redes. Con tu marca, editable en un minuto y con los clics medidos por botón. Gratis en el plan Free.",
     titular: "Tu minisitio, conectado al cartel de tu local",
@@ -256,6 +257,7 @@ const base: Omit<Feature, "bajada">[] = [
     slug: "fidelidad",
     nombre: "Programa de fidelidad",
     corto: "Una comunidad que te elige y vuelve",
+    seoTitle: "Fidelidad digital en Apple y Google Wallet",
     seoDescription:
       "Sellos, puntos, cashback o membresías en Apple Wallet y Google Wallet. Tu cliente no descarga ninguna app: escanea y la guarda. Desde el plan Starter.",
     titular: "Tu programa de fidelidad, en la billetera del celular de tu cliente",
@@ -296,6 +298,7 @@ const base: Omit<Feature, "bajada">[] = [
     slug: "ruleta",
     nombre: "Ruleta de premios",
     corto: "Una experiencia gamificada con tu marca",
+    seoTitle: "Ruleta de premios con QR para tu local",
     seoDescription:
       "El cliente escanea, gira y se lleva un premio. Vos elegís premios, colores y porcentaje de suerte. Gratis con la compra de tu producto FlashTag.",
     titular: "Divertí a tus clientes y dales algo a cambio",

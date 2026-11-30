@@ -577,7 +577,7 @@ export default async function Home() {
           <div className="grid gap-9 lg:grid-cols-[minmax(0,0.82fr)_minmax(0,1.18fr)] lg:gap-16">
             <div className="lg:sticky lg:top-28 lg:self-start">
               <h2 data-reveal="blur" className="t-mega">
-                {faqHome.titular}
+                {faqHome.titular}{" "}
                 <br />
                 {faqHome.titular2}
               </h2>

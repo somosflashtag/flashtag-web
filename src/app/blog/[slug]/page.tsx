@@ -42,7 +42,7 @@ export async function generateMetadata({
   const a = articulos.find((x) => x.slug === slug);
   if (!a) return {};
   return pageMeta({
-    title: a.titulo,
+    title: a.seoTitle ?? a.titulo,
     description: a.bajada,
     path: `/blog/${a.slug}`,
   });

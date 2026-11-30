@@ -13,7 +13,7 @@ import { pageMeta } from "@/lib/seo";
 import { cta, site } from "@/lib/site";
 
 export const metadata = pageMeta({
-  title: "Nosotros",
+  title: "Nosotros: marketing para comercios locales",
   description:
     "FlashTag nació en Buenos Aires con una convicción simple: los comercios locales merecen las mismas herramientas de marketing que las grandes marcas.",
   path: "/nosotros",

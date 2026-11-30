@@ -36,8 +36,10 @@ export async function generateMetadata({
   const { slug } = await params;
   const c = casosConDetalle.find((x) => x.slug === slug);
   if (!c?.portada) return {};
+  /* El titular editorial es largo para un title: Google muestra ~60 caracteres. */
+  const conPrefijo = `Caso de éxito: ${c.negocio}`;
   return pageMeta({
-    title: c.portada.titular,
+    title: conPrefijo.length <= 49 ? conPrefijo : c.negocio,
     description: c.portada.bajada,
     path: `/casos/${c.slug}`,
   });
