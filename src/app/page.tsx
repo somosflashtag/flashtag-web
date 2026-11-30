@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { Suspense } from "react";
 import Link from "next/link";
 import { JsonLd } from "@/components/JsonLd";
 import { Button } from "@/components/ui/Button";
@@ -253,6 +254,7 @@ export default async function Home() {
       </section>
 
       {/* ── CÓMO FUNCIONA: cuatro tarjetas que se ensanchan ──── */}
+      <Suspense>
       <section id="como" className={cn("scroll-mt-24", pad)}>
         <Container>
           <Titulo titulo={loop.titular} bajada={loop.bajada} />
@@ -338,8 +340,10 @@ export default async function Home() {
           </p>
         </Container>
       </section>
+      </Suspense>
 
       {/* ── ES PARA VOS SI…: los dolores, con foto ───────────── */}
+      <Suspense>
       <section id="para-vos" data-tono="noche" className="blk noche grano scroll-mt-24 overflow-hidden py-14 md:py-24">
         <Container>
           <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between md:gap-10">
@@ -394,8 +398,10 @@ export default async function Home() {
           </div>
         </div>
       </section>
+      </Suspense>
 
       {/* ── PILARES: la app por dentro ───────────────────────── */}
+      <Suspense>
       <section id="producto" className={cn("blk scroll-mt-24 bg-brand-soft", pad)}>
         <Container>
           <Titulo titulo={pilaresIntro.titular} bajada={pilaresIntro.bajada} />
@@ -404,8 +410,10 @@ export default async function Home() {
           </div>
         </Container>
       </section>
+      </Suspense>
 
       {/* ── PROBALO VOS: el juego ───────────────────────────── */}
+      <Suspense>
       <section id="probalo" data-tono="noche" className="blk noche grano relative scroll-mt-24 overflow-hidden py-14 md:py-24">
         <Container className="relative">
           <div className="mx-auto max-w-4xl text-center">
@@ -424,8 +432,10 @@ export default async function Home() {
           </div>
         </Container>
       </section>
+      </Suspense>
 
       {/* ── RUBROS: pestañas con foto y teléfono ─────────────── */}
+      <Suspense>
       <section id="rubros" className={cn("blk scroll-mt-24 bg-surface", pad)}>
         <Container>
           <h2 data-reveal="blur" className="t-mega max-w-[19ch] text-balance">
@@ -436,8 +446,10 @@ export default async function Home() {
           </div>
         </Container>
       </section>
+      </Suspense>
 
       {/* ── SIMULADOR DE MAPS ────────────────────────────────── */}
+      <Suspense>
       <section id="simulador" className={pad}>
         <Container>
           <Titulo
@@ -455,8 +467,10 @@ export default async function Home() {
           </div>
         </Container>
       </section>
+      </Suspense>
 
       {/* ── FLASHY ───────────────────────────────────────────── */}
+      <Suspense>
       <section data-tono="noche" className="blk noche grano relative overflow-hidden">
         <Container>
           <div className="relative grid items-center gap-8 py-14 md:gap-12 md:py-24 lg:grid-cols-2">
@@ -481,8 +495,10 @@ export default async function Home() {
           </div>
         </Container>
       </section>
+      </Suspense>
 
       {/* ── CASOS ────────────────────────────────────────────── */}
+      <Suspense>
       <section id="casos" className={cn("blk scroll-mt-24 bg-surface", pad)}>
         <Container>
           <Titulo
@@ -502,8 +518,10 @@ export default async function Home() {
           )}
         </Container>
       </section>
+      </Suspense>
 
       {/* ── TIENDA ───────────────────────────────────────────── */}
+      <Suspense>
       <section id="tienda" className={pad}>
         <Container>
           <div className="grid grid-cols-1 items-center gap-7 lg:grid-cols-[1fr_2fr] lg:gap-10">
@@ -553,8 +571,10 @@ export default async function Home() {
           </div>
         </Container>
       </section>
+      </Suspense>
 
       {/* ── PRECIOS ──────────────────────────────────────────── */}
+      <Suspense>
       <section id="precios" className={cn("blk bg-brand-soft", pad)}>
         <Container>
           <Titulo
@@ -571,8 +591,10 @@ export default async function Home() {
           </p>
         </Container>
       </section>
+      </Suspense>
 
       {/* ── FAQ: título fijo a la izquierda, tarjetas a la derecha ── */}
+      <Suspense>
       <section id="preguntas" className={pad}>
         <Container>
           <div className="grid gap-9 lg:grid-cols-[minmax(0,0.82fr)_minmax(0,1.18fr)] lg:gap-16">
@@ -610,6 +632,7 @@ export default async function Home() {
           </div>
         </Container>
       </section>
+      </Suspense>
 
       {/* ── CIERRE ───────────────────────────────────────────── */}
       <Cierre />
