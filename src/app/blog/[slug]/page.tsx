@@ -67,13 +67,14 @@ export default async function ArticuloPage({
   const schema = {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
+    "@id": `${site.domain}/blog/${a.slug}#articulo`,
     headline: a.titulo,
     description: a.bajada,
     datePublished: a.fecha,
     dateModified: a.actualizado ?? a.fecha,
     image: `${site.domain}/blog/${a.slug}/opengraph-image`,
     inLanguage: site.lang,
-    author: { "@type": "Organization", name: site.name },
+    author: { "@id": `${site.domain}/#organization` },
     publisher: { "@id": `${site.domain}/#organization` },
     mainEntityOfPage: `${site.domain}/blog/${a.slug}`,
   };
@@ -87,12 +88,20 @@ export default async function ArticuloPage({
         largo
         confeti={false}
         migas={[{ label: "Inicio", href: "/" }, { label: "Blog", href: "/blog" }, { label: a.categoria }]}
+        pagina={{ path: `/blog/${a.slug}`, nombre: a.titulo, mainEntity: `${site.domain}/blog/${a.slug}#articulo` }}
         etiqueta={a.categoria}
         titulo={a.titulo}
         bajada={a.bajada}
         pie={
           <p>
             <time dateTime={a.fecha}>{fmt.format(new Date(a.fecha))}</time>
+            {/* La misma fecha que dateModified del schema: si el texto cambió, se ve. */}
+            {a.actualizado && a.actualizado !== a.fecha && (
+              <>
+                {" · Actualizado el "}
+                <time dateTime={a.actualizado}>{fmt.format(new Date(a.actualizado))}</time>
+              </>
+            )}
             {" · "}
             <span className="tnum">{a.minutos} min de lectura</span>
             {" · "}

@@ -10,7 +10,7 @@ import { Titulo } from "@/components/ui/Titulo";
 import { fotos } from "@/content/fotos";
 import { equipo, historia, mision, valores } from "@/content/nosotros";
 import { cn } from "@/lib/cn";
-import { pageMeta } from "@/lib/seo";
+import { pageMeta, ORGANIZACION_ID } from "@/lib/seo";
 import { cta, site } from "@/lib/site";
 
 export const metadata = pageMeta({
@@ -33,6 +33,7 @@ export default function NosotrosPage() {
     <Pagina>
       <HeroPagina
         migas={[{ label: "Inicio", href: "/" }, { label: "Nosotros" }]}
+        pagina={{ path: "/nosotros", nombre: "Nosotros", tipo: "AboutPage", about: ORGANIZACION_ID }}
         etiqueta="Nosotros"
         glifo="persona"
         titulo="Construimos el puente entre el comercio físico y"

@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import { AppTour } from "@/components/AppTour";
 import { JsonLd } from "@/components/JsonLd";
 import { CartelCodigo } from "@/components/CartelCodigo";
@@ -17,7 +18,7 @@ import { actividad, pilares } from "@/content/home";
 import { cierreComo, formatosIntro, pasos, pasosIntro, pasosSeccion, recorrido } from "@/content/pasos";
 import { formatos, productos } from "@/content/productos";
 import { cn } from "@/lib/cn";
-import { howToSchema, pageMeta } from "@/lib/seo";
+import { howToSchema, pageMeta, SOFTWARE_ID } from "@/lib/seo";
 import { cta } from "@/lib/site";
 
 export const metadata = pageMeta({
@@ -134,6 +135,7 @@ export default function ComoFuncionaPage() {
       {/* ── HERO ─────────────────────────────────────────────── */}
       <HeroPagina
         migas={[{ label: "Inicio", href: "/" }, { label: "Cómo funciona" }]}
+        pagina={{ path: "/como-funciona", nombre: "Cómo funciona FlashTag", about: SOFTWARE_ID }}
         titulo={pasosIntro.titular}
         destacado={pasosIntro.destacado}
         bajada={pasosIntro.bajada}
@@ -178,7 +180,7 @@ export default function ComoFuncionaPage() {
                   <Glifo id={p.glifo} size={22} />
                 </span>
                 <h3 className="mt-3.5 font-display text-[1.5rem] font-bold leading-[1.08] tracking-[-0.035em]">
-                  <span className="mr-2 text-[13px] font-semibold tracking-normal text-gold tnum">0{i + 1}</span>
+                  <span aria-hidden="true" data-n={`0${i + 1}`} className="mr-2 text-[13px] font-semibold tracking-normal text-gold tnum before:content-[attr(data-n)]" />
                   {p.titulo}
                 </h3>
                 <div className="paso-texto">
@@ -196,6 +198,21 @@ export default function ComoFuncionaPage() {
             {pasosSeccion.activar.label}
           </Button>
         </div>
+        <p data-reveal="blur" className="mx-auto mt-8 max-w-[62ch] text-center text-[15px] leading-relaxed text-muted md:text-base">
+          Antes de elegir, compará los{" "}
+          <Link href="/precios" className="font-semibold text-brand underline underline-offset-4">
+            planes y precios
+          </Link>
+          . Después, lo que medís lo ves en{" "}
+          <Link href="/producto/metricas" className="font-semibold text-brand underline underline-offset-4">
+            Métricas
+          </Link>{" "}
+          y las reseñas que llegan las respondés con{" "}
+          <Link href="/producto/resenas-ia" className="font-semibold text-brand underline underline-offset-4">
+            Reseñas con IA
+          </Link>
+          .
+        </p>
       </Seccion>
 
       {/* ── EL RECORRIDO POR LA APP ──────────────────────────── */}

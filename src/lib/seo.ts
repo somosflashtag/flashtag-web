@@ -67,6 +67,8 @@ export const organizationSchema = {
       "@type": "ContactPoint",
       contactType: "sales",
       url: site.urls.whatsapp,
+      email: site.contacto.email,
+      telephone: site.contacto.telefono,
       areaServed: "AR",
       availableLanguage: "es",
     },
@@ -74,7 +76,14 @@ export const organizationSchema = {
       "@type": "ContactPoint",
       contactType: "customer support",
       url: site.urls.whatsapp,
+      email: site.contacto.soporte,
       areaServed: "AR",
+      availableLanguage: "es",
+    },
+    {
+      "@type": "ContactPoint",
+      contactType: "press",
+      email: site.contacto.prensa,
       availableLanguage: "es",
     },
   ],
@@ -170,5 +179,60 @@ export function howToSchema({
       text: p.texto,
       url: `${url}#paso-${i + 1}`,
     })),
+  };
+}
+
+/** El producto es uno solo: la home y /precios declaran el mismo nodo (mismo @id). */
+export const SOFTWARE_ID = `${site.domain}/#software`;
+export const ORGANIZACION_ID = `${site.domain}/#organization`;
+
+export function softwareSchema(promo: Promo | null, extra: Record<string, unknown> = {}) {
+  return {
+    "@context": "https://schema.org",
+    "@type": ["SoftwareApplication", "Product"],
+    "@id": SOFTWARE_ID,
+    name: site.name,
+    description: site.description,
+    applicationCategory: "BusinessApplication",
+    operatingSystem: "Web",
+    url: site.urls.app,
+    image: `${site.domain}/productos/gama.webp`,
+    brand: { "@id": ORGANIZACION_ID },
+    publisher: { "@id": ORGANIZACION_ID },
+    offers: ofertasPlanes(promo),
+    ...extra,
+  };
+}
+
+/**
+ * Lo que cada página dice de sí misma en el JSON-LD: qué tipo de página es y
+ * de qué trata. `HeroPagina` lo emite junto con las migas y los enlaza.
+ */
+export type PaginaSchema = {
+  path: string;
+  nombre: string;
+  tipo?: "WebPage" | "AboutPage" | "ContactPage" | "CollectionPage";
+  /** @id del tema de la página: SOFTWARE_ID u ORGANIZACION_ID. */
+  about?: string;
+  /** @id o nodo de la entidad principal (un ItemList, el producto). */
+  mainEntity?: string | object;
+  datePublished?: string;
+};
+
+export function webPageSchema(p: PaginaSchema, conMigas: boolean) {
+  const url = `${site.domain}${p.path}`;
+  return {
+    "@context": "https://schema.org",
+    "@type": p.tipo ?? "WebPage",
+    "@id": `${url}#webpage`,
+    url,
+    name: p.nombre,
+    inLanguage: site.lang,
+    isPartOf: { "@id": `${site.domain}/#website` },
+    publisher: { "@id": ORGANIZACION_ID },
+    ...(conMigas && { breadcrumb: { "@id": `${url}#migas` } }),
+    ...(p.about && { about: { "@id": p.about } }),
+    ...(p.mainEntity && { mainEntity: typeof p.mainEntity === "string" ? { "@id": p.mainEntity } : p.mainEntity }),
+    ...(p.datePublished && { datePublished: p.datePublished }),
   };
 }

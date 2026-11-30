@@ -15,11 +15,23 @@ import { marked } from "marked";
  * (nunca input de usuario), así que no hay superficie de XSS.
  */
 
+const MESES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
+
+/** "Vigente desde el 17 de abril de 2026" → "2026-04-17". Si no se entiende, null. */
+function fechaISO(texto: string | null): string | null {
+  const m = texto?.match(/(\d{1,2}) de (\p{L}+) de (\d{4})/u);
+  const mes = m ? MESES.indexOf(m[2].toLowerCase()) + 1 : 0;
+  if (!m || mes === 0) return null;
+  return `${m[3]}-${String(mes).padStart(2, "0")}-${m[1].padStart(2, "0")}`;
+}
+
 const DIR = path.join(process.cwd(), "src", "content", "legal");
 
 export type DocLegal = {
   titulo: string;
   vigencia: string | null;
+  /** La misma vigencia en ISO (AAAA-MM-DD), para el JSON-LD. */
+  vigenciaISO: string | null;
   html: string;
 };
 
@@ -40,5 +52,5 @@ export function leerLegal(nombre: "terminos" | "privacidad"): DocLegal {
 
   const html = marked.parse(cuerpo, { async: false, gfm: true });
 
-  return { titulo, vigencia, html };
+  return { titulo, vigencia, vigenciaISO: fechaISO(vigencia), html };
 }

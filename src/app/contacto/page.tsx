@@ -8,7 +8,7 @@ import { Pagina } from "@/components/ui/Pagina";
 import { Seccion } from "@/components/ui/Seccion";
 import { Titulo } from "@/components/ui/Titulo";
 import { cn } from "@/lib/cn";
-import { pageMeta } from "@/lib/seo";
+import { pageMeta, ORGANIZACION_ID } from "@/lib/seo";
 import { site } from "@/lib/site";
 
 export const metadata = pageMeta({
@@ -22,24 +22,24 @@ const canales: { titulo: string; texto: string; accion: string; href: string; to
   {
     titulo: "Ventas y demos",
     texto: "Querés ver la app funcionando o necesitás carteles para varios locales.",
-    accion: "hola@flashtag.tech",
-    href: "mailto:hola@flashtag.tech",
+    accion: site.contacto.email,
+    href: `mailto:${site.contacto.email}`,
     tono: "paso-brand",
     glifo: "cartel",
   },
   {
     titulo: "Soporte",
     texto: "Ya sos cliente y necesitás una mano con tu cuenta, un QR o un pedido.",
-    accion: "soporte@flashtag.tech",
-    href: "mailto:soporte@flashtag.tech",
+    accion: site.contacto.soporte,
+    href: `mailto:${site.contacto.soporte}`,
     tono: "paso-teal",
     glifo: "escudo",
   },
   {
     titulo: "Prensa",
     texto: "Sos periodista y necesitás material, datos o una entrevista.",
-    accion: "prensa@flashtag.tech",
-    href: "mailto:prensa@flashtag.tech",
+    accion: site.contacto.prensa,
+    href: `mailto:${site.contacto.prensa}`,
     tono: "paso-coral",
     glifo: "informe",
   },
@@ -54,6 +54,7 @@ export default function ContactoPage() {
     <Pagina>
       <HeroPagina
         migas={[{ label: "Inicio", href: "/" }, { label: "Contacto" }]}
+        pagina={{ path: "/contacto", nombre: "Contacto", tipo: "ContactPage", about: ORGANIZACION_ID }}
         etiqueta="Contacto"
         glifo="celular"
         titulo="Hablemos."

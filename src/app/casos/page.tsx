@@ -35,6 +35,7 @@ const resumenCasos = `${casosPublicables.length} comercios y empresas argentinas
 const listaCasos = {
   "@context": "https://schema.org",
   "@type": "ItemList",
+  "@id": `${site.domain}/casos#lista`,
   name: "Casos de comercios que usan FlashTag",
   itemListElement: casosConDetalle.map((c, i) => ({
     "@type": "ListItem",
@@ -52,6 +53,7 @@ export default async function CasosPage() {
     <Pagina>
       <HeroPagina
         migas={[{ label: "Inicio", href: "/" }, { label: "Casos" }]}
+        pagina={{ path: "/casos", nombre: "Casos de comercios argentinos", tipo: "CollectionPage", mainEntity: `${site.domain}/casos#lista` }}
         etiqueta="Casos reales"
         glifo="trofeo"
         titulo="Locales que crecen"

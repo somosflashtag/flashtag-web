@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { JsonLd } from "@/components/JsonLd";
 import { cn } from "@/lib/cn";
+import { webPageSchema, type PaginaSchema } from "@/lib/seo";
 import { site } from "@/lib/site";
 import { Confeti, type Pieza } from "./Confeti";
 import { Container } from "./Container";
@@ -22,6 +23,8 @@ import { Glifo, type GlifoId } from "./Glifo";
  *   principal) y `variant="claro"` (el secundario).
  * - `migas`: migas de pan. Emite también el JSON-LD `BreadcrumbList`; la
  *   página no tiene que agregarlo.
+ * - `pagina`: qué página es y de qué trata (lib/seo). Emite el nodo WebPage
+ *   y le da a las migas un @id para enlazarlas.
  * - `compacto`: para páginas de texto (legales, artículo) donde el hero es
  *   solo el encabezado. `largo`: cuando el titular es una oración entera.
  */
@@ -35,10 +38,11 @@ const confetiBase: Pieza[] = [
   { pos: "left-[9%] top-[8%]", lado: 12, tono: "paper", giro: 30 },
 ];
 
-function Migas({ items, centradas }: { items: Miga[]; centradas: boolean }) {
+function Migas({ items, centradas, path }: { items: Miga[]; centradas: boolean; path?: string }) {
   const lista = {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
+    ...(path !== undefined && { "@id": `${site.domain}${path}#migas` }),
     itemListElement: items.map((m, i) => ({
       "@type": "ListItem",
       position: i + 1,
@@ -74,6 +78,7 @@ export function HeroPagina({
   destacado,
   bajada,
   migas,
+  pagina,
   etiqueta,
   glifo,
   children,
@@ -90,6 +95,7 @@ export function HeroPagina({
   destacado?: React.ReactNode;
   bajada?: React.ReactNode;
   migas?: Miga[];
+  pagina?: PaginaSchema;
   /** Píldora chica arriba del titular (el nombre de la sección, el plan, el rubro). */
   etiqueta?: React.ReactNode;
   glifo?: GlifoId;
@@ -124,7 +130,8 @@ export function HeroPagina({
           )}
         >
           <div className={cn(!dos && "flex flex-col items-center")}>
-            {migas && <Migas items={migas} centradas={!dos} />}
+            {migas && <Migas items={migas} centradas={!dos} path={pagina?.path} />}
+            {pagina && <JsonLd id="ld-pagina" data={webPageSchema(pagina, Boolean(migas))} />}
             {etiqueta && (
               <span className="eyebrow-noche ft-llega mb-5">
                 {glifo && <Glifo id={glifo} size={13} />}

@@ -16,7 +16,7 @@ import { rubrosIntro } from "@/content/home";
 import { planes } from "@/content/planes";
 import { paginasRubro, type Momento, type PaginaRubro, type PiezaSetup } from "@/content/rubros";
 import { mapaAbierto } from "@/lib/mapa";
-import { pageMeta } from "@/lib/seo";
+import { pageMeta, SOFTWARE_ID } from "@/lib/seo";
 import { cta, site } from "@/lib/site";
 import { cn } from "@/lib/cn";
 
@@ -176,7 +176,7 @@ function Pieza({ pieza: s, i }: { pieza: PiezaSetup; i: number }) {
           <Glifo id={s.glifo} size={22} />
         </span>
         <h3 className="mt-3.5 font-display text-[1.375rem] font-bold leading-[1.1] tracking-[-0.035em]">
-          <span className="mr-2 text-[13px] font-semibold tracking-normal text-gold tnum">0{i + 1}</span>
+          <span aria-hidden="true" data-n={`0${i + 1}`} className="mr-2 text-[13px] font-semibold tracking-normal text-gold tnum before:content-[attr(data-n)]" />
           {s.titulo}
         </h3>
         <p className="mt-2 text-[15px] leading-snug text-paper/85">{s.texto}</p>
@@ -279,6 +279,7 @@ export default async function RubroPage({
       {/* ── HERO ─────────────────────────────────────────────── */}
       <HeroPagina
         migas={[{ label: "Inicio", href: "/" }, { label: r.nav }]}
+        pagina={{ path: `/para/${r.slug}`, nombre: `FlashTag para ${r.nav.toLowerCase()}`, about: SOFTWARE_ID }}
         etiqueta={`FlashTag para ${r.nav.toLowerCase()}`}
         glifo={r.glifo}
         titulo={r.titular}

@@ -5,6 +5,10 @@ import { cn } from "@/lib/cn";
  * Proporción 9:19.5, bordes de dispositivo, sin marca de ningún fabricante.
  * El contenido es un componente React: nunca una captura que envejece.
  */
+/**
+ * `data-nosnippet`: las pantallas de adentro son maquetas con un comercio
+ * ficticio (Café Rivas). Así Google no cita sus cifras como si fueran reales.
+ */
 export function PhoneFrame({
   children,
   className,
@@ -15,7 +19,7 @@ export function PhoneFrame({
   glow?: boolean;
 }) {
   return (
-    <div className={cn("relative mx-auto w-full max-w-[320px]", className)}>
+    <div data-nosnippet="" className={cn("relative mx-auto w-full max-w-[320px]", className)}>
       {glow && (
         <div
           aria-hidden="true"

@@ -309,7 +309,7 @@ export const preguntasDelPanel = [
   {
     pregunta: "¿Cuánta gente nueva entra y cuánta ya me conocía?",
     respuesta:
-      "Esa es la diferencia entre escaneos totales y escaneos únicos. Si los totales crecen y los únicos no, no estás llegando a gente nueva: estás cansando a la de siempre.",
+      "Lo ves comparando los escaneos totales con los escaneos únicos. Si los totales crecen y los únicos no, no estás llegando a gente nueva: estás cansando a la de siempre.",
   },
   {
     pregunta: "¿Mis clientes son del barrio o vienen de afuera?",

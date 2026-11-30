@@ -15,7 +15,7 @@ import { HeroPagina } from "@/components/ui/HeroPagina";
 import { Pagina } from "@/components/ui/Pagina";
 import { analiticaPara } from "@/content/analitica";
 import { features } from "@/content/features";
-import { faqSchema, pageMeta } from "@/lib/seo";
+import { faqSchema, pageMeta, SOFTWARE_ID } from "@/lib/seo";
 import { cta } from "@/lib/site";
 import { EnQuePlan, glifoDe, Pasos, RestoDeLaApp, Usos, visualDe } from "./secciones";
 
@@ -79,6 +79,7 @@ export default async function ProductoPage({
     <Pagina>
       <HeroPagina
         migas={[{ label: "Inicio", href: "/" }, { label: f.nombre }]}
+        pagina={{ path: `/producto/${f.slug}`, nombre: f.nombre, about: SOFTWARE_ID }}
         glifo={glifoDe(f)}
         etiqueta={
           <>
