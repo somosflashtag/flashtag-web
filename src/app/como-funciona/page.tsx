@@ -99,7 +99,7 @@ function Escena() {
         height={600}
         sizes="(min-width: 1024px) 250px, 160px"
         loading="eager"
-        className="absolute left-[-5%] top-[38%] h-auto w-[44%] -rotate-[8deg] drop-shadow-[0_30px_40px_rgb(0_0_0/0.35)] lg:left-[-4%] lg:top-[40%] lg:w-[52%]"
+        className="absolute left-[-5%] top-[38%] hidden h-auto w-[44%] sm:block -rotate-[8deg] drop-shadow-[0_30px_40px_rgb(0_0_0/0.35)] lg:left-[-4%] lg:top-[40%] lg:w-[52%]"
       />
     </div>
   );

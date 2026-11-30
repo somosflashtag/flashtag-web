@@ -226,20 +226,20 @@ export default async function Home() {
         {/* Fotos: a los costados en pantallas anchas, en par debajo del texto en el resto. */}
         <div className="relative mx-auto mt-10 flex max-w-[520px] justify-center gap-5 px-7 pb-6 xl:pointer-events-none xl:absolute xl:inset-0 xl:mt-0 xl:max-w-none xl:px-0 xl:pb-0">
           <figure
-            className="ft-sube relative aspect-[4/5] w-1/2 -rotate-6 xl:absolute xl:left-[-2%] xl:top-[13%] xl:w-[21vw] xl:max-w-[320px]"
+            className="ft-sube relative aspect-[4/5] w-1/2 max-sm:w-[36%] -rotate-6 xl:absolute xl:left-[-2%] xl:top-[13%] xl:w-[21vw] xl:max-w-[320px]"
             style={{ "--viaje": "-70px" } as React.CSSProperties}
           >
             <div className="foto-a relative size-full overflow-hidden shadow-[var(--shadow-device)]">
-              <Image src={hero.fotos[0].src} alt={hero.fotos[0].alt} fill priority sizes="(min-width: 1280px) 320px, 45vw" className="object-cover" />
+              <Image src={hero.fotos[0].src} alt={hero.fotos[0].alt} fill priority fetchPriority="high" sizes="(min-width: 1280px) 320px, 45vw" className="object-cover" />
             </div>
             <Aviso item={actividad[0]} className="-right-4 bottom-[14%] rotate-6 xl:-right-14" />
           </figure>
           <figure
-            className="ft-sube relative mt-7 aspect-[4/5] w-1/2 rotate-[7deg] xl:absolute xl:right-[-2%] xl:top-[34%] xl:mt-0 xl:w-[21vw] xl:max-w-[320px]"
+            className="ft-sube relative mt-7 aspect-[4/5] w-1/2 max-sm:w-[36%] rotate-[7deg] xl:absolute xl:right-[-2%] xl:top-[34%] xl:mt-0 xl:w-[21vw] xl:max-w-[320px]"
             style={{ "--viaje": "-140px" } as React.CSSProperties}
           >
             <div className="foto-b relative size-full overflow-hidden shadow-[var(--shadow-device)]">
-              <Image src={hero.fotos[1].src} alt={hero.fotos[1].alt} fill priority sizes="(min-width: 1280px) 320px, 45vw" className="object-cover" />
+              <Image src={hero.fotos[1].src} alt={hero.fotos[1].alt} fill priority fetchPriority="high" sizes="(min-width: 1280px) 320px, 45vw" className="object-cover" />
             </div>
             <Aviso item={actividad[1]} className="-left-4 top-[12%] -rotate-[7deg] [animation-delay:-2.5s] xl:-left-16" />
           </figure>
