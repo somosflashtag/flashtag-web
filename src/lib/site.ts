@@ -23,6 +23,12 @@ export const site = {
     login: "https://my.flashtag.tech/login",
     shop: "https://shop.flashtag.tech",
     whatsapp: "https://wa.me/541132132506",
+    /**
+     * WhatsApp de VENTAS (otro número que el general, a propósito: del otro
+     * lado hay alguien cerrando una venta). Mismo número que la app
+     * (WHATSAPP_VENTAS en flashtag-app/lib/marca.ts).
+     */
+    whatsappVentas: "https://wa.me/541136325376",
     /** Mapa público de comercios, servido por la app. Ver lib/mapa.ts. */
     mapa: "https://my.flashtag.tech/mapa",
   },
@@ -73,6 +79,16 @@ export const cta = {
   primary: { label: "Probá la app gratis", href: site.urls.login },
   secondary: { label: "Comprá tu cartel", href: site.urls.shop },
   demo: { label: "Reservá una demo", href: "/contacto?motivo=demo" },
+  /**
+   * Demo del plan Enterprise a medida (01/12/2026): va directo al WhatsApp de
+   * ventas con el pedido ya escrito, sin pasar por /contacto. Cuando haya una
+   * agenda de ventas (Google Calendar / Cal.com), se cambia acá y listo.
+   * Mismo destino que DEMO_ENTERPRISE_URL en la app.
+   */
+  demoEnterprise: {
+    label: "Agendar una demo",
+    href: `${site.urls.whatsappVentas}?text=${encodeURIComponent("Hola FlashTag, quiero agendar una demo del plan Enterprise a medida.")}`,
+  },
 } as const;
 
 /** El cierre general del sitio (components/ui/Cierre.tsx). Cada página puede pasar el suyo. */
