@@ -4,7 +4,8 @@ import { Fragment, useEffect, useRef, useState } from "react";
 import { Button } from "./ui/Button";
 import { Glifo, type GlifoId } from "./ui/Glifo";
 import { Bandera } from "./ui/Bandera";
-import { BENEFICIO_ANUAL, hrefContratar, planes, precioARS, type Feature, type Plan } from "@/content/planes";
+import { BENEFICIO_ANUAL, hrefContratar, planEnterprise, planes, precioARS, type Feature, type Plan } from "@/content/planes";
+import { cta } from "@/lib/site";
 import { conDescuento, descuentoTexto, type Promo } from "@/content/promos";
 import { cn } from "@/lib/cn";
 import { usePromoVigente } from "./usePromoVigente";
@@ -499,7 +500,71 @@ export function Pricing({ conNota = true, promo: promoServer = null }: { conNota
         </div>
       </div>
 
+      <TarjetaEnterprise />
+
       {conNota && <NotaFacturacion />}
     </div>
+  );
+}
+
+/**
+ * Enterprise, a medida (01/12/2026). Va a lo ancho, debajo de las cuatro
+ * tarjetas: no tiene precio, así que no compite en la grilla con los otros
+ * (las filas de features se comparan por posición y el "Gratis" sale de
+ * precio 0). Es la salida para quien no entra en Evolution, y el botón lleva
+ * directo a agendar una demo con ventas.
+ */
+function TarjetaEnterprise() {
+  const e = planEnterprise();
+  return (
+    <article
+      aria-labelledby="plan-enterprise"
+      className="noche grano relative mt-4 grid gap-7 rounded-[2rem] p-5 sm:p-6 md:mt-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:gap-12 lg:p-8"
+    >
+      <div className="flex flex-col">
+        <div className="flex items-center justify-between gap-2">
+          <span aria-hidden="true" className="vidrio-claro flex size-11 shrink-0 items-center justify-center rounded-2xl">
+            <Glifo id="edificio" size={22} />
+          </span>
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-paper px-3 py-1.5 text-[11px] font-bold uppercase tracking-[0.06em] text-ink">
+            A medida
+          </span>
+        </div>
+        <h3 id="plan-enterprise" className="mt-4 font-display text-[1.75rem] font-bold leading-none tracking-[-0.04em]">
+          {e.nombre}
+        </h3>
+        <p className="mt-2 text-sm leading-snug text-paper/75">{e.paraQuien}</p>
+        <p className="mt-5 font-display text-[2.375rem] font-bold leading-none tracking-[-0.045em]">{e.precio}</p>
+        <p className="mt-2.5 text-[13px] leading-snug text-paper/75">{e.bajadaPrecio}</p>
+        <Button href={cta.demoEnterprise.href} variant="oro" size="md" arrow className="mt-6 min-h-12 w-full lg:mt-auto">
+          {cta.demoEnterprise.label}
+        </Button>
+      </div>
+
+      <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-1">
+        <div>
+          <h4 className="text-[11px] font-bold uppercase tracking-[0.08em] text-gold">Es para vos si necesitás</h4>
+          <ul className="mt-2.5">
+            {e.disparadores.map((d) => (
+              <li key={d} className="flex gap-2.5 border-t border-paper/[0.14] py-2.5 text-[0.9375rem] font-medium leading-snug xl:text-sm">
+                <Marca tono="suma" oscuro />
+                <span>{d}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div>
+          <h4 className="text-[11px] font-bold uppercase tracking-[0.08em] text-gold">Qué incluye</h4>
+          <ul className="mt-2.5">
+            {e.incluye.map((x) => (
+              <li key={x} className="flex gap-2.5 border-t border-paper/[0.14] py-2.5 text-[0.9375rem] leading-snug text-paper/85 xl:text-sm">
+                <Marca tono="igual" oscuro />
+                <span>{x}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </article>
   );
 }

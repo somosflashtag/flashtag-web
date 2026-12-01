@@ -1,7 +1,7 @@
 import { articulosPublicables } from "@/content/blog";
 import { faqs } from "@/content/faq";
 import { features } from "@/content/features";
-import { BENEFICIO_ANUAL, notaFiscal, planes, precioARS } from "@/content/planes";
+import { BENEFICIO_ANUAL, notaFiscal, planEnterprise, planes, precioARS } from "@/content/planes";
 import { conDescuento, promoVigente } from "@/content/promos";
 import { paginasRubro } from "@/content/rubros";
 import { cta, site } from "@/lib/site";
@@ -38,6 +38,7 @@ function contenido(): string {
     "## Planes",
     "",
     ...lineasPlanes,
+    `- ${planEnterprise().nombre}: a medida, sin precio publicado. ${planEnterprise().paraQuien}: ${planEnterprise().disparadores.join(", ").toLowerCase()}. Se cotiza con una demo.`,
     "",
     `${notaFiscal} Pagando el año: ${BENEFICIO_ANUAL}.${promo ? ` Precios con la promo ${promo.nombre}, vigente hasta el ${promo.hastaTexto}.` : ""}`,
     "",

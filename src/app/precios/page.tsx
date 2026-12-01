@@ -13,7 +13,7 @@ import { Pricing } from "@/components/Pricing";
 import { faqs } from "@/content/faq";
 import { fotos } from "@/content/fotos";
 import { faqHome } from "@/content/home";
-import { BENEFICIO_ANUAL, planes, precioARS, topeCuentas } from "@/content/planes";
+import { BENEFICIO_ANUAL, planEnterprise, planes, precioARS, topeCuentas } from "@/content/planes";
 import { featurePorSlug } from "@/content/features";
 import { conDescuento, promoVigente, type Promo } from "@/content/promos";
 import { cta, site } from "@/lib/site";
@@ -32,7 +32,7 @@ export const metadata = pageMeta({
   title: "Precios y planes de QR y reseñas con IA",
   description: `Plan gratis para siempre, ${enumerar(
     pagos.map((p) => `${p.nombre} USD ${p.precioMensual}`),
-  )}, con precio en pesos. Sin permanencia y con factura A/B/C en Argentina.`,
+  )}, con precio en pesos, y Enterprise a medida. Sin permanencia y con factura A/B/C en Argentina.`,
   path: "/precios",
 });
 
@@ -48,7 +48,7 @@ function resumenPlanes(promo: Promo | null): string {
   const [gratis, ...resto] = planes;
   const pagos = resto.map((p) => `${p.nombre} ${precioARS(conPromo(p.precioARS))} (USD ${conPromo(p.precioMensual)})`);
   const promoTexto = promo ? ` Precios con ${promo.nombre}, hasta el ${promo.hastaTexto}.` : "";
-  return `En resumen: ${gratis.nombre} es gratis para siempre; por mes, ${enumerar(pagos)}. Son precios finales con IVA, sin permanencia, y pagando el año tenés ${BENEFICIO_ANUAL}.${promoTexto}`;
+  return `En resumen: ${gratis.nombre} es gratis para siempre; por mes, ${enumerar(pagos)}; y ${planEnterprise().nombre} es a medida, para cadenas y franquicias que pasan esos límites. Son precios finales con IVA, sin permanencia, y pagando el año tenés ${BENEFICIO_ANUAL}.${promoTexto}`;
 }
 
 /** Las páginas de producto que más se consultan antes de elegir plan. */
@@ -92,12 +92,17 @@ const sinAtaduras: { glifo: GlifoId; tono: "brand" | "coral" | "teal"; titulo: s
   },
 ];
 
+// ~~etiqueta "Plan a medida", bajada "Armamos un plan a medida para agencias de
+// marketing y grandes franquicias. Contanos cuántos locales manejás y lo vemos."
+// y botón "Reservá una demo" a /contacto (que no lee `motivo`).~~
+// @deprecated 2026-12-01: el plan a medida tiene nombre, Enterprise, y el botón
+// va directo a agendar la demo con ventas (cta.demoEnterprise).
 const aMedida = {
-  etiqueta: "Plan a medida",
+  etiqueta: `Plan ${planEnterprise().nombre}`,
   bajada:
-    "Armamos un plan a medida para agencias de marketing y grandes franquicias. Contanos cuántos locales manejás y lo vemos.",
-  fotoTitulo: "Todas tus cuentas, en un solo lugar",
-  incluye: ["Multicuenta", "Reportes consolidados por cliente", "Onboarding del equipo", "Soporte dedicado"],
+    "Para cadenas, franquicias y agencias que necesitan más sucursales, más reseñas con IA o más miembros en su programa de fidelidad. Cada límite lo definís con nosotros: agendá una demo y lo armamos.",
+  fotoTitulo: "Todas tus sucursales, en un solo lugar",
+  incluye: ["Límites a tu medida", "Multicuenta", "Onboarding del equipo", "Soporte dedicado"],
 };
 
 export default function PreciosPage() {
@@ -114,7 +119,7 @@ export default function PreciosPage() {
         pagina={{
           path: "/precios",
           nombre: "Precios y planes de FlashTag",
-          descripcion: `Planes de FlashTag para comercios locales, agencias y franquicias: ${enumerar(planes.map((p) => p.nombre))}. Precios finales con IVA, sin permanencia.`,
+          descripcion: `Planes de FlashTag para comercios locales, agencias y franquicias: ${enumerar([...planes.map((p) => p.nombre), planEnterprise().nombre])}. Precios finales con IVA, sin permanencia; Enterprise es a medida.`,
           mainEntity: SOFTWARE_ID,
         }}
         titulo={hero.titulo}
@@ -202,7 +207,7 @@ export default function PreciosPage() {
             <h2 data-reveal="blur" className="t-mega mt-4 text-balance">
               {tope ? (
                 <>
-                  ¿Más de <span className="text-gold">{tope} comercios?</span>
+                  ¿Más de <span className="text-gold">{tope} sucursales?</span>
                 </>
               ) : (
                 <>
@@ -218,8 +223,8 @@ export default function PreciosPage() {
               {aMedida.bajada}
             </p>
             <div data-reveal className="mt-7 md:mt-9">
-              <Button href={cta.demo.href} variant="oro" size="lg" arrow className="w-full sm:w-auto">
-                {cta.demo.label}
+              <Button href={cta.demoEnterprise.href} variant="oro" size="lg" arrow className="w-full sm:w-auto">
+                {cta.demoEnterprise.label}
               </Button>
             </div>
           </div>

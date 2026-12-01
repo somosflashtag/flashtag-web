@@ -69,9 +69,12 @@ export const faqs: FaqItem[] = [
   },
   {
     /* El tope sale de planes.ts (antes decía 20 a mano y quedó viejo). */
-    pregunta: topeCuentas() ? `¿Qué pasa si tengo más de ${topeCuentas()} comercios?` : "¿Qué pasa si tu red no entra en Evolution?",
+    /* ~~"Armamos un plan a medida: multicuenta, reportes consolidados por cliente y
+       soporte dedicado… Escribinos y lo vemos."~~ @deprecated 2026-12-01: el plan
+       a medida se llama Enterprise y se pacta en una demo. */
+    pregunta: topeCuentas() ? `¿Qué pasa si tengo más de ${topeCuentas()} sucursales?` : "¿Qué pasa si tu red no entra en Evolution?",
     respuesta:
-      "Armamos un plan a medida: multicuenta, reportes consolidados por cliente y soporte dedicado, pensado para agencias de marketing y grandes franquicias. Escribinos y lo vemos.",
+      "Para eso está el plan Enterprise, a medida. Si necesitás más sucursales, más reseñas con IA o más miembros en tu programa de fidelidad que los de Evolution, definimos juntos cada límite y lo configuramos en tu cuenta. Agendá una demo desde la sección de precios y lo armamos.",
     mostrarEn: ["precios"],
   },
   {

@@ -174,6 +174,54 @@ export const planes: Plan[] = [
 ];
 
 /**
+ * PLAN ENTERPRISE — a medida (pedido de Tomás, 01/12/2026).
+ *
+ * Para quien pasa los topes de Evolution: más sucursales, más reseñas con IA o
+ * más miembros en el programa de fidelidad. No tiene precio publicado: cada
+ * límite se pacta con la empresa y lo configura FlashTag desde la app
+ * (Admin → empresa → "Plan Enterprise a medida"). El botón lleva a agendar una
+ * demo (`cta.demoEnterprise` en lib/site.ts).
+ *
+ * Va APARTE de `planes` a propósito: medio sitio asume que todo plan de esa
+ * lista tiene precio (Pricing, llms.txt, JSON-LD con `Offer`, "Gratis" si es 0)
+ * y que el último es el más grande (`topeCuentas`). Los umbrales se leen de
+ * Evolution: si cambian sus números, cambia el copy de Enterprise solo.
+ */
+function deEvolution(re: RegExp): string | null {
+  const evo = planes.find((p) => p.id === "evolution");
+  for (const f of evo?.features ?? []) {
+    const m = re.exec(`${f.label} ${f.nota ?? ""}`);
+    if (m) return m[1];
+  }
+  return null;
+}
+
+export function planEnterprise() {
+  const cuentas = topeCuentas();
+  const resenas = deEvolution(/(\d+(?:\.\d+)*) reseñas con IA/);
+  const miembros = deEvolution(/(\d+(?:\.\d+)*) miembros/);
+  return {
+    id: "enterprise" as const,
+    nombre: "Enterprise",
+    paraQuien: "Cadenas, franquicias y agencias que ya no entran en Evolution",
+    precio: "A medida",
+    bajadaPrecio: "Cada límite se define según tu operación.",
+    /** Cuándo conviene: lo que Evolution no alcanza a cubrir. */
+    disparadores: [
+      cuentas ? `Más de ${cuentas} sucursales` : "Más sucursales",
+      resenas ? `Más de ${resenas} reseñas con IA por mes` : "Más reseñas con IA",
+      miembros ? `Más de ${miembros} miembros en tu programa de fidelidad` : "Más miembros en tu programa de fidelidad",
+    ],
+    incluye: [
+      "Sucursales, reseñas con IA y miembros: los límites los definís con nosotros",
+      "QR, Link Pages, ruletas y FlashCards a tu medida",
+      "Todo lo del plan Evolution",
+      "Onboarding del equipo y soporte dedicado",
+    ],
+  };
+}
+
+/**
  * A dónde va el botón de un plan según el ciclo elegido en el toggle.
  *
  * Los planes pagos van al checkout de la app: `/suscribirse` arma la
