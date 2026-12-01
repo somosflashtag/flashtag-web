@@ -28,14 +28,15 @@ export type Plan = {
 export const DESCUENTO_ANUAL = 0.15;
 
 /**
- * Hasta cuántas cuentas de Google llega el plan más grande: de ahí para
+ * Hasta cuántas sucursales conectadas a Google llega el plan más grande: de ahí para
  * arriba, el plan es a medida. Se lee de la fila de features del último
  * plan; si la fila cambia de forma y no hay número, queda `null` y el copy
  * va sin cifra. Lo usan /precios (titular) y el FAQ.
  */
 export function topeCuentas(): string | null {
   const mayor = planes[planes.length - 1];
-  return mayor.features.map((f) => /(\d+(?:\.\d+)*) cuentas? de Google Business/.exec(f.label)?.[1]).find(Boolean) ?? null;
+  // ~~/cuentas? de Google Business/~~ @deprecated 2026-12-01: la fila se llama "sucursales conectadas a Google".
+  return mayor.features.map((f) => /(\d+(?:\.\d+)*) sucursal(?:es)? conectadas? a Google/.exec(f.label)?.[1]).find(Boolean) ?? null;
 }
 
 /**
@@ -65,7 +66,8 @@ export const planes: Plan[] = [
       { label: "Métricas básicas", incluido: true, nota: "escaneos y clics de tus QR" },
       { label: "Píxeles de Google y Meta", incluido: false },
       { label: "Exportación de métricas a CSV", incluido: false },
-      { label: "Cuentas de Google Business", incluido: false },
+      // ~~"Cuentas de Google Business"~~ @deprecated 2026-12-01: Tomás pidió decir "sucursales conectadas a Google", como la app.
+      { label: "Sucursales conectadas a Google", incluido: false },
       { label: "Reseñas con IA", incluido: false },
       // Con la compra de un producto FlashTag (29/09/2026): el que compró el
       // cartel ya pagó por usar la app con él. La app lo aplica igual
@@ -99,7 +101,7 @@ export const planes: Plan[] = [
       { label: "Métricas avanzadas de Google Business", incluido: true },
       { label: "Píxeles de Google y Meta", incluido: true },
       { label: "Exportación de métricas a CSV", incluido: true },
-      { label: "1 cuenta de Google Business", incluido: true },
+      { label: "1 sucursal conectada a Google", incluido: true },
       { label: "100 reseñas con IA por mes", incluido: true },
       { label: "Hasta 3 ruletas de premios", incluido: true },
       { label: "Hasta 10 FlashCards", incluido: true, nota: "una por vendedor" },
@@ -129,7 +131,7 @@ export const planes: Plan[] = [
       { label: "Métricas avanzadas de Google Business", incluido: true },
       { label: "Píxeles de Google y Meta", incluido: true },
       { label: "Exportación de métricas a CSV", incluido: true },
-      { label: "3 cuentas de Google Business", incluido: true },
+      { label: "3 sucursales conectadas a Google", incluido: true },
       { label: "2.000 reseñas con IA por mes", incluido: true },
       { label: "Hasta 10 ruletas de premios", incluido: true },
       { label: "Hasta 20 FlashCards", incluido: true, nota: "una por vendedor" },
@@ -143,7 +145,7 @@ export const planes: Plan[] = [
   {
     id: "evolution",
     nombre: "Evolution",
-    paraQuien: "Agencias y franquicias con más de 3 cuentas de Google",
+    paraQuien: "Agencias y franquicias con más de 3 sucursales",
     precioMensual: 299,
     // ARS y anual siguen la misma relación que Full (~1.500 ARS/USD, anual ≈ 10 meses).
     precioARS: 450000,
@@ -160,7 +162,7 @@ export const planes: Plan[] = [
       { label: "Píxeles de Google y Meta", incluido: true },
       { label: "Exportación de métricas a CSV", incluido: true },
       // 15 desde el 26/11/2026: es el tope que aplica la app (antes decía 20).
-      { label: "Hasta 15 cuentas de Google Business", incluido: true },
+      { label: "Hasta 15 sucursales conectadas a Google", incluido: true },
       { label: "5.000 reseñas con IA por mes", incluido: true },
       { label: "Hasta 50 ruletas de premios", incluido: true },
       { label: "Hasta 50 FlashCards", incluido: true, nota: "una por vendedor" },
