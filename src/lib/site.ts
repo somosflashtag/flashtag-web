@@ -27,6 +27,9 @@ export const site = {
      * WhatsApp de VENTAS (otro número que el general, a propósito: del otro
      * lado hay alguien cerrando una venta). Mismo número que la app
      * (WHATSAPP_VENTAS en flashtag-app/lib/marca.ts).
+     * @deprecated 2026-12-01: sin uso desde que la demo Enterprise va a la
+     * agenda de Google Calendar (`cta.demoEnterprise`). Queda por si se vuelve
+     * a ofrecer WhatsApp; el de Enterprise es el de Tomás, +54 9 11 3632-5376.
      */
     whatsappVentas: "https://wa.me/541136325376",
     /** Mapa público de comercios, servido por la app. Ver lib/mapa.ts. */
@@ -80,14 +83,15 @@ export const cta = {
   secondary: { label: "Comprá tu cartel", href: site.urls.shop },
   demo: { label: "Reservá una demo", href: "/contacto?motivo=demo" },
   /**
-   * Demo del plan Enterprise a medida (01/12/2026): va directo al WhatsApp de
-   * ventas con el pedido ya escrito, sin pasar por /contacto. Cuando haya una
-   * agenda de ventas (Google Calendar / Cal.com), se cambia acá y listo.
-   * Mismo destino que DEMO_ENTERPRISE_URL en la app.
+   * Demo del plan Enterprise a medida (01/12/2026): la agenda de citas de
+   * ventas de Google Calendar, sin pasar por /contacto. Mismo destino que
+   * DEMO_ENTERPRISE_URL en la app.
    */
   demoEnterprise: {
     label: "Agendar una demo",
-    href: `${site.urls.whatsappVentas}?text=${encodeURIComponent("Hola FlashTag, quiero agendar una demo del plan Enterprise a medida.")}`,
+    // ~~WhatsApp de ventas con el pedido escrito.~~ @deprecated 2026-12-01:
+    // Tomás pasó la agenda de citas de ventas; el lead reserva el horario solo.
+    href: "https://calendar.app.google/CXcZnKGjhhE34dKK6",
   },
 } as const;
 
