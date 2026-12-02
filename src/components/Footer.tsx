@@ -13,6 +13,7 @@ import {
   IconoYouTube,
 } from "./ui/Iconos";
 import { MediosDePago } from "./MediosDePago";
+import { PreguntaleALaIA } from "./PreguntaleALaIA";
 import { site } from "@/lib/site";
 import { columnasFooter, linksLegales } from "@/lib/nav";
 import { mapaAbierto } from "@/lib/mapa";
@@ -85,6 +86,8 @@ export async function Footer() {
             </div>
           ))}
         </div>
+
+        <PreguntaleALaIA />
 
         {/* Redes · Data Fiscal · Contacto */}
         <div
