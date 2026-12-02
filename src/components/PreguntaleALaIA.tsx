@@ -17,7 +17,7 @@ export function PreguntaleALaIA() {
           Preguntale a la IA
         </p>
         <p className="mt-1 max-w-[38ch] text-sm text-paper/60">
-          Contale tu negocio y te explica cómo te ayuda FlashTag.
+          Contale tu negocio y te explica cómo FlashTag te puede ayudar a crecer.
         </p>
       </div>
       <ul className="flex flex-wrap gap-3 md:justify-end">
