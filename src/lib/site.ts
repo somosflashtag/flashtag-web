@@ -87,6 +87,12 @@ export const cta = {
    * ventas de Google Calendar, sin pasar por /contacto. Mismo destino que
    * DEMO_ENTERPRISE_URL en la app.
    */
+  /**
+   * Debajo del botón de pago de cada plan pago (pedido de Tomás, 02/12/2026):
+   * la alternativa a pagar ya. La prueba de 7 días arranca al crear la cuenta
+   * en la app, sin tarjeta.
+   */
+  trialPlanes: { label: "Probar gratis 7 días", href: site.urls.login },
   demoEnterprise: {
     label: "Agendar una demo",
     // ~~WhatsApp de ventas con el pedido escrito.~~ @deprecated 2026-12-01:
