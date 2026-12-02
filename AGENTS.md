@@ -153,6 +153,10 @@ blanco (`public/pagos/*.svg`, de los kits que nos pasaron); las tarjetas son
 badges tipográficos hasta tener sus kits. No se listan logos ni nombres
 de empresas (clientes, integraciones, medios) sin permiso escrito y sin que la
 integración exista de verdad en producción.
+Excepción (Tomás, 02/12/2026): los logos de los asistentes de IA del footer
+(«Preguntale a la IA», `public/ia/*.svg`, `content/asistentes.ts`). Son una
+mención que dice a dónde lleva cada botón, no una integración ni un aval; van
+tal cual los usa cada marca, sin recolorear.
 
 ## Sistema visual — cómo se arma una página
 
