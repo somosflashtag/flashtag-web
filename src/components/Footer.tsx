@@ -4,14 +4,7 @@ import { Container } from "./ui/Container";
 import { Logo } from "./ui/Logo";
 import { Glifo } from "./ui/Glifo";
 import { Bandera } from "./ui/Bandera";
-import {
-  IconoInstagram,
-  IconoLinkedIn,
-  IconoMail,
-  IconoTikTok,
-  IconoWhatsApp,
-  IconoYouTube,
-} from "./ui/Iconos";
+import { IconoLinkedIn } from "./ui/Iconos";
 import { MediosDePago } from "./MediosDePago";
 import { PreguntaleALaIA } from "./PreguntaleALaIA";
 import { site } from "@/lib/site";
@@ -24,12 +17,26 @@ import { mapaAbierto } from "@/lib/mapa";
  * se leen como una sola pieza, separados apenas por una línea.
  * `data-tono="noche"` le avisa al header flotante que está sobre oscuro.
  */
+/**
+ * Redes y contacto con los logos oficiales, en sus colores (`public/redes/*.svg`,
+ * pedido de Tomás el 02/12/2026; excepción a §7 documentada en AGENTS.md).
+ * LinkedIn todavía no tiene logo propio: si se carga la URL, sale con el ícono
+ * monocromo hasta sumar `public/redes/linkedin.svg`.
+ */
 const redes = [
-  { nombre: "Instagram", href: site.social.instagram, Icono: IconoInstagram },
-  { nombre: "YouTube", href: site.social.youtube, Icono: IconoYouTube },
-  { nombre: "TikTok", href: site.social.tiktok, Icono: IconoTikTok },
-  { nombre: "LinkedIn", href: site.social.linkedin, Icono: IconoLinkedIn },
+  { nombre: "Instagram", href: site.social.instagram, logo: "/redes/instagram.svg" },
+  { nombre: "YouTube", href: site.social.youtube, logo: "/redes/youtube.svg" },
+  { nombre: "TikTok", href: site.social.tiktok, logo: "/redes/tiktok.svg" },
+  { nombre: "LinkedIn", href: site.social.linkedin, logo: null },
 ].filter((r) => r.href);
+
+/** Logo de marca como imagen decorativa: el nombre lo da el link. */
+function LogoRed({ src, size }: { src: string; size: number }) {
+  return (
+    // eslint-disable-next-line @next/next/no-img-element
+    <img src={src} alt="" width={size} height={size} loading="lazy" decoding="async" className="shrink-0" style={{ width: size, height: size }} />
+  );
+}
 
 const linkClass =
   "inline-flex min-h-11 items-center text-[0.9375rem] text-paper/70 underline-offset-4 transition-colors duration-200 hover:text-paper hover:underline md:min-h-0";
@@ -99,16 +106,26 @@ export async function Footer() {
             <p className="font-display text-[1.5rem] font-bold tracking-[-0.03em]">Seguinos</p>
             <p className="mt-1 text-sm text-paper/60">en nuestras redes sociales</p>
             <ul className="mt-4 flex gap-3">
-              {redes.map(({ nombre, href, Icono }) => (
+              {redes.map(({ nombre, href, logo }) => (
                 <li key={nombre}>
                   <a
                     href={href}
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={nombre}
-                    className="vidrio-claro flex size-12 items-center justify-center rounded-full text-paper transition-[translate,background-color,color] duration-500 ease-fluida hover:-translate-y-1 hover:bg-gold hover:text-ink"
+                    className={
+                      logo
+                        ? "block rounded-[0.95rem] ring-1 ring-paper/15 transition-[translate,box-shadow] duration-500 ease-fluida hover:-translate-y-1 hover:ring-2 hover:ring-gold"
+                        : "vidrio-claro flex size-12 items-center justify-center rounded-[0.95rem] text-paper transition-[translate,background-color,color] duration-500 ease-fluida hover:-translate-y-1 hover:bg-gold hover:text-ink"
+                    }
                   >
-                    <Icono />
+                    {logo ? (
+                      <span className="block size-12 overflow-hidden rounded-[0.95rem]">
+                        <LogoRed src={logo} size={48} />
+                      </span>
+                    ) : (
+                      <IconoLinkedIn />
+                    )}
                   </a>
                 </li>
               ))}
@@ -134,7 +151,7 @@ export async function Footer() {
                 href={`mailto:${site.contacto.email}`}
                 className="flex min-h-11 items-center gap-3 text-[0.9375rem] text-paper/75 transition-colors hover:text-paper"
               >
-                <IconoMail />
+                <LogoRed src="/redes/gmail.svg" size={24} />
                 {site.contacto.email}
               </a>
             </li>
@@ -145,7 +162,7 @@ export async function Footer() {
                 rel="noopener noreferrer"
                 className="flex min-h-11 items-center gap-3 text-[0.9375rem] text-paper/75 transition-colors hover:text-paper"
               >
-                <IconoWhatsApp />
+                <LogoRed src="/redes/whatsapp.svg" size={24} />
                 <span className="tnum">{site.contacto.telefono}</span>
               </a>
             </li>
