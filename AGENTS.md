@@ -157,6 +157,8 @@ Excepción (Tomás, 02/12/2026): los logos de los asistentes de IA del footer
 («Preguntale a la IA», `public/ia/*.svg`, `content/asistentes.ts`). Son una
 mención que dice a dónde lleva cada botón, no una integración ni un aval; van
 tal cual los usa cada marca, sin recolorear.
+Lo mismo para redes y contacto del footer (`public/redes/*.svg`: Instagram,
+YouTube, TikTok, WhatsApp y Gmail, en sus colores oficiales; Tomás, 02/12/2026).
 
 ## Sistema visual — cómo se arma una página
 
