@@ -254,14 +254,19 @@ function PlanCard({
       <div className="mt-5 self-start">
         <Button
           href={hrefContratar(plan, anual ? "anual" : "mensual")}
-          variant={oscuro ? "oro" : "secondary"}
+          variant={oscuro ? "oro" : gratis ? "secondary" : "primary"}
           size="md"
           className="min-h-12 w-full"
         >
           {plan.cta.label}
         </Button>
         {!gratis && (
-          <Button href={cta.trialPlanes.href} variant={oscuro ? "claro" : "ghost"} size="md" className="mt-2 min-h-12 w-full">
+          <Button
+            href={cta.trialPlanes.href}
+            variant="blanco"
+            size="md"
+            className="mt-2 min-h-12 w-full border-2 border-brand hover:bg-brand-soft"
+          >
             {cta.trialPlanes.label}
           </Button>
         )}
