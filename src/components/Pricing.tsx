@@ -249,14 +249,23 @@ function PlanCard({
       </div>
 
       {/* 5 · botón */}
-      <Button
-        href={hrefContratar(plan, anual ? "anual" : "mensual")}
-        variant={oscuro ? "oro" : "secondary"}
-        size="md"
-        className="mt-5 min-h-12 w-full self-start"
-      >
-        {plan.cta.label}
-      </Button>
+      {/* En los planes pagos hay dos opciones: pagar ya o probar 7 días. Van en
+          el mismo tramo de la grilla para que las tarjetas sigan alineadas. */}
+      <div className="mt-5 self-start">
+        <Button
+          href={hrefContratar(plan, anual ? "anual" : "mensual")}
+          variant={oscuro ? "oro" : "secondary"}
+          size="md"
+          className="min-h-12 w-full"
+        >
+          {plan.cta.label}
+        </Button>
+        {!gratis && (
+          <Button href={cta.trialPlanes.href} variant={oscuro ? "claro" : "ghost"} size="md" className="mt-2 min-h-12 w-full">
+            {cta.trialPlanes.label}
+          </Button>
+        )}
+      </div>
 
       {/* Lo que no incluye se muestra con una raya, nunca se omite: comparar
           es más persuasivo que ocultar. */}

@@ -93,7 +93,7 @@ export const planes: Plan[] = [
     totalAnual: 499,
     totalAnualARS: 750000,
     destacado: false,
-    cta: { label: "Empezar con Starter", href: "https://my.flashtag.tech/login" },
+    cta: { label: "Pagar plan Starter", href: "https://my.flashtag.tech/login" },
     features: [
       { label: "Productos asociados ilimitados", incluido: true },
       { label: "Hasta 20 QR dinámicos", incluido: true },
@@ -123,7 +123,7 @@ export const planes: Plan[] = [
     totalAnualARS: 1500000,
     // Desde el 25/11/2026 el "Más elegido" es Full (antes era Starter).
     destacado: true,
-    cta: { label: "Empezar con Full", href: "https://my.flashtag.tech/login" },
+    cta: { label: "Pagar plan Full", href: "https://my.flashtag.tech/login" },
     features: [
       { label: "Productos asociados ilimitados", incluido: true },
       { label: "Hasta 500 QR dinámicos", incluido: true },
@@ -153,7 +153,7 @@ export const planes: Plan[] = [
     totalAnual: 2990,
     totalAnualARS: 4500000,
     destacado: false,
-    cta: { label: "Elegir Evolution", href: "https://my.flashtag.tech/login" },
+    cta: { label: "Pagar plan Evolution", href: "https://my.flashtag.tech/login" },
     features: [
       { label: "Productos asociados ilimitados", incluido: true },
       { label: "Hasta 2.500 QR dinámicos", incluido: true },
