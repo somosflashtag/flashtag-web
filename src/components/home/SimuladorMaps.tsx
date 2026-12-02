@@ -33,6 +33,54 @@ function tonoPuesto(p: number | null) {
   return "bg-coral text-paper";
 }
 
+/** La gota de "Tu local", en un viewBox de 36×46: la cabeza es un círculo de radio 16 con centro en (18, 18). */
+const GOTA = "M18 2A16 16 0 0 1 34 18C34 27 25.5 34.5 19.6 43.3A2 2 0 0 1 16.4 43.3C10.5 34.5 2 27 2 18A16 16 0 0 1 18 2Z";
+
+/** La gota violeta con un local adentro: el "estás acá" de cualquier mapa. */
+function Gota({ elegida = false, className }: { elegida?: boolean; className?: string }) {
+  return (
+    <svg viewBox="0 0 36 46" aria-hidden="true" className={cn("h-auto overflow-visible", className)} style={{ aspectRatio: "36 / 46" }}>
+      <path d={GOTA} className={cn("fill-brand", elegida ? "stroke-ink" : "stroke-paper")} strokeWidth={elegida ? 3.5 : 2.5} />
+      {/* El ícono Store de Lucide (ISC). */}
+      <svg x="9" y="9" width="18" height="18" viewBox="0 0 24 24" fill="none" className="stroke-paper" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+        <path d="m2 7 4.41-4.41A2 2 0 0 1 7.83 2h8.34a2 2 0 0 1 1.42.59L22 7M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8M15 22v-4a2 2 0 0 0-2-2h-2a2 2 0 0 0-2 2v4M2 7h20M22 7v3a2 2 0 0 1-2 2 2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 16 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 12 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 8 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 4 12a2 2 0 0 1-2-2V7" />
+      </svg>
+    </svg>
+  );
+}
+
+/**
+ * El punto de tu local, desde donde sale la búsqueda: la gota violeta (más
+ * grande que los demás puntos), una onda que se expande al buscar, el puesto en
+ * una burbuja del color de su tramo y el cartel "Tu local" cuando hay lugar.
+ * La cabeza de la gota cae sobre el punto, así la fila sigue alineada.
+ */
+function PinLocal({ puesto, elegido }: { puesto: number | null; elegido: boolean }) {
+  return (
+    <span
+      className={cn(
+        "relative block size-[34px] transition-transform duration-150 hover:scale-110 sm:size-10 lg:size-11",
+        elegido && "scale-110",
+      )}
+    >
+      <span aria-hidden="true" className="absolute -inset-[22%] rounded-full bg-brand/15" />
+      <span aria-hidden="true" className="ft-ping absolute -inset-[22%] rounded-full bg-brand/30 [animation-iteration-count:3]" />
+      <Gota elegida={elegido} className="absolute left-0 top-0 w-full drop-shadow-[0_1px_2px_rgb(0_0_0/0.3)]" />
+      <span
+        className={cn(
+          "absolute -right-2.5 -top-2 flex size-5 items-center justify-center rounded-full border-2 border-paper text-[10.5px] font-bold tnum sm:-right-3 sm:size-6 sm:text-[12px]",
+          tonoPuesto(puesto),
+        )}
+      >
+        {puesto === null ? "—" : puesto}
+      </span>
+      <span className="absolute left-1/2 top-[calc(100%+12px)] hidden -translate-x-1/2 whitespace-nowrap rounded-full bg-ink px-2 py-0.5 text-[11px] font-semibold leading-tight text-paper ring-2 ring-paper sm:block">
+        Tu local
+      </span>
+    </span>
+  );
+}
+
 function Estrella({ n, claro = false }: { n: number; claro?: boolean }) {
   return (
     <span className={cn("inline-flex items-center gap-0.5 text-[12px] tnum", claro ? "text-paper/80" : "text-muted")}>
@@ -183,7 +231,7 @@ export function SimuladorMaps() {
             <li className="flex items-center gap-1.5"><i className="size-2.5 rounded-full bg-gold" />4 a 10</li>
             <li className="flex items-center gap-1.5"><i className="size-2.5 rounded-full bg-coral" />11 a 20</li>
             <li className="flex items-center gap-1.5"><i className="size-2.5 rounded-full bg-muted" />No aparece</li>
-            <li className="flex items-center gap-1.5"><i className="size-2.5 rounded-full ring-2 ring-brand" />Tu local</li>
+            <li className="flex items-center gap-1.5"><Gota className="-mt-0.5 w-3" />Tu local</li>
           </ul>
 
           <div className="relative mt-3 overflow-hidden rounded-[1.25rem] shadow-[var(--shadow-rest)]">
@@ -198,20 +246,23 @@ export function SimuladorMaps() {
                     type="button"
                     onClick={() => setPunto(sel ? null : i)}
                     aria-pressed={sel}
-                    aria-label={`${ubicacionPunto(i)}: ${p === null ? "no aparece" : `sale ${p}°`}${local ? " (tu local)" : ""}`}
-                    className="ft-fade flex aspect-square items-center justify-center"
+                    aria-label={`${ubicacionPunto(i)}: ${p === null ? "no aparece" : `sale ${p}°`}${local ? " (tu local, desde donde se busca)" : ""}`}
+                    className={cn("ft-fade flex aspect-square items-center justify-center", local && "relative z-10")}
                     style={{ animationDelay: `${(i % LADO) * 18 + Math.floor(i / LADO) * 18}ms` }}
                   >
-                    <span
-                      className={cn(
-                        "flex size-[30px] items-center justify-center rounded-full border-2 border-paper text-[11.5px] font-bold shadow-[var(--shadow-rest)] transition-transform duration-150 tnum hover:scale-110 sm:size-9 sm:text-[13px] lg:size-10 lg:text-[14px]",
-                        tonoPuesto(p),
-                        local && "ring-[3px] ring-brand",
-                        sel && "scale-[1.18] ring-[3px] ring-ink",
-                      )}
-                    >
-                      {p === null ? "—" : p}
-                    </span>
+                    {local ? (
+                      <PinLocal puesto={p} elegido={sel} />
+                    ) : (
+                      <span
+                        className={cn(
+                          "flex size-[30px] items-center justify-center rounded-full border-2 border-paper text-[11.5px] font-bold shadow-[var(--shadow-rest)] transition-transform duration-150 tnum hover:scale-110 sm:size-9 sm:text-[13px] lg:size-10 lg:text-[14px]",
+                          tonoPuesto(p),
+                          sel && "scale-[1.18] ring-[3px] ring-ink",
+                        )}
+                      >
+                        {p === null ? "—" : p}
+                      </span>
+                    )}
                   </button>
                 );
               })}
