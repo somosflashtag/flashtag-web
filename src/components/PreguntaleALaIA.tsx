@@ -2,8 +2,10 @@ import { Glifo } from "./ui/Glifo";
 import { asistentes } from "@/content/asistentes";
 
 /**
- * Fila del footer: un botón por asistente, cada uno abre el chat con el prompt
- * de `content/asistentes.ts` ya escrito. Nombres, no logos (AGENTS.md §7).
+ * Fila del footer: un logo por asistente, cada uno abre el chat con el prompt
+ * de `content/asistentes.ts` ya escrito. Los logos son `public/ia/*.svg`
+ * (fondo de marca + glifo, como los usa cada empresa); excepción a §7
+ * documentada en `content/asistentes.ts`.
  * `data-asistente` es para medir el clic desde GTM.
  */
 export function PreguntaleALaIA() {
@@ -18,21 +20,36 @@ export function PreguntaleALaIA() {
           Contale tu negocio y te explica cómo te ayuda FlashTag.
         </p>
       </div>
-      <ul className="flex flex-wrap gap-2.5 md:justify-end">
-        {asistentes.map((a) => (
-          <li key={a.id}>
-            <a
-              href={a.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              data-asistente={a.id}
-              aria-label={`Preguntarle a ${a.nombre} por FlashTag (se abre en otra pestaña)`}
-              className="vidrio-claro inline-flex min-h-11 items-center rounded-full px-4 text-sm font-semibold text-paper transition-[translate,background-color,color] duration-500 ease-fluida hover:-translate-y-1 hover:bg-gold hover:text-ink"
-            >
-              {a.nombre}
-            </a>
-          </li>
-        ))}
+      <ul className="flex flex-wrap gap-3 md:justify-end">
+        {asistentes.map((a) => {
+          // El de ChatGPT es redondo, como en su marca; el resto, cuadrado redondeado.
+          const forma =
+            a.id === "chatgpt" ? "rounded-full" : "rounded-[0.95rem]";
+          return (
+            <li key={a.id}>
+              <a
+                href={a.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                data-asistente={a.id}
+                title={`Preguntarle a ${a.nombre}`}
+                aria-label={`Preguntarle a ${a.nombre} por FlashTag (se abre en otra pestaña)`}
+                className={`block ${forma} ring-1 ring-paper/15 transition-[translate,box-shadow] duration-500 ease-fluida hover:-translate-y-1 hover:ring-2 hover:ring-gold`}
+              >
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={`/ia/${a.id}.svg`}
+                  alt=""
+                  width={52}
+                  height={52}
+                  loading="lazy"
+                  decoding="async"
+                  className={`size-13 ${forma}`}
+                />
+              </a>
+            </li>
+          );
+        })}
       </ul>
     </div>
   );
