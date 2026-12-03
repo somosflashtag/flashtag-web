@@ -1,10 +1,15 @@
 /**
  * PÍXELES — el detalle de /producto/pixeles.
  *
- * Los tres campos son exactamente los que tiene la app (sección
- * "Análisis de seguimiento", dentro de Estadísticas): si la app suma o
- * renombra uno, se cambia acá. Las pistas de dónde encontrar cada ID son las
- * mismas que muestra la app debajo de cada campo.
+ * Los tres campos son exactamente los que tiene la app: GA4 y Meta Pixel en
+ * "Anuncios y medición", una vez para toda la cuenta, y Google Tag Manager en
+ * el editor de cada Link Page (sección "Medición"). ~~Los tres en "Análisis de
+ * seguimiento", dentro de Estadísticas.~~ `@deprecated 2026-12-03: la app los
+ * separó; GTM es sólo por Link Page porque la página de los QR, la ruleta y
+ * las reseñas no pueden cargar los terceros arbitrarios de un contenedor (CSP
+ * estricta). El sitio prometía que el contenedor se disparaba desde los QR.`
+ * Si la app suma o renombra uno, se cambia acá. Las pistas de dónde encontrar
+ * cada ID son las mismas que muestra la app debajo de cada campo.
  *
  * Solo nombres de producto en texto, sin logos (AGENTS.md §7).
  */
@@ -48,7 +53,7 @@ export const beneficios: Beneficio[] = [
  */
 export const herramientas = [
   { sigla: "GA4", nombre: "Google Analytics", que: "Informes, embudos y audiencias" },
-  { sigla: "GTM", nombre: "Google Tag Manager", que: "Todo lo que ya tengas en el contenedor" },
+  { sigla: "GTM", nombre: "Google Tag Manager", que: "Tu contenedor, en tus Link Pages" },
   { sigla: "Meta", nombre: "Meta Pixel", que: "Públicos y conversiones en Instagram y Facebook" },
 ];
 
@@ -57,7 +62,7 @@ export const camposIntro = {
   etiqueta: "Tres campos",
   titular: "Pegás el ID y listo",
   bajada:
-    "Usás uno, dos o los tres. Si ya tenés un contenedor de Tag Manager, con ese alcanza: todo lo que tengas adentro se dispara también desde tus QR.",
+    "Usás uno, dos o los tres. Google Analytics y Meta se cargan una sola vez y miden todo: tus QR, tus Link Pages, la ruleta y las reseñas. Tag Manager se suma en cada Link Page.",
 };
 
 export type CampoPixel = {
@@ -93,7 +98,7 @@ export const campos: CampoPixel[] = [
     label: "Google Tag Manager",
     formato: "GTM-XXXXXXX",
     donde: "tagmanager.google.com → tu cuenta y contenedor.",
-    para: "Todo lo que ya tengas en el contenedor: Google Ads, TikTok, LinkedIn o lo que agregues después, sin volver a tocar la app.",
+    para: "En tus Link Pages, todo lo que ya tengas en el contenedor: Google Ads, TikTok, LinkedIn o lo que agregues después, sin volver a tocar la app.",
   },
 ];
 
@@ -118,6 +123,10 @@ export const eventos = [
   {
     nombre: "Clic en un botón",
     texto: "Con el seguimiento de eventos activado: WhatsApp, menú, reservas, cada botón por separado.",
+  },
+  {
+    nombre: "Ruleta y reseñas",
+    texto: "Cada giro de la ruleta y cada opinión, y un Lead en Meta cuando la persona te deja su mail o su contacto.",
   },
 ];
 

@@ -24,7 +24,7 @@ const tarjetas: { tono: string; glifo: GlifoId }[] = [
 ];
 
 /** Un ícono por evento, en el orden de `eventos`. */
-const glifosEventos: GlifoId[] = ["link", "qr", "objetivo"];
+const glifosEventos: GlifoId[] = ["link", "qr", "objetivo", "ruleta"];
 
 const retraso = (ms: number) => ({ "--reveal-delay": `${ms}ms` }) as React.CSSProperties;
 

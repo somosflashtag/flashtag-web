@@ -115,7 +115,9 @@ resuelve generándolas con un script en vez de prohibirlas.`
 resto: página propia en `/producto/`, lugar en el bento y el tour, plan en
 `planes.ts`. Nada de "próximamente" en el sitio.
 Los píxeles (`/producto/pixeles`) describen los tres campos que tiene la app
-en "Análisis de seguimiento" (GA4, Meta Pixel, GTM) y los eventos que manda.
+(GA4 y Meta Pixel en "Anuncios y medición", para toda la cuenta; GTM sólo en
+cada Link Page) y los eventos que manda. ~~Los tres en "Análisis de
+seguimiento".~~ `@deprecated 2026-12-03: el sitio prometía GTM desde los QR.`
 El copy de `content/pixeles.ts` es la promesa pública: si la app no manda un
 evento, no se lista acá.
 **Antes de vender una funcionalidad, se verifica que esté abierta a

@@ -361,7 +361,7 @@ export const paginasRubro: PaginaRubro[] = [
       piezas: [
         { glifo: "capas", titulo: "Multi-cuenta", texto: "Cada cliente con su panel y cambiás de uno a otro sin cerrar sesión.", etiqueta: `Plan ${plan("evolution").nombre}` },
         { glifo: "informe", titulo: "Informes para el cliente", texto: "Vistas, llamadas, reseñas y valor estimado, listos para exportar.", etiqueta: "Calculadora e informes" },
-        { glifo: "infinito", titulo: "Píxeles por cuenta", texto: "Meta, GA4 y Tag Manager de cada cliente, en todas sus páginas.", etiqueta: "Píxeles", feature: "pixeles" },
+        { glifo: "infinito", titulo: "Píxeles por cuenta", texto: "Meta y GA4 de cada cliente en todas sus páginas, y Tag Manager en cada Link Page.", etiqueta: "Píxeles", feature: "pixeles" },
         { glifo: "estrella", titulo: "Reseñas con IA a escala", texto: "Miles de respuestas por mes, con el tono de cada marca.", etiqueta: "Reseñas con IA", feature: "resenas-ia" },
       ],
     },

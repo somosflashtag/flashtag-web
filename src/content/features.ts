@@ -516,12 +516,12 @@ const base: Omit<Feature, "bajada">[] = [
     nombre: "Píxeles de Google y Meta",
     corto: "Tus escaneos, en Google Analytics y Meta Ads",
     seoDescription:
-      "Pegás tu ID de Google Analytics, Meta Pixel o Tag Manager y cada escaneo llega a tus campañas. Armá remarketing con quien pasó por tu local.",
+      "Pegás tu ID de Google Analytics o de Meta Pixel y cada escaneo llega a tus campañas. Armá remarketing con quien pasó por tu local.",
     seoTitle: "Píxel de Meta y Google Analytics para tus QR",
-    titular: "Conectá tus QR con Google Analytics, Meta y Tag Manager",
-    destacado: "Google Analytics, Meta y Tag Manager",
+    titular: "Conectá tus QR con Google Analytics y Meta",
+    destacado: "Google Analytics y Meta",
     entrada:
-      "Pegás tu ID de Google Analytics 4, tu Meta Pixel o tu contenedor de Google Tag Manager en la app, y cada escaneo de tus QR y cada visita a tu Link Page llega a las herramientas que ya usás.",
+      "Pegás en la app el ID de tu Google Analytics 4 o de tu Meta Pixel, y cada escaneo de tus QR, cada visita a tu Link Page y cada giro de la ruleta llega a las herramientas que ya usás. Si trabajás con Google Tag Manager, lo sumás en cada Link Page.",
     ampliacion:
       "Sirve para armar públicos de remarketing con la gente que pasó por tu local, medir qué escaneo terminó en una venta y comparar el cartel con tus anuncios en el mismo panel.",
     analogia:
@@ -534,15 +534,15 @@ const base: Omit<Feature, "bajada">[] = [
     pasos: [
       {
         titulo: "Copiás el ID",
-        texto: "El Measurement ID de Google Analytics (G-…), el ID numérico de tu Meta Pixel o el contenedor de Tag Manager (GTM-…).",
+        texto: "El Measurement ID de Google Analytics (G-…) o el ID numérico de tu Meta Pixel. Para tus Link Pages, también el contenedor de Tag Manager (GTM-…).",
       },
       {
         titulo: "Lo pegás en la app",
-        texto: "En 'Análisis de seguimiento', dentro de Estadísticas de tu QR o tu Link Page. Activás el seguimiento de eventos si querés medir los clics.",
+        texto: "En 'Anuncios y medición', una sola vez para toda la cuenta. Tag Manager y el seguimiento de los clics se activan en el editor de cada Link Page.",
       },
       {
         titulo: "Lo ves donde siempre",
-        texto: "Escaneos y clics aparecen en Google Analytics, Meta o Tag Manager como una visita más. Sin instalar nada.",
+        texto: "Escaneos y clics aparecen en Google Analytics o en Meta como una visita más. Sin instalar nada.",
       },
     ],
     mock: "pixeles",

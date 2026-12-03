@@ -119,7 +119,7 @@ export const integraciones = {
   /** Mismo criterio que `Feature.desde`: el plan en el que se habilita. */
   desde: "Starter" as const,
   texto:
-    "Pegás el ID de Google Analytics, de tu píxel de Meta o de tu contenedor de Tag Manager y cada escaneo llega a las herramientas que ya usás. Ahí armás públicos de remarketing con quien pasó por tu local y comparás el cartel contra tus anuncios.",
+    "Pegás el ID de Google Analytics o de tu píxel de Meta y cada escaneo llega a las herramientas que ya usás. Ahí armás públicos de remarketing con quien pasó por tu local y comparás el cartel contra tus anuncios.",
   href: "/producto/pixeles",
   cta: "Ver cómo se conecta",
 } as const;
