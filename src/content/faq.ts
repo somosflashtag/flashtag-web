@@ -46,7 +46,7 @@ export const faqs: FaqItem[] = [
   {
     pregunta: "¿Puedo conectar mi Google Analytics o el píxel de Meta?",
     respuesta:
-      "Sí. En la app pegás tu Measurement ID de Google Analytics 4, tu Meta Pixel ID o tu contenedor de Google Tag Manager, y cada escaneo de tus QR y cada visita a tu Link Page llega a esas herramientas como una visita más. Con eso armás públicos de remarketing con la gente que pasó por tu local y medís qué escaneo terminó en una venta. Se habilita desde el plan Starter, igual que la exportación a CSV; en Free tenés las métricas de escaneos y clics de la app, sin píxeles.",
+      "Sí. En la app pegás tu Measurement ID de Google Analytics 4 o tu Meta Pixel ID, y cada escaneo de tus QR y cada visita a tu Link Page llega a esas herramientas como una visita más. Si usás Google Tag Manager, lo sumás en cada Link Page. Con eso armás públicos de remarketing con la gente que pasó por tu local y medís qué escaneo terminó en una venta. Se habilita desde el plan Starter, igual que la exportación a CSV; en Free tenés las métricas de escaneos y clics de la app, sin píxeles.",
     mostrarEn: ["home", "precios"],
   },
   {

@@ -248,7 +248,7 @@ export const pilares: Pilar[] = [
       "Métricas por local, por cartel y por vendedor. Y si querés, esos datos salen a tus anuncios para que Meta y Google busquen gente que compra.",
     funciones: [
       { pantalla: "metricas", glifo: "barras", titulo: "Métricas en tiempo real", texto: "Escaneos, únicos, día y hora, ciudad, dispositivo y producto de origen", feature: "metricas" },
-      { pantalla: "pixeles", glifo: "infinito", titulo: "Meta Pixel, GA4 y Tag Manager", texto: "Tus IDs una sola vez, en todas tus páginas públicas, listos para audiencias y conversiones", feature: "pixeles" },
+      { pantalla: "pixeles", glifo: "infinito", titulo: "Meta Pixel, GA4 y Tag Manager", texto: "Meta y GA4 una sola vez, en todas tus páginas públicas; Tag Manager, en cada Link Page. Listos para audiencias y conversiones", feature: "pixeles" },
       { pantalla: "valor", glifo: "plata", titulo: "Calculadora de valor", texto: "Cuánta plata te trae tu ficha de Google por mes" },
       { pantalla: "sucursales", glifo: "ubicacion", titulo: "Multi-sucursal", texto: "Todas tus fichas y locales en un panel, con ranking entre ellos" },
     ],
