@@ -43,6 +43,7 @@ export function Cierre({
   return (
     <section
       data-tono="noche"
+      data-zona="cierre"
       aria-labelledby="cierre-titulo"
       className="noche-cierre grano relative mt-3.5 overflow-hidden rounded-t-[2rem] px-5 pb-16 pt-20 text-center md:rounded-t-[3.5rem] md:px-10 md:pb-24 md:pt-32"
     >

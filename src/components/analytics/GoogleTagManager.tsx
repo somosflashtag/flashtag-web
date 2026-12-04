@@ -1,8 +1,11 @@
 "use client";
 
 import { useEffect } from "react";
+import { GTM_ID, alCargarGtm } from "@/lib/medicion";
 
-const GTM_ID = "GTM-58KGD6L2";
+// ~~const GTM_ID = "GTM-58KGD6L2";~~
+// @deprecated 2026-12-04: el id vive en lib/medicion.ts, junto al de GA4. Es el
+// mismo contenedor que carga la app (flashtag-app/lib/medicion-ids.ts).
 
 /** Si el visitante no interactúa, GTM carga igual pasado este tiempo. */
 const RESPALDO_MS = 8000;
@@ -13,6 +16,10 @@ const EVENTOS = ["pointerdown", "keydown", "scroll", "touchstart"] as const;
  * la página retrasa el LCP y bloquea el hilo principal en celular.
  * Costo asumido: quien se va antes de interactuar o de esperar el respaldo
  * no queda en GA4 / Meta Pixel / lo que cuelgue de GTM.
+ *
+ * Cuando el script termina de bajar avisa a lib/medicion.ts (`alCargarGtm`),
+ * que entrega los eventos que estaban esperando: los clics que quedaron en la
+ * cookie `ft_pend` y el contenido visto.
  */
 export function GoogleTagManager() {
   useEffect(() => {
@@ -31,6 +38,7 @@ export function GoogleTagManager() {
       j.id = "gtm-script";
       j.async = true;
       j.src = `https://www.googletagmanager.com/gtm.js?id=${GTM_ID}`;
+      j.onload = alCargarGtm;
       document.head.appendChild(j);
     };
 

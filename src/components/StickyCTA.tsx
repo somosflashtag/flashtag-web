@@ -24,6 +24,7 @@ export function StickyCTA() {
 
   return (
     <div
+      data-zona="sticky"
       aria-hidden={!visible}
       inert={!visible}
       className={`fixed inset-x-2.5 bottom-2.5 z-40 transition-[translate,opacity] duration-500 ease-fluida lg:hidden ${

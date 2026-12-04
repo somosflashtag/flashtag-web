@@ -326,6 +326,7 @@ export function Header({ promo = null }: { promo?: Promo | null }) {
           aria-modal="true"
           aria-label="Menú"
           data-tono="noche"
+          data-zona="menu"
           className="ft-menu-fondo noche grano fixed inset-0 z-[45] overflow-y-auto overscroll-contain lg:hidden"
         >
           <div className="mx-auto max-w-[560px] px-6 pb-12 pt-[136px]">
