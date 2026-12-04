@@ -274,6 +274,32 @@ en `flashtag-app/docs/producto/atribucion-y-conversiones.md`. Reglas:
 - Los CTAs siguen yendo a `site.urls.login`: la cookie viaja sola por ser el
   mismo dominio padre.
 
+## Medición: GTM carga, el código mide (04/12/2026)
+
+El sitio y la app comparten **un** contenedor de GTM (`GTM-58KGD6L2`), **un** GA4
+(`G-0T6PJ4DZ1T`) y **un** Pixel de Meta: los de acá (decisión de Tomás). Los ids
+viven en `src/lib/medicion.ts` y, repetidos, en `flashtag-app/lib/medicion-ids.ts`.
+La tabla completa de eventos de los dos lados y los pasos en cada plataforma
+están en `flashtag-app/docs/producto/atribucion-y-conversiones.md`. Reglas:
+
+- **GTM trae sólo los tags base** (el que carga cada plataforma y cuenta la
+  página vista). **Los eventos salen del código** (`lib/medicion.ts`). Un tag de
+  GA4, Meta o TikTok armado en GTM para estos mismos eventos cuenta doble.
+- **Los clics se miden solos**: `components/analytics/Medicion.tsx` tiene un
+  único listener y mide todo enlace que vaya a la app, a la tienda, a WhatsApp o
+  a la agenda de demos (`destinoDe`). Un botón nuevo no necesita nada; un
+  **destino** nuevo se suma en `destinoDe`.
+- **De qué bloque salió el clic** lo dice `data-zona` en un ancestro (`Cierre`,
+  `StickyCTA`, el menú del celular y cada tarjeta de `Pricing`); sin eso, `hero`,
+  `header`, `footer` o `contenido`. Un bloque nuevo con CTA propio lleva su
+  `data-zona`.
+- **Lo que pasa antes de que cargue GTM no se pierde**: los clics quedan en la
+  cookie `ft_pend` (`.flashtag.tech`, 30 minutos) y los manda la primera página
+  que cargue GTM, del sitio **o de la app**. El formato de esa cookie es un
+  contrato con la app (`leerPendientesDeLaWeb`): si cambia acá, cambia allá.
+- A GA4 los eventos van con `send_to`: sin eso no llegan al GA4 que carga GTM.
+- `npm run test:medicion` prueba qué se mide y la cola de la cookie.
+
 ## Accesibilidad — piso, no aspiración
 
 - Contraste AA (4.5:1 texto normal, 3:1 texto grande). Verificar al cambiar color.

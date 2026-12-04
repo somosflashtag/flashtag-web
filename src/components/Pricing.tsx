@@ -175,6 +175,7 @@ function PlanCard({
 
   return (
     <article
+      data-zona={`precios-${plan.id}`}
       aria-labelledby={`plan-${plan.id}`}
       style={{ gridRow: `span ${tramos}` }}
       className={cn(
@@ -532,6 +533,7 @@ function TarjetaEnterprise() {
   const e = planEnterprise();
   return (
     <article
+      data-zona="precios-enterprise"
       aria-labelledby="plan-enterprise"
       className="noche grano relative mt-4 grid gap-7 rounded-[2rem] p-5 sm:p-6 md:mt-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:gap-12 lg:p-8"
     >
