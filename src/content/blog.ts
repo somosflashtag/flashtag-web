@@ -49,7 +49,7 @@ export const articulos: Articulo[] = [
     titulo: "Cómo usar QR dinámicos para vender más en tu local",
     seoTitle: "Cómo usar QR dinámicos para vender más",
     bajada:
-      "Un QR estático es un link que no podés cambiar. Un QR dinámico es una herramienta de marketing. Te explicamos la diferencia y cómo sacarle provecho desde el primer día.",
+      "Un QR común es un link que no podés cambiar. Un QR dinámico es una herramienta de marketing. Te explicamos la diferencia y cómo sacarle provecho desde el primer día.",
     fecha: "2026-04-10",
     actualizado: "2026-11-30",
     minutos: 5,

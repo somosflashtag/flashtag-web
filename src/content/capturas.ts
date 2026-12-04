@@ -12,7 +12,7 @@
 export const capturas = {
   /* Celular entero, dentro de `PhoneFrame` */
   "tel-inicio": "Inicio de la app de FlashTag en el celular: interacciones, reseñas nuevas y últimos escaneos",
-  "tel-qr": "Códigos QR de un comercio en la app de FlashTag",
+  "tel-qr": "Códigos QR dinámicos de un comercio en la app de FlashTag",
   "tel-links": "Link Page de un comercio hecha con FlashTag, vista en el celular",
   "tel-resenas": "Reseñas de Google con respuesta sugerida por IA en la app de FlashTag",
   "tel-metricas": "Estadísticas de escaneos en la app de FlashTag",

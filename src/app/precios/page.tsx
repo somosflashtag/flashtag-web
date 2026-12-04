@@ -29,7 +29,7 @@ const enumerar = (items: string[]) =>
   items.length > 1 ? `${items.slice(0, -1).join(", ")} y ${items[items.length - 1]}` : items.join("");
 
 export const metadata = pageMeta({
-  title: "Precios y planes de QR y reseñas con IA",
+  title: "Precios y planes de QR dinámicos y reseñas con IA",
   description: `Plan gratis para siempre, ${enumerar(
     pagos.map((p) => `${p.nombre} USD ${p.precioMensual}`),
   )}, con precio en pesos, y Enterprise a medida. Sin permanencia y con factura A/B/C en Argentina.`,
@@ -66,7 +66,7 @@ const hero = {
   titulo: "Elegí cómo querés",
   destacado: "arrancar",
   bajada:
-    "Gratis para siempre y sin tarjeta. Pasás a un plan pago cuando necesites más QR, más locales o reseñas respondidas con IA.",
+    "Gratis para siempre y sin tarjeta. Pasás a un plan pago cuando necesites más códigos QR dinámicos, más locales o reseñas respondidas con IA.",
   checks: ["Sin permanencia", "Precios finales, con IVA", "Factura A, B o C"],
 };
 
@@ -87,8 +87,8 @@ const sinAtaduras: { glifo: GlifoId; tono: "brand" | "coral" | "teal"; titulo: s
   {
     glifo: "qr",
     tono: "teal",
-    titulo: "Tus QR siguen andando",
-    texto: "Si volvés a Free, tus QR siguen funcionando y no se borra nada: los carteles que ya imprimiste siguen andando.",
+    titulo: "Tus QR dinámicos siguen andando",
+    texto: "Si volvés a Free, tus QR dinámicos siguen funcionando y no se borra nada: los carteles que ya imprimiste siguen andando.",
   },
 ];
 

@@ -1,10 +1,10 @@
-Si tenés un local físico, seguramente viste carteles con QR en mesas, vidrieras o mostrador. Pero hay una diferencia enorme entre un **QR estático** (que apunta a una URL fija para siempre) y un **QR dinámico**: con el dinámico, podés cambiar el destino cuando quieras, sin reimprimir ni un cartel.
+Si tenés un local físico, seguramente viste carteles con QR en mesas, vidrieras o mostrador. Pero hay una diferencia enorme entre un **QR común** (que apunta a una URL fija para siempre) y un **QR dinámico**: con el dinámico, podés cambiar el destino cuando quieras, sin reimprimir ni un cartel.
 
 En este artículo te explicamos cómo aprovechar los QR dinámicos para aumentar tus ventas, mejorar la experiencia de tus clientes y obtener datos valiosos sobre su comportamiento.
 
-## 1. Qué diferencia a un QR dinámico de uno estático
+## 1. Qué diferencia a un QR dinámico de un QR común
 
-Un QR estático tiene la URL codificada en el propio patrón de puntos. Si querés cambiar el destino, tenés que generar un QR nuevo y reimprimir el cartel.
+Un QR común tiene la URL codificada en el propio patrón de puntos. Si querés cambiar el destino, tenés que generar un QR nuevo y reimprimir el cartel.
 
 Un [QR dinámico](/producto/qr-dinamicos), en cambio, apunta a una URL corta de redirección que vos controlás desde un panel. El patrón impreso nunca cambia; cambiás el destino desde la app.
 
@@ -68,4 +68,4 @@ El proceso es más simple de lo que imaginás:
 
 ## En resumen
 
-Los QR dinámicos son la herramienta de marketing más práctica para un local físico. Escribís una sola vez, cambiás cuando querés y medís el resultado. Si todavía usás QR estáticos —o no usás QR—, estás dejando datos y ventas sobre la mesa.
+Los QR dinámicos son la herramienta de marketing más práctica para un local físico. Escribís una sola vez, cambiás cuando querés y medís el resultado. Si todavía usás QR comunes —o no usás QR—, estás dejando datos y ventas sobre la mesa.

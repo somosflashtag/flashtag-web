@@ -211,7 +211,7 @@ export const pilares: Pilar[] = [
     glifo: "qr",
     tono: "teal",
     tab: "Que te escriban",
-    tabBajada: "QR, Link Pages, ruleta y WiFi",
+    tabBajada: "QR dinámicos, Link Pages, ruleta y WiFi",
     titular: "Que te escriban, te sigan y te dejen sus datos",
     bajada: "Cada escaneo puede llevar a donde quieras, y lo cambiás cuando quieras sin reimprimir nada.",
     funciones: [
