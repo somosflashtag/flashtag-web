@@ -10,6 +10,11 @@
  * página no cambia — lee la misma forma de datos.
  */
 
+import auto from "./blog-auto.json";
+
+/** Tipos de nota: el generador semanal los rota para no repetir formato. */
+export type TipoNota = "guia" | "caso-de-uso" | "checklist" | "mitos" | "preguntas" | "novedad";
+
 export type Articulo = {
   slug: string;
   categoria: string;
@@ -27,6 +32,27 @@ export type Articulo = {
   features?: string[];
   /** El caso usa una marca de tercero: requiere autorización (AGENTS.md §5). */
   requiereAutorizacion?: boolean;
+
+  /* ── Campos de las notas que arma el agente semanal (scripts/blog) ──────
+     Las notas viejas no los tienen y siguen funcionando igual. */
+
+  /** Slugs de `paginasRubro` (rubros.ts) a los que le habla la nota. */
+  rubros?: string[];
+  tipo?: TipoNota;
+  /** La respuesta corta (40-60 palabras): va arriba de todo y la citan los buscadores de IA. */
+  resumen?: string;
+  /** Preguntas y respuestas de la nota: salen visibles al final y como FAQPage. */
+  faqs?: { pregunta: string; respuesta: string }[];
+  /** Guías del Centro de ayuda (ayuda.flashtag.tech) que la nota enlaza. Vienen de `ayuda-catalogo.json`. */
+  ayuda?: { titulo: string; url: string }[];
+  /** Imagen de portada. `ilustrativa`: escena de rubro de fotos.ts (AGENTS.md §4); si no, captura real de la app. */
+  portada?: { src: string; alt: string; ilustrativa: boolean };
+  /** Palabras del cuerpo, para el schema. */
+  palabras?: number;
+  /** Quién firma (slug de blog-autores.ts). Sin esto: "el equipo de FlashTag". */
+  autor?: string;
+  /** La escribió el agente semanal (y la validó `npm run blog:validar`). */
+  generado?: boolean;
 };
 
 export const articulos: Articulo[] = [
@@ -118,6 +144,22 @@ export const articulos: Articulo[] = [
   },
 ];
 
+/**
+ * Notas del agente semanal: viven en blog-auto.json (un agente puede
+ * escribirlo sin tocar TypeScript) y su cuerpo en articulos/<slug>.md.
+ * Nacen todas con `cuerpo`, así que no hay índice que linkee a un 404.
+ */
+articulos.push(...(auto as Articulo[]));
+
 export const articulosPublicables = articulos
   .filter((a) => a.cuerpo && !a.requiereAutorizacion)
   .sort((a, b) => b.fecha.localeCompare(a.fecha));
+
+/** Notas publicadas que le hablan a un rubro (slug de `paginasRubro`). */
+export const articulosDeRubro = (slug: string) => articulosPublicables.filter((a) => a.rubros?.includes(slug));
+
+/** Notas publicadas que explican una función (slug de `features`). */
+export const articulosDeFeature = (slug: string) => articulosPublicables.filter((a) => a.features?.includes(slug));
+
+/** Rubros que ya tienen al menos una nota: solo esos tienen página en /blog/rubro. */
+export const rubrosConNotas = [...new Set(articulosPublicables.flatMap((a) => a.rubros ?? []))];

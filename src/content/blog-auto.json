@@ -1,0 +1,71 @@
+[
+  {
+    "slug": "como-conseguir-mas-resenas-de-google-en-tu-restaurante",
+    "categoria": "Reseñas",
+    "titulo": "Cómo conseguir más reseñas de Google en tu restaurante",
+    "seoTitle": "Más reseñas de Google para tu restaurante",
+    "bajada": "Guía práctica para restaurantes, cafés y bares: cuándo pedir la reseña, cómo armar el cartel de Google, filtrar quejas y responder todo sin perder horas.",
+    "fecha": "2026-12-04",
+    "minutos": 6,
+    "cuerpo": "como-conseguir-mas-resenas-de-google-en-tu-restaurante",
+    "features": [
+      "resenas-ia"
+    ],
+    "rubros": [
+      "gastronomia"
+    ],
+    "tipo": "guia",
+    "resumen": "Para conseguir más reseñas de Google en un restaurante, pedila cuando el cliente está contento y todavía en el local: en la caja o al pagar. Ponele un cartel con QR que lleve directo a la pantalla de opinar, filtrá las quejas antes de que sean públicas y respondé todas con ayuda de la IA, revisando cada respuesta.",
+    "faqs": [
+      {
+        "pregunta": "¿Cómo hago que mis clientes me dejen reseñas en Google?",
+        "respuesta": "Hacelo fácil y pedilo en el momento justo. Un cartel con QR en la caja o en la mesa lleva al cliente directo a la pantalla para opinar, y una frase corta al lado le explica qué hacer. Pedila a todos los clientes, no solo a los que parecen contentos."
+      },
+      {
+        "pregunta": "¿Cuándo es el mejor momento para pedir una reseña en un restaurante?",
+        "respuesta": "Cuando el cliente acaba de tener una buena experiencia y todavía está en el local: al traer la cuenta o mientras paga en la caja. Pasada una hora, la mayoría ya se olvidó y es mucho menos probable que la deje."
+      },
+      {
+        "pregunta": "¿Puedo darle un descuento o un postre a cambio de una reseña?",
+        "respuesta": "No. Las políticas de Google no permiten ofrecer descuentos, regalos o premios a cambio de reseñas, y hacerlo puede traerte problemas con la ficha. Lo que sí podés hacer es agradecerle públicamente respondiendo cada reseña."
+      },
+      {
+        "pregunta": "¿Puedo evitar que una queja se publique en Google?",
+        "respuesta": "No se puede impedir que alguien publique, pero sí lograr que la queja te llegue primero a vos. Con el filtro de negativas, quien puntúa bajo te cuenta qué pasó antes de ir a Google, aunque conserva la opción de dejar su reseña pública. Está disponible desde el plan Starter."
+      },
+      {
+        "pregunta": "¿Puedo responder las reseñas con IA sin que suene robótico?",
+        "respuesta": "Sí. Contale a la IA cómo es el tono de tu local, qué vendés y qué te diferencia, y revisá cada respuesta antes de publicarla. Podés corregir el texto o escribir la tuya, y las negativas conviene responderlas a mano."
+      },
+      {
+        "pregunta": "¿Cómo sé qué mozo consigue más reseñas?",
+        "respuesta": "Asignale a cada mozo su propia tarjeta o cartel y mirá el Ranking del equipo: suma los escaneos de cada uno por período y por local. Las reseñas por persona son una estimación proporcional, porque Google no informa quién consiguió cada una."
+      }
+    ],
+    "ayuda": [
+      {
+        "titulo": "¿Cómo hago que mi cartel lleve a dejar una reseña en Google?",
+        "url": "https://ayuda.flashtag.tech/resenas-y-google/cartel-a-resenas"
+      },
+      {
+        "titulo": "¿Cómo hago que las quejas me lleguen a mí antes que a Google?",
+        "url": "https://ayuda.flashtag.tech/resenas-y-google/filtro-de-resenas"
+      },
+      {
+        "titulo": "¿Cómo respondo las reseñas de Google desde FlashTag?",
+        "url": "https://ayuda.flashtag.tech/resenas-y-google/responder-resenas"
+      },
+      {
+        "titulo": "¿Cómo veo cuántos escaneos tuvo cada vendedor?",
+        "url": "https://ayuda.flashtag.tech/resenas-y-google/ranking-del-equipo"
+      }
+    ],
+    "portada": {
+      "src": "/fotos/restaurante.webp",
+      "alt": "Dos amigas se ríen en la mesa de un restaurante, una con el celular en la mano",
+      "ilustrativa": true
+    },
+    "palabras": 1355,
+    "generado": true
+  }
+]

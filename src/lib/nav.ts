@@ -1,4 +1,4 @@
-import { articulosPublicables } from "@/content/blog";
+import { articulosPublicables, rubrosConNotas } from "@/content/blog";
 import { casosConDetalle } from "@/content/casos";
 import { features } from "@/content/features";
 import { paginasRubro } from "@/content/rubros";
@@ -143,5 +143,6 @@ export const rutas = [
   ...features.map((f) => `/producto/${f.slug}`),
   ...paginasRubro.map((r) => `/para/${r.slug}`),
   ...articulosPublicables.map((a) => `/blog/${a.slug}`),
+  ...rubrosConNotas.map((slug) => `/blog/rubro/${slug}`),
   ...casosConDetalle.map((c) => `/casos/${c.slug}`),
 ];

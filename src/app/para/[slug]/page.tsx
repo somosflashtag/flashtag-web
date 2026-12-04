@@ -10,6 +10,8 @@ import { HeroPagina } from "@/components/ui/HeroPagina";
 import { Pagina, Viaja } from "@/components/ui/Pagina";
 import { Seccion } from "@/components/ui/Seccion";
 import { Titulo } from "@/components/ui/Titulo";
+import { ArticuloCard } from "@/components/ArticuloCard";
+import { articulosDeRubro } from "@/content/blog";
 import { casosPublicables } from "@/content/casos";
 import { featurePorSlug } from "@/content/features";
 import { rubrosIntro } from "@/content/home";
@@ -489,6 +491,29 @@ export default async function RubroPage({
           </div>
         )}
       </Seccion>
+
+      {/* ── GUÍAS DEL BLOG PARA ESTE RUBRO (solo si ya hay notas) ── */}
+      {(() => {
+        const guias = articulosDeRubro(r.slug).slice(0, 3);
+        if (guias.length === 0) return null;
+        return (
+          <Seccion tono="arena">
+            <Titulo titulo={`Guías para ${r.nav.toLowerCase()}`} bajada="Notas prácticas del blog, escritas para tu rubro." />
+            <ul className="carrusel mt-9 grid gap-4 md:mt-12 md:grid-cols-3">
+              {guias.map((a, i) => (
+                <li key={a.slug} data-reveal style={retraso(i)}>
+                  <ArticuloCard articulo={a} />
+                </li>
+              ))}
+            </ul>
+            <p className="mt-8 text-center">
+              <Link href={`/blog/rubro/${r.slug}`} className="inline-flex min-h-11 items-center gap-2 text-[15px] font-bold text-brand underline-offset-4 hover:underline">
+                Ver todas las guías para {r.nav.toLowerCase()} <span aria-hidden="true">→</span>
+              </Link>
+            </p>
+          </Seccion>
+        );
+      })()}
 
       {/* ── CIERRE ───────────────────────────────────────────── */}
       <Cierre titular={r.cierre.titular} destacado={r.cierre.destacado} bajada={r.cierre.bajada} />

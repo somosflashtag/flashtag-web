@@ -319,6 +319,32 @@
     border-radius: 1.5rem;
   }
 
+  /* Imágenes de las notas del blog (lib/blog-render.ts). Las capturas de
+     teléfono son altas: se centran y se acotan para no ocupar tres pantallas. */
+  .legal figure {
+    margin-top: 2rem;
+    margin-bottom: 2rem;
+  }
+
+  .legal figure img {
+    height: auto;
+    max-width: 100%;
+    margin-inline: auto;
+    background: var(--color-brand-soft);
+  }
+
+  .legal .figura-vertical img {
+    max-width: min(100%, 280px);
+  }
+
+  .legal figcaption {
+    margin-top: 0.75rem;
+    text-align: center;
+    font-size: 0.875rem;
+    line-height: 1.5;
+    color: var(--color-muted);
+  }
+
   /* Las tablas son más anchas que un teléfono: scrollean solas,
      sin arrastrar la página con ellas. */
   .legal table {

@@ -1,0 +1,55 @@
+name: Blog · mejorar títulos con poco clic
+
+# Los domingos mira Search Console y reescribe title + description de las notas
+# del agente que ya están en el top 10 pero casi nadie clickea. Abre un PR.
+# Necesita GSC_SERVICE_ACCOUNT_JSON y GSC_SITE_URL; sin ellos no hace nada.
+
+on:
+  schedule:
+    - cron: '40 14 * * 0'
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  refrescar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.BLOG_BOT_TOKEN || secrets.GITHUB_TOKEN }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Señales y refresco
+        env:
+          GSC_SERVICE_ACCOUNT_JSON: ${{ secrets.GSC_SERVICE_ACCOUNT_JSON }}
+          GSC_SITE_URL: ${{ secrets.GSC_SITE_URL }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          BLOG_MODEL: ${{ vars.BLOG_MODEL }}
+        run: |
+          [ -z "$GSC_SERVICE_ACCOUNT_JSON" ] && { echo "Sin Search Console: nada que hacer."; exit 0; }
+          npm run -s blog:senales
+          npm run -s blog:refrescar
+      - name: Abrir el PR si cambió algo
+        env:
+          GH_TOKEN: ${{ secrets.BLOG_BOT_TOKEN || secrets.GITHUB_TOKEN }}
+          AUTOMERGE: ${{ vars.BLOG_AUTOMERGE }}
+        run: |
+          git diff --quiet src/content/blog-auto.json && { echo "Sin cambios."; exit 0; }
+          npm run -s blog:validar
+          rama="claude/blog-refresco-$(date -u +%Y-%m-%d)"
+          git config user.name "flashtag-blog[bot]"
+          git config user.email "blog@flashtag.tech"
+          git checkout -b "$rama"
+          git add src/content/blog-auto.json
+          git commit -m "blog: mejora de title y description con poco clic"
+          git push -u origin "$rama"
+          gh pr create --base main --head "$rama" --title "blog: mejora de title y description con poco clic" \
+            --body "Reescribe title y description de notas que están en el top 10 de Google con CTR bajo (Search Console). Solo toca esos dos campos."
+          if [ "$AUTOMERGE" = "true" ]; then gh pr merge "$rama" --auto --squash; fi

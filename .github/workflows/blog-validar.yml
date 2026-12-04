@@ -1,0 +1,29 @@
+name: Blog · validar
+
+# En cada PR que toca el blog (a mano o del agente): enlaces rotos, notas del
+# agente que rompen una regla de AGENTS.md o de SEO/AEO.
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'src/content/articulos/**'
+      - 'src/content/blog*.ts'
+      - 'src/content/blog-auto.json'
+      - 'src/content/ayuda-catalogo.json'
+      - 'src/content/features.ts'
+      - 'src/content/rubros.ts'
+      - 'scripts/blog/**'
+
+jobs:
+  validar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run blog:validar

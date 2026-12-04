@@ -1,0 +1,310 @@
+{
+  "actualizado": "2026-12-04",
+  "origen": "carpeta (content/ayuda)",
+  "guias": [
+    {
+      "ruta": "anuncios/conectar-pixel-y-analytics",
+      "url": "https://ayuda.flashtag.tech/anuncios/conectar-pixel-y-analytics",
+      "titulo": "¿Cómo le muestro anuncios a los que escanearon mis carteles?",
+      "descripcion": "Conectás tu Meta Pixel y tu Google Analytics 4 en Anuncios y medición. Cada escaneo queda medido y armás públicos para mostrarles anuncios en Instagram, Facebook, Google y YouTube.",
+      "seccion": "anuncios",
+      "plan": "starter",
+      "revisada": "2026-12-02"
+    },
+    {
+      "ruta": "carta-digital/crear-tu-carta",
+      "url": "https://ayuda.flashtag.tech/carta-digital/crear-tu-carta",
+      "titulo": "¿Cómo armo la carta digital de mi restaurante?",
+      "descripcion": "Subís el PDF o fotos de tu carta, la IA la arma para el celular, la revisás y la publicás. Después cambiás precios en segundos y el QR de la mesa queda igual.",
+      "seccion": "carta-digital",
+      "plan": "starter",
+      "revisada": "2026-12-03"
+    },
+    {
+      "ruta": "carteles-y-qr/cambiar-destino",
+      "url": "https://ayuda.flashtag.tech/carteles-y-qr/cambiar-destino",
+      "titulo": "¿Cómo cambio a dónde lleva un QR sin reimprimirlo?",
+      "descripcion": "El QR impreso no cambia. Cambiás el destino desde el panel y quien lo escanee llega al nuevo.",
+      "seccion": "carteles-y-qr",
+      "revisada": "2026-12-03"
+    },
+    {
+      "ruta": "carteles-y-qr/cartel-de-wifi",
+      "url": "https://ayuda.flashtag.tech/carteles-y-qr/cartel-de-wifi",
+      "titulo": "¿Cómo hago un QR para que mis clientes se conecten al WiFi?",
+      "descripcion": "Creás un QR de WiFi con el nombre y la clave de tu red. El Dinámico se imprime una vez aunque cambies la clave; el Rápido conecta en un toque pero hay que reimprimirlo si la cambiás.",
+      "seccion": "carteles-y-qr",
+      "revisada": "2026-12-03"
+    },
+    {
+      "ruta": "carteles-y-qr/programar-y-disenar-un-qr",
+      "url": "https://ayuda.flashtag.tech/carteles-y-qr/programar-y-disenar-un-qr",
+      "titulo": "¿Cómo hago que un QR funcione solo en ciertos días u horarios?",
+      "descripcion": "En Editar QR programás cuándo funciona (fechas, horarios por día, tope de escaneos), le sumás UTMs para medir la campaña y le cambiás colores, logo y marco.",
+      "seccion": "carteles-y-qr",
+      "revisada": "2026-12-03"
+    },
+    {
+      "ruta": "carteles-y-qr/si-el-cartel-no-funciona",
+      "url": "https://ayuda.flashtag.tech/carteles-y-qr/si-el-cartel-no-funciona",
+      "titulo": "Acerco el celular o escaneo el cartel y no me lleva a donde quiero",
+      "descripcion": "Qué revisar cuando el QR o el NFC no abren nada, abren el destino viejo o los números de QR y NFC no suman el total.",
+      "seccion": "carteles-y-qr",
+      "revisada": "2026-12-03"
+    },
+    {
+      "ruta": "contactos/tus-contactos",
+      "url": "https://ayuda.flashtag.tech/contactos/tus-contactos",
+      "titulo": "¿Dónde veo los datos de los clientes que jugaron la ruleta o se conectaron al WiFi?",
+      "descripcion": "En Contactos se juntan en una sola lista los mails y teléfonos que te dejan en la ruleta y en el WiFi dinámico. Los buscás, ves quién acepta novedades y los bajás en CSV.",
+      "seccion": "contactos",
+      "revisada": "2026-12-02"
+    },
+    {
+      "ruta": "cuenta-y-equipo/datos-del-negocio",
+      "url": "https://ayuda.flashtag.tech/cuenta-y-equipo/datos-del-negocio",
+      "titulo": "¿Dónde cargo el WhatsApp, el horario y la dirección de mi negocio?",
+      "descripcion": "En Configuración → Datos del negocio cargás una vez el contacto, las redes, la dirección, el horario y el WiFi. Las Link Pages y la carta los usan para completarse solas.",
+      "seccion": "cuenta-y-equipo",
+      "revisada": "2026-12-02"
+    },
+    {
+      "ruta": "cuenta-y-equipo/invitar-a-tu-equipo",
+      "url": "https://ayuda.flashtag.tech/cuenta-y-equipo/invitar-a-tu-equipo",
+      "titulo": "¿Cómo invito a alguien de mi equipo a FlashTag?",
+      "descripcion": "Desde Equipo invitás por mail a un socio o empleado. Elegís si ve toda la cuenta o solo su sucursal, y le llega un link que vence en 7 días.",
+      "seccion": "cuenta-y-equipo",
+      "revisada": "2026-12-02"
+    },
+    {
+      "ruta": "cuenta-y-equipo/kit-de-marca",
+      "url": "https://ayuda.flashtag.tech/cuenta-y-equipo/kit-de-marca",
+      "titulo": "¿Cómo cargo mi logo, colores y tipografía para usarlos en todo?",
+      "descripcion": "En el Kit de Marca cargás una vez tus colores, tipografías, logos, fotos y la voz de tu negocio. FlashTag los usa en tus QR, Link Pages, ruletas, el filtro de reseñas y los mails a tus clientes.",
+      "seccion": "cuenta-y-equipo",
+      "revisada": "2026-12-02"
+    },
+    {
+      "ruta": "cuenta-y-equipo/plan-y-facturacion",
+      "url": "https://ayuda.flashtag.tech/cuenta-y-equipo/plan-y-facturacion",
+      "titulo": "¿Cómo veo mi plan, lo cambio o lo pago?",
+      "descripcion": "En Configuración, Plan ves qué tenés contratado, cuánto usaste, cuándo vence y qué ganás subiendo. Desde ahí mismo elegís otro plan y lo pagás con Mercado Pago o tarjeta internacional.",
+      "seccion": "cuenta-y-equipo",
+      "revisada": "2026-12-02"
+    },
+    {
+      "ruta": "empezar/activar-tu-flashtag",
+      "url": "https://ayuda.flashtag.tech/empezar/activar-tu-flashtag",
+      "titulo": "¿Cómo activo mi cartel, tarjeta o sticker FlashTag?",
+      "descripcion": "Con el código impreso abajo del QR lo sumás a tu cuenta y elegís a dónde lleva. Son 3 pasos.",
+      "seccion": "empezar",
+      "revisada": "2026-12-02"
+    },
+    {
+      "ruta": "empezar/arranca-en-15-minutos",
+      "url": "https://ayuda.flashtag.tech/empezar/arranca-en-15-minutos",
+      "titulo": "¿Recién tenés tu FlashTag? Arrancá en 15 minutos",
+      "descripcion": "Los cinco pasos para dejar tu cartel funcionando en el local, en orden, cada uno con su guía.",
+      "seccion": "empezar",
+      "revisada": "2026-12-02"
+    },
+    {
+      "ruta": "empezar/que-ves-en-inicio",
+      "url": "https://ayuda.flashtag.tech/empezar/que-ves-en-inicio",
+      "titulo": "¿Qué me muestra la pantalla Inicio?",
+      "descripcion": "Inicio te muestra tarjetas con lo que conviene hacer hoy en tu negocio, ordenadas por urgencia y armadas con tus propios números.",
+      "seccion": "empezar",
+      "revisada": "2026-12-03"
+    },
+    {
+      "ruta": "fidelidad/armar-tu-programa",
+      "url": "https://ayuda.flashtag.tech/fidelidad/armar-tu-programa",
+      "titulo": "¿Cómo armo el programa de fidelidad de mi negocio?",
+      "descripcion": "Armás la tarjeta de sellos en cinco pasos, la activás, sumás a tu equipo con un PIN y ponés el QR del club en el mostrador.",
+      "seccion": "fidelidad",
+      "plan": "starter",
+      "revisada": "2026-12-04"
+    },
+    {
+      "ruta": "fidelidad/membresias",
+      "url": "https://ayuda.flashtag.tech/fidelidad/membresias",
+      "titulo": "¿Cómo vendo membresías mensuales con el programa de fidelidad?",
+      "descripcion": "Armás planes como \"Libre mensual\" u \"8 clases por mes\", das de alta a tus socios cuando pagan (o con débito automático de Mercado Pago) y la caja registra cada uso. La tarjeta del cliente muestra hasta cuándo vale y cuántos usos le quedan.",
+      "seccion": "fidelidad",
+      "plan": "starter",
+      "revisada": "2026-12-04"
+    },
+    {
+      "ruta": "fidelidad/sumar-sellos-en-caja",
+      "url": "https://ayuda.flashtag.tech/fidelidad/sumar-sellos-en-caja",
+      "titulo": "¿Cómo sumo un sello o canjeo un premio en la caja?",
+      "descripcion": "Desde el modo caja, con tu nombre y tu PIN, buscás al cliente por su tarjeta, su nombre, su WhatsApp o su DNI y tocás +1 sello. Con la tarjeta completa, Canjear.",
+      "seccion": "fidelidad",
+      "plan": "starter",
+      "revisada": "2026-12-04"
+    },
+    {
+      "ruta": "fidelidad/varias-tarjetas",
+      "url": "https://ayuda.flashtag.tech/fidelidad/varias-tarjetas",
+      "titulo": "¿Puedo tener varias tarjetas de fidelidad a la vez?",
+      "descripcion": "Sí. Podés tener hasta 10 tarjetas que conviven, por ejemplo una de sellos para el café y otra de puntos para la tienda. Cada una tiene su QR, sus clientes y su pase en el celular.",
+      "seccion": "fidelidad",
+      "plan": "starter",
+      "revisada": "2026-12-04"
+    },
+    {
+      "ruta": "flashcard/crear-tu-flashcard",
+      "url": "https://ayuda.flashtag.tech/flashcard/crear-tu-flashcard",
+      "titulo": "¿Cómo armo mi tarjeta de presentación digital (FlashCard)?",
+      "descripcion": "Creás la FlashCard con tu nombre y un diseño, completás foto, contacto y redes, y la compartís por QR o link. Si cambiás un dato, se actualiza sola.",
+      "seccion": "flashcard",
+      "revisada": "2026-12-03"
+    },
+    {
+      "ruta": "link-pages/crear-tu-link-page",
+      "url": "https://ayuda.flashtag.tech/link-pages/crear-tu-link-page",
+      "titulo": "¿Cómo creo mi Link Page?",
+      "descripcion": "Una página con todos tus links, con tu marca y sus estadísticas. La armás en cuatro pasos y después la ajustás.",
+      "seccion": "link-pages",
+      "revisada": "2026-12-04"
+    },
+    {
+      "ruta": "metricas/estadisticas-de-escaneos",
+      "url": "https://ayuda.flashtag.tech/metricas/estadisticas-de-escaneos",
+      "titulo": "¿Cómo veo cuántas veces escanearon mis carteles y QR?",
+      "descripcion": "En Estadísticas ves los escaneos de todos tus QR y carteles juntos, por período, con desde dónde, a qué hora y con qué teléfono. También lo bajás en PDF.",
+      "seccion": "metricas",
+      "revisada": "2026-12-03"
+    },
+    {
+      "ruta": "metricas/informes-de-google",
+      "url": "https://ayuda.flashtag.tech/metricas/informes-de-google",
+      "titulo": "¿Cómo sé si mi ficha de Google me trae clientes?",
+      "descripcion": "El Resumen y los informes de Google Tu Negocio muestran cuántos ven tu ficha, cuántos llaman o piden cómo llegar, cuánta plata representa, qué dicen tus reseñas y qué le falta a tu ficha.",
+      "seccion": "metricas",
+      "revisada": "2026-12-03"
+    },
+    {
+      "ruta": "preguntas-frecuentes",
+      "url": "https://ayuda.flashtag.tech/preguntas-frecuentes",
+      "titulo": "Preguntas frecuentes",
+      "descripcion": "Las dudas que más nos llegan por WhatsApp, con la respuesta corta y la guía completa de cada una.",
+      "seccion": "preguntas-frecuentes",
+      "revisada": "2026-12-03"
+    },
+    {
+      "ruta": "resenas-y-google/cartel-a-resenas",
+      "url": "https://ayuda.flashtag.tech/resenas-y-google/cartel-a-resenas",
+      "titulo": "¿Cómo hago que mi cartel lleve a dejar una reseña en Google?",
+      "descripcion": "Conseguís el link para pedir reseñas en tu perfil de Google y lo pegás en FlashTag, no en Google. Así el que escanea o acerca el celular cae directo en las estrellas.",
+      "seccion": "resenas-y-google",
+      "revisada": "2026-12-03"
+    },
+    {
+      "ruta": "resenas-y-google/conectar-tu-ficha",
+      "url": "https://ayuda.flashtag.tech/resenas-y-google/conectar-tu-ficha",
+      "titulo": "¿Cómo conecto mi ficha de Google a FlashTag?",
+      "descripcion": "Desde Google Tu Negocio entrás con la cuenta de Google que administra tu perfil, elegís tus sucursales y FlashTag trae tus reseñas y los datos de tu ficha.",
+      "seccion": "resenas-y-google",
+      "revisada": "2026-12-02"
+    },
+    {
+      "ruta": "resenas-y-google/editar-tu-ficha",
+      "url": "https://ayuda.flashtag.tech/resenas-y-google/editar-tu-ficha",
+      "titulo": "¿Cómo cambio el horario, la descripción o las fotos de mi ficha de Google?",
+      "descripcion": "Desde Google Tu Negocio editás la descripción, el teléfono, la web, los horarios y los feriados de tu ficha, publicás novedades, eventos y ofertas, y subís fotos, sin entrar a Google.",
+      "seccion": "resenas-y-google",
+      "revisada": "2026-12-03"
+    },
+    {
+      "ruta": "resenas-y-google/filtro-de-resenas",
+      "url": "https://ayuda.flashtag.tech/resenas-y-google/filtro-de-resenas",
+      "titulo": "¿Cómo hago que las quejas me lleguen a mí antes que a Google?",
+      "descripcion": "El filtro de reseñas pone una pantalla de estrellas antes de Google. El que elige pocas estrellas te deja su comentario en privado y el que elige muchas sigue a Google.",
+      "seccion": "resenas-y-google",
+      "plan": "starter",
+      "revisada": "2026-12-03"
+    },
+    {
+      "ruta": "resenas-y-google/posicion-en-maps",
+      "url": "https://ayuda.flashtag.tech/resenas-y-google/posicion-en-maps",
+      "titulo": "¿Cómo sé si aparezco en Google Maps cuando me buscan?",
+      "descripcion": "Posición en Maps mide en qué puesto salís cuando alguien de tu zona busca lo que vendés, punto por punto en un mapa. Probar una búsqueda te muestra al instante qué le aparece a un cliente.",
+      "seccion": "resenas-y-google",
+      "plan": "starter",
+      "revisada": "2026-12-02"
+    },
+    {
+      "ruta": "resenas-y-google/proteger-tu-ficha",
+      "url": "https://ayuda.flashtag.tech/resenas-y-google/proteger-tu-ficha",
+      "titulo": "¿Cómo evito que alguien me cambie el horario o me marque cerrado en Google?",
+      "descripcion": "La Protección revisa tus fichas de Google cada 15 minutos. Si alguien cambia el horario, el teléfono, la web, la descripción o te marca cerrado, lo vuelve atrás solo y te avisa.",
+      "seccion": "resenas-y-google",
+      "revisada": "2026-12-02"
+    },
+    {
+      "ruta": "resenas-y-google/ranking-del-equipo",
+      "url": "https://ayuda.flashtag.tech/resenas-y-google/ranking-del-equipo",
+      "titulo": "¿Cómo veo cuántos escaneos tuvo cada vendedor?",
+      "descripcion": "En Ranking del equipo sumás a cada vendedor con su cartel o tarjeta y ves cuántos escaneos tuvo cada uno, por período y por local.",
+      "seccion": "resenas-y-google",
+      "revisada": "2026-12-02"
+    },
+    {
+      "ruta": "resenas-y-google/responder-resenas",
+      "url": "https://ayuda.flashtag.tech/resenas-y-google/responder-resenas",
+      "titulo": "¿Cómo respondo las reseñas de Google desde FlashTag?",
+      "descripcion": "En Reseñas → Responder escribís tu respuesta o le pedís una a la IA, la revisás y la publicás en Google sin salir de FlashTag. También podés hacer que se respondan solas.",
+      "seccion": "resenas-y-google",
+      "revisada": "2026-12-02"
+    },
+    {
+      "ruta": "resenas-y-google/widget-y-competidores",
+      "url": "https://ayuda.flashtag.tech/resenas-y-google/widget-y-competidores",
+      "titulo": "¿Cómo muestro mis reseñas de Google en mi web y me comparo con la competencia?",
+      "descripcion": "El widget pone tus reseñas de Google en tu web con un código para pegar. En Competidores seguís hasta 10 negocios y ves tu puesto por reseñas y cuántas te faltan para alcanzar al primero.",
+      "seccion": "resenas-y-google",
+      "revisada": "2026-12-02"
+    },
+    {
+      "ruta": "ruleta/crear-tu-ruleta",
+      "url": "https://ayuda.flashtag.tech/ruleta/crear-tu-ruleta",
+      "titulo": "¿Cómo armo una ruleta de premios para mis clientes?",
+      "descripcion": "Cargás los premios y sus chances, elegís qué datos pedir, la activás y la ponés en el local con un QR. Los premios se canjean escaneando el código del cliente.",
+      "seccion": "ruleta",
+      "revisada": "2026-12-02"
+    },
+    {
+      "ruta": "rutas/duenos",
+      "url": "https://ayuda.flashtag.tech/rutas/duenos",
+      "titulo": "Ruta para dueños y administradores",
+      "descripcion": "Todas las guías para el dueño o un administrador de la cuenta, en el orden en que las vas a usar.",
+      "seccion": "rutas",
+      "revisada": "2026-12-02"
+    },
+    {
+      "ruta": "rutas/empleados",
+      "url": "https://ayuda.flashtag.tech/rutas/empleados",
+      "titulo": "Ruta para empleados",
+      "descripcion": "Para mozos, cajeros y vendedores. Lo que hacés en el mostrador, en pocos minutos.",
+      "seccion": "rutas",
+      "revisada": "2026-12-02"
+    },
+    {
+      "ruta": "rutas/encargados",
+      "url": "https://ayuda.flashtag.tech/rutas/encargados",
+      "titulo": "Ruta para encargados de sucursal",
+      "descripcion": "Las guías para el que maneja un local con acceso por sucursal. Reseñas, ranking del equipo, caja y carta.",
+      "seccion": "rutas",
+      "revisada": "2026-12-02"
+    },
+    {
+      "ruta": "rutas/marketing",
+      "url": "https://ayuda.flashtag.tech/rutas/marketing",
+      "titulo": "Ruta para marketing",
+      "descripcion": "Las guías para el que mide y hace crecer el negocio. Píxeles y públicos para tus anuncios, métricas de escaneos y de tu ficha, y Link Pages.",
+      "seccion": "rutas",
+      "revisada": "2026-12-03"
+    }
+  ]
+}
