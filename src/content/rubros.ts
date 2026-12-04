@@ -98,7 +98,7 @@ export const paginasRubro: PaginaRubro[] = [
     slug: "gastronomia",
     rubro: "gastronomia",
     nav: "Gastronomía",
-    seoTitle: "Carta digital con QR y reseñas para restaurantes",
+    seoTitle: "Carta digital con QR dinámico y reseñas para restaurantes",
     glifo: "taza",
     resumen: "Restaurantes, cafés, bares y heladerías.",
     claves: ["Carta digital y menú QR", "Club de sellos", "Tarjetas NFC para mozos"],
@@ -147,7 +147,7 @@ export const paginasRubro: PaginaRubro[] = [
     slug: "retail",
     rubro: "retail",
     nav: "Retail",
-    seoTitle: "QR y fidelidad para tiendas y comercios",
+    seoTitle: "QR dinámico y fidelidad para tiendas y comercios",
     glifo: "bolsa",
     resumen: "Tiendas de ropa, deco y electrónica.",
     claves: ["Cashback y gift cards", "Sticker en la vidriera", "WhatsApp del vendedor"],
@@ -156,7 +156,7 @@ export const paginasRubro: PaginaRubro[] = [
     bajada:
       "Un sticker en la vidriera para el que pasa, el WhatsApp de cada vendedor para el que duda, reseñas respondidas con IA y cashback para el que ya compró.",
     metaDescripcion:
-      "Sticker con QR y NFC en la vidriera, FlashCard por vendedor, cashback y gift cards en la Wallet y reseñas con IA. Para tiendas de ropa, deco y electrónica.",
+      "Sticker con QR dinámico y NFC en la vidriera, FlashCard por vendedor, cashback y gift cards en la Wallet y reseñas con IA. Para tiendas de ropa, deco y electrónica.",
     actividad: [
       { glifo: "persona", titulo: "3 contactos desde la vidriera" },
       { glifo: "celular", titulo: "Mica respondió por WhatsApp" },
@@ -195,7 +195,7 @@ export const paginasRubro: PaginaRubro[] = [
     slug: "servicios",
     rubro: "servicios",
     nav: "Servicios",
-    seoTitle: "Turnos y reseñas con QR para servicios",
+    seoTitle: "Turnos y reseñas con QR dinámico para servicios",
     glifo: "tijera",
     resumen: "Estética, salud, peluquerías y gimnasios.",
     claves: ["Multipases y membresías", "Cumpleaños por WhatsApp", "Filtro de reseñas"],
@@ -246,7 +246,7 @@ export const paginasRubro: PaginaRubro[] = [
     slug: "automotriz",
     rubro: "automotriz",
     nav: "Automotriz",
-    seoTitle: "Reseñas y contactos con QR para concesionarios",
+    seoTitle: "Reseñas y contactos con QR dinámico para concesionarios",
     glifo: "auto",
     resumen: "Concesionarios, usados y talleres.",
     claves: ["Reseña en la entrega", "FlashCard por vendedor", "Remarketing con Meta"],
@@ -294,14 +294,14 @@ export const paginasRubro: PaginaRubro[] = [
     slug: "hoteleria",
     rubro: "hoteleria",
     nav: "Hotelería",
-    seoTitle: "Reseñas, WiFi y fidelidad con QR para hoteles",
+    seoTitle: "Reseñas, WiFi y fidelidad con QR dinámico para hoteles",
     glifo: "cama",
     resumen: "Hoteles, apart hoteles y hostels.",
     claves: ["Reseñas en el check-out", "WiFi que te deja el contacto", "Carta del restaurante"],
     titular: "Que cada huésped",
     destacado: "vuelva a reservar.",
     bajada:
-      "Reseñas de Google y Tripadvisor en el check-out, un WiFi que te deja el contacto del huésped, la carta del restaurante en un QR y un saludo de cumpleaños con un beneficio para volver.",
+      "Reseñas de Google y Tripadvisor en el check-out, un WiFi que te deja el contacto del huésped, la carta del restaurante en un QR dinámico y un saludo de cumpleaños con un beneficio para volver.",
     metaDescripcion:
       "Reseñas de Google y Tripadvisor en el check-out, WiFi que guarda el contacto del huésped, carta digital y fidelidad en la Wallet. Para hoteles y hostels.",
     actividad: [
@@ -315,14 +315,14 @@ export const paginasRubro: PaginaRubro[] = [
       piezas: [
         { glifo: "estrella", titulo: "Cartel de reseñas en recepción", texto: "El huésped deja su reseña en el check-out. Hay carteles de Google y de Tripadvisor.", etiqueta: "Cartel 14 × 14", feature: "resenas-ia", cartel: CARTEL_GOOGLE },
         { glifo: "wifi", titulo: "WiFi dinámico", texto: "Antes de conectarse, el huésped deja su teléfono y su cumpleaños.", etiqueta: "WiFi dinámico" },
-        { glifo: "menu", titulo: "Carta del restaurante", texto: "El menú del restaurante o del room service en un QR, actualizado desde la app.", etiqueta: "Carta digital", feature: "carta-digital" },
+        { glifo: "menu", titulo: "Carta del restaurante", texto: "El menú del restaurante o del room service en un QR dinámico, actualizado desde la app.", etiqueta: "Carta digital", feature: "carta-digital" },
         { glifo: "torta", titulo: "Cumpleaños con beneficio", texto: "Un saludo por WhatsApp unos días antes, con un código para su próxima estadía.", etiqueta: "Cumpleaños" },
       ],
     },
     dia: {
       titulo: "Una estadía con FlashTag",
       momentos: [
-        { momento: "Check-in", glifo: "link", titulo: "Llega el huésped", texto: "En la habitación, un QR con el WiFi, el WhatsApp de recepción y la carta del restaurante." },
+        { momento: "Check-in", glifo: "link", titulo: "Llega el huésped", texto: "En la habitación, un QR dinámico con el WiFi, el WhatsApp de recepción y la carta del restaurante." },
         { momento: "Durante", glifo: "menu", titulo: "Cena en el hotel", texto: "Ve la carta en el celular y vos cambiás el plato del día sin reimprimir." },
         { momento: "Check-out", glifo: "estrella", titulo: "Se va contento", texto: "Deja su reseña en recepción y la IA la responde con el tono del hotel." },
       ],
@@ -341,7 +341,7 @@ export const paginasRubro: PaginaRubro[] = [
     slug: "agencias",
     rubro: "corporativo",
     nav: "Agencias",
-    seoTitle: "Panel de reseñas y QR para agencias",
+    seoTitle: "Panel de reseñas y QR dinámicos para agencias",
     glifo: "capas",
     resumen: "Gestionás FlashTag para varias marcas.",
     claves: ["Las fichas de todos tus clientes", "Informes por cliente", "Píxeles por cuenta"],

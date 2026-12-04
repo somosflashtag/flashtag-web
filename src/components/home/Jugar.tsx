@@ -267,7 +267,7 @@ export function Jugar() {
               <Image
                 key={modoActual.id}
                 src={modoActual.cartel}
-                alt={`Cartel FlashTag: ${modoActual.label}, con NFC y QR`}
+                alt={`Cartel FlashTag: ${modoActual.label}, con NFC y QR dinámico`}
                 fill
                 sizes="150px"
                 className="ft-fade rounded-[9%] object-cover"
@@ -280,7 +280,7 @@ export function Jugar() {
               )}
             </div>
             <p className="mt-2.5 text-center text-[12px] font-semibold leading-tight text-paper">{modoActual.label}</p>
-            <p className="text-center text-[11px] text-paper/75">QR + NFC</p>
+            <p className="text-center text-[11px] text-paper/75">QR dinámico + NFC</p>
           </div>
 
           {/* El teléfono del cliente */}

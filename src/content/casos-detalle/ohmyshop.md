@@ -8,7 +8,7 @@ Un regalo bien elegido deja contento a dos personas, pero rara vez deja una rese
 
 ## La solución
 
-En octubre de 2024, OhMyShop! puso dos carteles de FlashTag en el local. El cliente escanea el QR o apoya el celular, y llega directo a la pantalla para dejar su reseña en Google.
+En octubre de 2024, OhMyShop! puso dos carteles de FlashTag en el local. El cliente escanea el QR dinámico o apoya el celular, y llega directo a la pantalla para dejar su reseña en Google.
 
 ## Resultados
 

@@ -18,11 +18,11 @@ Una caída de escaneos suele ser lo primero que avisa que hay un problema físic
 
 También te dice cuándo conviene tener más gente en salón. Si el pico de escaneo no coincide con tu pico de facturación, tenés una oportunidad ahí.
 
-## 3. Tasa de conversión del QR
+## 3. Tasa de conversión del QR dinámico
 
 **Qué te dice:** de cada 100 personas que escanean, cuántas hacen lo que querías que hicieran.
 
-**Qué hacer con eso:** si el QR lleva a tu ficha de Google y escanean 100 personas pero dejás 3 reseñas, el problema no es el cartel: es lo que pasa después del escaneo. Tal vez el perfil está incompleto, o el cliente no entiende qué se espera de él.
+**Qué hacer con eso:** si el QR dinámico lleva a tu ficha de Google y escanean 100 personas pero dejás 3 reseñas, el problema no es el cartel: es lo que pasa después del escaneo. Tal vez el perfil está incompleto, o el cliente no entiende qué se espera de él.
 
 Si escanean pocos pero convierten casi todos, el problema es el cartel: está mal ubicado o no se entiende qué ofrece.
 
@@ -44,7 +44,7 @@ Probar en un punto antes de escalar a treinta es la diferencia entre una inversi
 
 **Qué hacer con eso:** mirá el ritmo, no el total. Un local con 400 reseñas que suma 2 por semana está peor que uno con 80 que suma 10: el segundo va a pasarlo en unos meses, y Google le da más peso a la actividad reciente.
 
-Si el ritmo baja, revisá lo básico: ¿el cartel sigue en su lugar? ¿el QR apunta a donde tiene que apuntar? ¿alguien del equipo lo movió para limpiar y no lo repuso?
+Si el ritmo baja, revisá lo básico: ¿el cartel sigue en su lugar? ¿el QR dinámico apunta a donde tiene que apuntar? ¿alguien del equipo lo movió para limpiar y no lo repuso?
 
 ## El ritual de los lunes
 

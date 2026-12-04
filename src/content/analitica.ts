@@ -97,7 +97,7 @@ export const capacidadesPanel: CapacidadPanel[] = [
   {
     titulo: "Reiniciás el contador",
     texto:
-      "Arrancás una campaña nueva desde cero sin perder el cartel ni cambiar el QR: volvés el contador a cero y medís limpio.",
+      "Arrancás una campaña nueva desde cero sin perder el cartel ni cambiar el QR dinámico: volvés el contador a cero y medís limpio.",
     confirmado: true,
   },
 ];
@@ -143,12 +143,12 @@ export const beneficios = [
   {
     titulo: "Sabés qué te trae gente y qué no",
     texto:
-      "Cuál de tus carteles, QR o campañas genera interacción real. Ahí decidís dónde poner la plata el mes que viene.",
+      "Cuál de tus carteles, QR dinámicos o campañas genera interacción real. Ahí decidís dónde poner la plata el mes que viene.",
   },
   {
     titulo: "Detectás dónde se te cae la gente",
     texto:
-      "Si un QR tiene muchos escaneos y pocas visitas, algo falla entre el escaneo y el destino. El número te avisa antes de que lo notes vos.",
+      "Si un QR dinámico tiene muchos escaneos y pocas visitas, algo falla entre el escaneo y el destino. El número te avisa antes de que lo notes vos.",
   },
   {
     titulo: "Medís el impacto de cada cambio",
@@ -177,7 +177,7 @@ export const dondeSeVe = {
     },
     {
       titulo: "En cada producto",
-      texto: "Entrás a un cartel o a un QR y ves su detalle, solo el de esa pieza.",
+      texto: "Entrás a un cartel o a un QR dinámico y ves su detalle, solo el de esa pieza.",
     },
     {
       titulo: "Desde el celular",
@@ -196,11 +196,11 @@ export type AnaliticaFeature = {
 
 export const analiticaPorFeature: Record<string, AnaliticaFeature> = {
   "qr-dinamicos": {
-    titular: "Cada QR te dice cuántos lo escanearon, cuándo y desde dónde",
+    titular: "Cada QR dinámico te dice cuántos lo escanearon, cuándo y desde dónde",
     bajada:
       "Un QR dinámico de FlashTag no solo abre un link: registra cada escaneo. Cuántos fueron, cuántas personas distintas, a qué hora, desde qué ciudad y con qué teléfono. Y como el destino lo cambiás vos, podés comparar el antes y el después de cada cambio.",
     foco: [
-      "El mismo QR en la vidriera y en el mostrador: cuál de los dos rinde",
+      "El mismo QR dinámico en la vidriera y en el mostrador: cuál de los dos rinde",
       "Si cambiar el destino movió la aguja, con el número al lado",
       "Qué flyer, packaging o campaña trajo gente de verdad",
     ],
@@ -222,13 +222,13 @@ export const analiticaPorFeature: Record<string, AnaliticaFeature> = {
     foco: [
       "Cuántos giros por día y en qué franja horaria",
       "Qué premio sale más y cuántos se canjean de verdad",
-      "Qué QR o cartel alimenta la ruleta",
+      "Qué QR dinámico o cartel alimenta la ruleta",
     ],
   },
   metricas: {
     titular: "Analítica completa de cada escaneo, en un solo panel",
     bajada:
-      "Todo lo que pasa con tus productos, tus QR, tus Link Pages, tu ruleta y tu programa de fidelidad, junto y en tiempo real. Un solo lugar para entender qué mueve tu local, sin abrir cinco pantallas.",
+      "Todo lo que pasa con tus productos, tus QR dinámicos, tus Link Pages, tu ruleta y tu programa de fidelidad, junto y en tiempo real. Un solo lugar para entender qué mueve tu local, sin abrir cinco pantallas.",
     foco: [
       "Qué producto genera más interacción y cuál conviene mover de lugar",
       "Qué horarios y qué días concentran los escaneos",
@@ -242,7 +242,7 @@ export const analitica = {
   eyebrow: "Analítica",
   titular: "Cada escaneo deja un dato. Y el dato es tuyo.",
   bajada:
-    "No alcanza con que el QR funcione: necesitás saber si está funcionando. FlashTag mide cada escaneo, cada toque NFC y cada clic, y te lo muestra en un panel en tiempo real. Después lo conectás con tu píxel y tu analítica para cerrar el círculo con tus campañas.",
+    "No alcanza con que el QR dinámico funcione: necesitás saber si está funcionando. FlashTag mide cada escaneo, cada toque NFC y cada clic, y te lo muestra en un panel en tiempo real. Después lo conectás con tu píxel y tu analítica para cerrar el círculo con tus campañas.",
 } as const;
 
 export const analiticaPara = (slug: string): AnaliticaFeature | undefined =>
@@ -272,7 +272,7 @@ export const consolidado = {
     { label: "Visitas", valor: "1.640" },
   ],
   filtros: [
-    "Por producto o por QR",
+    "Por producto o por QR dinámico",
     "Por sucursal",
     "Por sistema operativo",
     "Por país o ciudad",
@@ -304,7 +304,7 @@ export const preguntasDelPanel = [
   {
     pregunta: "¿La promo del martes movió algo?",
     respuesta:
-      "Cambiás el destino del QR el lunes, comparás martes contra martes y el número te lo dice. Sin encuestas ni suposiciones: escaneos antes y escaneos después.",
+      "Cambiás el destino del QR dinámico el lunes, comparás martes contra martes y el número te lo dice. Sin encuestas ni suposiciones: escaneos antes y escaneos después.",
   },
   {
     pregunta: "¿Cuánta gente nueva entra y cuánta ya me conocía?",

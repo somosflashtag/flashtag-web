@@ -23,9 +23,9 @@ export const hero = {
   ] satisfies { texto: string; glifo: GlifoId }[],
   /** El h1 completo, para lectores de pantalla y buscadores. */
   accesible:
-    "El cartel con QR y NFC que junta reseñas, suma seguidores, abre tu WhatsApp, arma tu club de fidelidad y mide cada escaneo.",
+    "El cartel con QR dinámico y NFC que junta reseñas, suma seguidores, abre tu WhatsApp, arma tu club de fidelidad y mide cada escaneo.",
   bajada:
-    "Tu cliente apoya el celular o escanea el QR. La app responde tus reseñas de Google con IA, guarda su contacto y lo trae de vuelta con un club en su Wallet.",
+    "Tu cliente apoya el celular o escanea el QR dinámico. La app responde tus reseñas de Google con IA, guarda su contacto y lo trae de vuelta con un club en su Wallet.",
   checks: ["Sin tarjeta de crédito", "Lo activás en minutos", "Soporte por WhatsApp"],
   activar: "¿Ya tenés tu FlashTag?",
   seguir: "Mirá cómo funciona",
@@ -42,7 +42,7 @@ export const loop = {
       glifo: "cartel",
       tono: "brand",
       titulo: "Poné el cartel",
-      texto: "Cartel, sticker o tarjeta NFC. Llega con el QR y el chip listos y lo activás con el código impreso.",
+      texto: "Cartel, sticker o tarjeta NFC. Llega con el QR dinámico y el chip listos y lo activás con el código impreso.",
     },
     {
       glifo: "celular",
@@ -301,7 +301,7 @@ export const actividad: { glifo: GlifoId; tono: "teal" | "brand" | "coral" | "go
   { glifo: "chispa", tono: "coral", titulo: "La IA respondió a Daniel H.", detalle: "Reseña de 5 ★ · con el tono de tu marca" },
   { glifo: "torta", tono: "gold", titulo: "Saludo de cumple enviado", detalle: "A Ana, con su cupón" },
   { glifo: "infinito", tono: "teal", titulo: "Escaneo enviado a Meta", detalle: "Para tus audiencias de remarketing" },
-  { glifo: "persona", tono: "brand", titulo: "Nuevo miembro del club", detalle: "Se sumó desde el QR del mostrador" },
+  { glifo: "persona", tono: "brand", titulo: "Nuevo miembro del club", detalle: "Se sumó desde el QR dinámico del mostrador" },
 ];
 
 export const rubrosIntro = {
@@ -331,7 +331,7 @@ export const faqHome = {
 export const tiendaHome = {
   eyebrow: "Tienda",
   titular: "Top 3 más vendidos",
-  bajada: "Cada pieza trae QR y chip NFC activados. La activás gratis desde la app con el código impreso.",
+  bajada: "Cada pieza trae QR dinámico y chip NFC activados. La activás gratis desde la app con el código impreso.",
 };
 
 /* ── Juego "Probalo vos" ───────────────────────────────────────── */

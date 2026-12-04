@@ -10,7 +10,7 @@ En sus primeras seis semanas, Aliens había juntado 73 reseñas. Un buen arranqu
 
 ## La solución
 
-El 8 de octubre de 2026, Aliens sumó un cartel y tarjetas FlashTag. El cliente escanea el QR o apoya el celular, y llega directo a dejar su reseña en Google.
+El 8 de octubre de 2026, Aliens sumó un cartel y tarjetas FlashTag. El cliente escanea el QR dinámico o apoya el celular, y llega directo a dejar su reseña en Google.
 
 ## Resultados
 

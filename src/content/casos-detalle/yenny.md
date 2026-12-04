@@ -10,7 +10,7 @@ El objetivo era crear un sistema que funcionara en todos los locales, sin carga 
 
 ## La solución
 
-Yenny implementó carteles personalizados de FlashTag diseñados con la identidad visual de la marca, distribuidos en puntos estratégicos de sus sucursales. El cliente puede escanear el QR con la cámara o simplemente apoyar el celular sobre el cartel, y en un solo gesto accede directamente al perfil de Google de esa sucursal.
+Yenny implementó carteles personalizados de FlashTag diseñados con la identidad visual de la marca, distribuidos en puntos estratégicos de sus sucursales. El cliente puede escanear el QR dinámico con la cámara o simplemente apoyar el celular sobre el cartel, y en un solo gesto accede directamente al perfil de Google de esa sucursal.
 
 El momento de activación coincide con el final de la visita, cuando la experiencia está fresca y la disposición a compartirla es natural.
 
@@ -18,6 +18,6 @@ El momento de activación coincide con el final de la visita, cuando la experien
 
 Cada sucursal de Yenny construye su propio perfil de reputación en Google. El local de Paraná acumula más de 1.000 reseñas con una puntuación de 4,4 sobre 5.
 
-Desde octubre de 2025, los carteles de la red Yenny–El Ateneo suman **más de 5.000 escaneos de QR en 62 locales**, de Ushuaia a Jujuy. Los que más se usan están en Mendoza Centro (más de 500 escaneos), San Miguel (400) y el Alto Comahue de Neuquén (casi 350). Y eso sin contar los toques NFC, que van directo a Google.
+Desde octubre de 2025, los carteles de la red Yenny–El Ateneo suman **más de 5.000 escaneos de QR dinámicos en 62 locales**, de Ushuaia a Jujuy. Los que más se usan están en Mendoza Centro (más de 500 escaneos), San Miguel (400) y el Alto Comahue de Neuquén (casi 350). Y eso sin contar los toques NFC, que van directo a Google.
 
 Un flujo sostenido de reseñas sin intervención del equipo, que fortalece la visibilidad de cada sucursal frente a quienes buscan en Google antes de decidir dónde ir.

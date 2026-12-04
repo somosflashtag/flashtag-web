@@ -12,7 +12,7 @@ El desafío era crear un sistema que funcionara en todos los locales simultánea
 
 ## La solución
 
-La Casa del Dulce de Leche implementó carteles personalizados de FlashTag diseñados con la identidad visual de la marca, ubicados estratégicamente en cada local. El cliente puede escanear el QR con la cámara o simplemente apoyar el celular sobre el cartel, y en un solo gesto accede directamente al perfil de Google de esa sucursal.
+La Casa del Dulce de Leche implementó carteles personalizados de FlashTag diseñados con la identidad visual de la marca, ubicados estratégicamente en cada local. El cliente puede escanear el QR dinámico con la cámara o simplemente apoyar el celular sobre el cartel, y en un solo gesto accede directamente al perfil de Google de esa sucursal.
 
 El momento de activación coincide con la experiencia de compra, cuando el producto está en mano y la satisfacción es máxima.
 

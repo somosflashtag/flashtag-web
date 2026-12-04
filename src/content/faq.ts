@@ -16,7 +16,7 @@ export const faqs: FaqItem[] = [
   {
     pregunta: "¿Puedo usar el cartel de Google para otra cosa?",
     respuesta:
-      "No. Cada cartel tiene un solo uso: el de Google es solo para que te dejen reseñas, el de Instagram solo para que te sigan en Instagram y el de WhatsApp solo para iniciar una conversación por WhatsApp. Si querés un QR que apunte a lo que vos decidas (una promo, un menú, un formulario), eso es un QR dinámico: lo creás desde la app y lo cambiás cuando quieras.",
+      "No. Cada cartel tiene un solo uso: el de Google es solo para que te dejen reseñas, el de Instagram solo para que te sigan en Instagram y el de WhatsApp solo para iniciar una conversación por WhatsApp. Si querés un QR dinámico que apunte a lo que vos decidas (una promo, un menú, un formulario), eso es un QR dinámico: lo creás desde la app y lo cambiás cuando quieras.",
     mostrarEn: ["home"],
   },
   {
@@ -38,15 +38,15 @@ export const faqs: FaqItem[] = [
     mostrarEn: ["home", "precios"],
   },
   {
-    pregunta: "¿En qué formatos puedo descargar el QR?",
+    pregunta: "¿En qué formatos puedo descargar el QR dinámico?",
     respuesta:
-      "En siete: PNG y JPEG para pantalla, redes y WhatsApp; SVG, EPS, PDF y SVG Tiny si es para imprimir; y ASCII, que es el QR en texto plano. En los vectoriales elegís la medida impresa en milímetros, y el EPS y el PDF salen siempre en CMYK, que es el modo que pide una gráfica; el JPEG te deja elegir entre RGB y CMYK. En PNG y JPEG elegís los píxeles, hasta 4096 o la medida que quieras. Todos salen con la zona de silencio que pide la norma, así que si trabajás con un diseñador o con una agencia, le pasás el EPS o el PDF y no vuelve con el “mandámelo en vector”.",
+      "En siete: PNG y JPEG para pantalla, redes y WhatsApp; SVG, EPS, PDF y SVG Tiny si es para imprimir; y ASCII, que es el QR dinámico en texto plano. En los vectoriales elegís la medida impresa en milímetros, y el EPS y el PDF salen siempre en CMYK, que es el modo que pide una gráfica; el JPEG te deja elegir entre RGB y CMYK. En PNG y JPEG elegís los píxeles, hasta 4096 o la medida que quieras. Todos salen con la zona de silencio que pide la norma, así que si trabajás con un diseñador o con una agencia, le pasás el EPS o el PDF y no vuelve con el “mandámelo en vector”.",
     mostrarEn: ["home"],
   },
   {
     pregunta: "¿Puedo conectar mi Google Analytics o el píxel de Meta?",
     respuesta:
-      "Sí. En la app pegás tu Measurement ID de Google Analytics 4 o tu Meta Pixel ID, y cada escaneo de tus QR y cada visita a tu Link Page llega a esas herramientas como una visita más. Si usás Google Tag Manager, lo sumás en cada Link Page. Con eso armás públicos de remarketing con la gente que pasó por tu local y medís qué escaneo terminó en una venta. Se habilita desde el plan Starter, igual que la exportación a CSV; en Free tenés las métricas de escaneos y clics de la app, sin píxeles.",
+      "Sí. En la app pegás tu Measurement ID de Google Analytics 4 o tu Meta Pixel ID, y cada escaneo de tus QR dinámicos y cada visita a tu Link Page llega a esas herramientas como una visita más. Si usás Google Tag Manager, lo sumás en cada Link Page. Con eso armás públicos de remarketing con la gente que pasó por tu local y medís qué escaneo terminó en una venta. Se habilita desde el plan Starter, igual que la exportación a CSV; en Free tenés las métricas de escaneos y clics de la app, sin píxeles.",
     mostrarEn: ["home", "precios"],
   },
   {
@@ -90,9 +90,9 @@ export const faqs: FaqItem[] = [
     mostrarEn: ["precios"],
   },
   {
-    pregunta: "¿Qué pasa con mis QR si cancelo el plan pago?",
+    pregunta: "¿Qué pasa con mis QR dinámicos si cancelo el plan pago?",
     respuesta:
-      "Tus QR siguen funcionando en el plan Free. Si tenías más QR o Link Pages que los que incluye Free, los excedentes quedan pausados — no se borran. Si volvés a un plan pago, se reactivan.",
+      "Tus QR dinámicos siguen funcionando en el plan Free. Si tenías más QR dinámicos o Link Pages que los que incluye Free, los excedentes quedan pausados — no se borran. Si volvés a un plan pago, se reactivan.",
     mostrarEn: ["precios"],
   },
   {
@@ -128,7 +128,7 @@ export const faqs: FaqItem[] = [
   {
     pregunta: "¿Qué es la ruleta de premios?",
     respuesta:
-      "Un juego al que se llega escaneando el QR: el cliente gira y se lleva un premio. Es completamente personalizable: los premios, los colores de la ruleta y el porcentaje de suerte de cada casillero los elegís vos. En el plan Free tenés una ruleta con la compra de tu producto FlashTag; desde Starter, hasta 3.",
+      "Un juego al que se llega escaneando el QR dinámico: el cliente gira y se lleva un premio. Es completamente personalizable: los premios, los colores de la ruleta y el porcentaje de suerte de cada casillero los elegís vos. En el plan Free tenés una ruleta con la compra de tu producto FlashTag; desde Starter, hasta 3.",
     mostrarEn: ["precios"],
   },
 ];
