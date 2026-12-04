@@ -63,7 +63,7 @@ export const planes: Plan[] = [
       { label: "Productos asociados ilimitados", incluido: true },
       { label: "Hasta 3 QR dinámicos", incluido: true },
       { label: "1 Link Page", incluido: true },
-      { label: "Métricas básicas", incluido: true, nota: "escaneos y clics de tus QR" },
+      { label: "Métricas básicas", incluido: true, nota: "escaneos y clics de tus QR dinámicos" },
       { label: "Píxeles de Google y Meta", incluido: false },
       { label: "Exportación de métricas a CSV", incluido: false },
       // ~~"Cuentas de Google Business"~~ @deprecated 2026-12-01: Tomás pidió decir "sucursales conectadas a Google", como la app.
@@ -216,7 +216,7 @@ export function planEnterprise() {
     ],
     incluye: [
       "Sucursales, reseñas con IA y miembros: los límites los definís con nosotros",
-      "QR, Link Pages, ruletas y FlashCards a tu medida",
+      "QR dinámicos, Link Pages, ruletas y FlashCards a tu medida",
       "Todo lo del plan Evolution",
       "Onboarding del equipo y soporte dedicado",
     ],

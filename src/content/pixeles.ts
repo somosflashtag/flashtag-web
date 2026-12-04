@@ -62,7 +62,7 @@ export const camposIntro = {
   etiqueta: "Tres campos",
   titular: "Pegás el ID y listo",
   bajada:
-    "Usás uno, dos o los tres. Google Analytics y Meta se cargan una sola vez y miden todo: tus QR, tus Link Pages, la ruleta y las reseñas. Tag Manager se suma en cada Link Page.",
+    "Usás uno, dos o los tres. Google Analytics y Meta se cargan una sola vez y miden todo: tus QR dinámicos, tus Link Pages, la ruleta y las reseñas. Tag Manager se suma en cada Link Page.",
 };
 
 export type CampoPixel = {
@@ -117,7 +117,7 @@ export const eventos = [
     texto: "Cada vez que alguien abre tu Link Page desde un QR, un cartel o tu bio de Instagram.",
   },
   {
-    nombre: "Escaneo de un QR",
+    nombre: "Escaneo de un QR dinámico",
     texto: "Cada escaneo de tus QR dinámicos, con el nombre del QR para saber cuál fue.",
   },
   {

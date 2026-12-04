@@ -101,13 +101,13 @@ const base: Omit<Feature, "bajada">[] = [
   {
     slug: "qr-dinamicos",
     nombre: "QR dinámicos",
-    corto: "Un QR para lo que necesites hoy",
+    corto: "Un QR dinámico para lo que necesites hoy",
     seoTitle: "QR dinámicos editables con métricas de escaneo",
     faqs: [
       {
-        pregunta: "¿Qué diferencia hay entre un QR dinámico y uno estático?",
+        pregunta: "¿Qué es un QR dinámico y en qué se diferencia de un QR común?",
         respuesta:
-          "Un QR estático lleva el destino codificado en el dibujo: si querés cambiarlo, tenés que generar otro e imprimir de nuevo. En un QR dinámico el dibujo impreso no cambia y el destino lo editás desde la app.",
+          "Un QR común lleva el destino codificado en el dibujo: si querés cambiarlo, tenés que generar otro e imprimir de nuevo. En un QR dinámico el dibujo impreso no cambia y el destino lo editás desde la app.",
       },
       {
         pregunta: "¿Puedo cambiar a dónde apunta el QR después de imprimirlo?",
@@ -126,15 +126,15 @@ const base: Omit<Feature, "bajada">[] = [
       },
     ],
     seoDescription:
-      "Creá un QR y cambiá su destino cuando quieras desde el celular: una promo, un menú, un formulario. Con métricas de cada escaneo. Gratis en el plan Free.",
-    titular: "Creá un QR que apunta a lo que vos decidas",
+      "Creá un QR dinámico y cambiá su destino cuando quieras desde el celular: una promo, un menú, un formulario. Con métricas de cada escaneo. Gratis en el plan Free.",
+    titular: "Creá un QR dinámico que apunta a lo que vos decidas",
     destacado: "lo que vos decidas",
     entrada:
       "Cada cartel de FlashTag tiene su canal: Google, Instagram, WhatsApp. Cuando necesitás algo distinto, creás un QR dinámico desde la app: una promo, el menú de temporada, un formulario de turnos.",
     ampliacion:
       "El destino lo cambiás cuando quieras desde el celular, y cada escaneo queda medido: cuántos fueron, cuántas personas distintas, a qué hora y desde dónde.",
     analogia:
-      "Es un QR que hoy dice una cosa y mañana otra, sin que nadie en el local tenga que hacer nada.",
+      "Es un QR dinámico que hoy dice una cosa y mañana otra, sin que nadie en el local tenga que hacer nada.",
     casos: [
       "El menú de temporada",
       "La promo de la semana",
@@ -144,7 +144,7 @@ const base: Omit<Feature, "bajada">[] = [
     ],
     pasos: [
       {
-        titulo: "Creás el QR y lo descargás",
+        titulo: "Creás el QR dinámico y lo descargás",
         texto:
           "Le ponés nombre y lo bajás en el formato que necesites: PNG para las redes, EPS o PDF en CMYK para la imprenta. Después va donde quieras: un flyer, un packaging, la vidriera.",
       },
@@ -351,7 +351,7 @@ const base: Omit<Feature, "bajada">[] = [
     corto: "Cómo interactúan con cada producto",
     seoDescription:
       "Escaneos totales y únicos, mapa de calor por hora, ranking de ciudades y export a CSV. Mirá qué funciona en tu local y qué conviene cambiar.",
-    seoTitle: "Métricas de QR: qué medís en cada escaneo",
+    seoTitle: "Métricas de QR dinámicos: qué medís en cada escaneo",
     faqs: [
       {
         pregunta: "¿Qué mide FlashTag en cada escaneo?",
@@ -371,7 +371,7 @@ const base: Omit<Feature, "bajada">[] = [
       {
         pregunta: "¿Desde qué plan puedo ver las métricas?",
         respuesta:
-          "Desde el plan Free, que es gratis: ves los escaneos y los clics de tus QR. Los planes pagos suman las métricas avanzadas de Google Business y la exportación a CSV.",
+          "Desde el plan Free, que es gratis: ves los escaneos y los clics de tus QR dinámicos. Los planes pagos suman las métricas avanzadas de Google Business y la exportación a CSV.",
       },
     ],
     titular: "Métricas de cómo tus clientes interactúan con tu negocio",
@@ -517,11 +517,11 @@ const base: Omit<Feature, "bajada">[] = [
     corto: "Tus escaneos, en Google Analytics y Meta Ads",
     seoDescription:
       "Pegás tu ID de Google Analytics o de Meta Pixel y cada escaneo llega a tus campañas. Armá remarketing con quien pasó por tu local.",
-    seoTitle: "Píxel de Meta y Google Analytics para tus QR",
-    titular: "Conectá tus QR con Google Analytics y Meta",
+    seoTitle: "Píxel de Meta y Google Analytics para tus QR dinámicos",
+    titular: "Conectá tus QR dinámicos con Google Analytics y Meta",
     destacado: "Google Analytics y Meta",
     entrada:
-      "Pegás en la app el ID de tu Google Analytics 4 o de tu Meta Pixel, y cada escaneo de tus QR, cada visita a tu Link Page y cada giro de la ruleta llega a las herramientas que ya usás. Si trabajás con Google Tag Manager, lo sumás en cada Link Page.",
+      "Pegás en la app el ID de tu Google Analytics 4 o de tu Meta Pixel, y cada escaneo de tus QR dinámicos, cada visita a tu Link Page y cada giro de la ruleta llega a las herramientas que ya usás. Si trabajás con Google Tag Manager, lo sumás en cada Link Page.",
     ampliacion:
       "Sirve para armar públicos de remarketing con la gente que pasó por tu local, medir qué escaneo terminó en una venta y comparar el cartel con tus anuncios en el mismo panel.",
     analogia:

@@ -51,9 +51,9 @@ import { faqSchema, pageMeta, softwareSchema, SOFTWARE_ID, webPageSchema } from 
 import { cn } from "@/lib/cn";
 
 export const metadata = pageMeta({
-  title: "Carteles QR y NFC con reseñas IA para tu local — FlashTag",
+  title: "Carteles QR dinámicos y NFC con reseñas IA para tu local — FlashTag",
   description:
-    "Carteles con QR y NFC conectados a una app: reseñas de Google respondidas con IA, contactos, club de fidelidad en la Wallet y métricas. Probala gratis.",
+    "Carteles con QR dinámicos y NFC conectados a una app: reseñas de Google respondidas con IA, contactos, club de fidelidad en la Wallet y métricas. Probala gratis.",
   path: "/",
 });
 

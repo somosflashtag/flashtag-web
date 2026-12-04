@@ -29,7 +29,7 @@ const canales: { titulo: string; texto: string; accion: string; href: string; to
   },
   {
     titulo: "Soporte",
-    texto: "Ya sos cliente y necesitás una mano con tu cuenta, un QR o un pedido.",
+    texto: "Ya sos cliente y necesitás una mano con tu cuenta, un código QR dinámico o un pedido.",
     accion: site.contacto.soporte,
     href: `mailto:${site.contacto.soporte}`,
     tono: "paso-teal",
