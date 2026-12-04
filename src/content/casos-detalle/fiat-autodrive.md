@@ -10,7 +10,7 @@ Fiat AutoDrive tenía clientes satisfechos, pero ese nivel de satisfacción no s
 
 ## La solución
 
-Fiat AutoDrive implementó carteles personalizados de FlashTag diseñados con la identidad visual de la marca, ubicados estratégicamente en el local. El cliente puede escanear el QR con la cámara de su celular o simplemente apoyarlo sobre el cartel — en ambos casos accede directamente al perfil de Google en un solo gesto, sin pasos intermedios ni búsquedas.
+Fiat AutoDrive implementó carteles personalizados de FlashTag diseñados con la identidad visual de la marca, ubicados estratégicamente en el local. El cliente puede escanear el QR dinámico con la cámara de su celular o simplemente apoyarlo sobre el cartel — en ambos casos accede directamente al perfil de Google en un solo gesto, sin pasos intermedios ni búsquedas.
 
 El cartel está presente en el momento en que la relación con el cliente ya fue construida, cuando la satisfacción es alta y la disposición a compartir la experiencia es natural.
 

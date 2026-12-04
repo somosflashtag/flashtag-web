@@ -10,7 +10,7 @@ En los doce meses anteriores, Dilect había recibido 34 reseñas: unas dos o tre
 
 ## La solución
 
-El 26 de septiembre de 2026, Dilect puso tres carteles FlashTag en el local. El cliente escanea el QR o apoya el celular, y llega directo a dejar su reseña en Google, con la experiencia todavía fresca.
+El 26 de septiembre de 2026, Dilect puso tres carteles FlashTag en el local. El cliente escanea el QR dinámico o apoya el celular, y llega directo a dejar su reseña en Google, con la experiencia todavía fresca.
 
 ## Resultados
 

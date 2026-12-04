@@ -16,13 +16,13 @@ Si lo único que necesitás es una página de links para tu bio de Instagram, **
 
 Esta es la diferencia de fondo. Linktree vive en internet: se llega por un link.
 
-Una [Link Page de FlashTag](/producto/link-pages) está atada a un objeto que está en tu local. Un cartel en la mesa, un sticker en la vidriera, una tarjeta en el mostrador. El cliente que ya está en tu negocio llega sin escribir nada: escanea el QR o apoya el teléfono.
+Una [Link Page de FlashTag](/producto/link-pages) está atada a un objeto que está en tu local. Un cartel en la mesa, un sticker en la vidriera, una tarjeta en el mostrador. El cliente que ya está en tu negocio llega sin escribir nada: escanea el QR dinámico o apoya el teléfono.
 
 Para un creador de contenido eso no sirve de nada. Para un local, es la mitad del valor.
 
 ### Poder cambiar el destino sin reimprimir
 
-Como el QR impreso apunta a una URL de redirección que vos controlás, podés cambiar lo que hay detrás cuando quieras. El cartel pegado en la pared sigue siendo el mismo.
+Como el QR dinámico impreso apunta a una URL de redirección que vos controlás, podés cambiar lo que hay detrás cuando quieras. El cartel pegado en la pared sigue siendo el mismo.
 
 En la práctica: el mismo cartel de vidriera apunta al 2×1 el lunes y a la liquidación el viernes.
 

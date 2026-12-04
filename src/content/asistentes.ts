@@ -21,7 +21,7 @@ const listaRubros = enumerar(paginasRubro.map((r) => r.nav.toLowerCase()));
 
 const leerSitio = `Leé su sitio y su resumen para asistentes (${site.domain}/llms.txt).`;
 const appYFisico =
-  "la app (QR dinámicos, Link Page, reseñas de Google respondidas con IA, ruleta de premios, programa de fidelidad, métricas) con los productos físicos (carteles y stickers con QR y NFC para el mostrador)";
+  "la app (QR dinámicos, Link Page, reseñas de Google respondidas con IA, ruleta de premios, programa de fidelidad, métricas) con los productos físicos (carteles y stickers con QR dinámico y NFC para el mostrador)";
 const sinFisico =
   "se puede empezar solo con la app, gratis y sin comprar ningún producto físico, y sumar el cartel cuando quiera";
 const planesCrecen = `los planes (${listaPlanes}) van subiendo a medida que el negocio crece`;

@@ -175,7 +175,7 @@ export const casos: Caso[] = [
       titular:
         "98.500 reseñas en Google: la librería más bella del mundo también lidera en reputación online",
       bajada:
-        "Yenny–El Ateneo implementó carteles personalizados de FlashTag para que cada visitante pueda escanear el QR o apoyar el celular y dejar su reseña en Google al instante.",
+        "Yenny–El Ateneo implementó carteles personalizados de FlashTag para que cada visitante pueda escanear el QR dinámico o apoyar el celular y dejar su reseña en Google al instante.",
       datos: ["Av. Santa Fe 1860, Recoleta", "Retail cultural", "52 sucursales"],
       cifras: [
         { valor: "98.500", label: "Reseñas en Google" },
@@ -245,14 +245,14 @@ export const casos: Caso[] = [
         "La cadena de librerías puso carteles de FlashTag en sus sucursales de todo el país. Cada uno lleva al perfil de Google de su local, y funciona sin que el equipo tenga que pedir nada.",
       datos: ["Todo el país", "Librerías", "Grupo El Ateneo"],
       cifras: [
-        { valor: "+5.000", label: "Escaneos de QR desde octubre de 2025" },
+        { valor: "+5.000", label: "Escaneos de QR dinámicos desde octubre de 2025" },
         { valor: "62", label: "Locales de la red con cartel" },
         { valor: "+1.000", label: "Reseñas en el local de Paraná" },
         { valor: "4,4", label: "Puntuación promedio" },
       ],
     },
     medicion:
-      "Los escaneos son los que registró el panel de FlashTag en los QR de la red Yenny–El Ateneo. Los toques NFC van directo a Google y no pasan por FlashTag, así que las activaciones reales son más. Las reseñas y la puntuación son las del perfil público de Google.",
+      "Los escaneos son los que registró el panel de FlashTag en los QR dinámicos de la red Yenny–El Ateneo. Los toques NFC van directo a Google y no pasan por FlashTag, así que las activaciones reales son más. Las reseñas y la puntuación son las del perfil público de Google.",
   },
   {
     slug: "dilect",

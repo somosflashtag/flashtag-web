@@ -8,7 +8,7 @@ Lo interesante no es el número. Es que ninguna de las decisiones que lo hiciero
 
 La primera decisión fue no aceptar un cartel genérico. Los de Betular están diseñados con la paleta, la tipografía y la estética de la marca.
 
-**Por qué importa:** un cartel que desentona con el local se termina guardando en un cajón. Nadie quiere romper la ambientación que cuidó durante meses por un rectángulo de plástico con un QR.
+**Por qué importa:** un cartel que desentona con el local se termina guardando en un cajón. Nadie quiere romper la ambientación que cuidó durante meses por un rectángulo de plástico con un QR dinámico.
 
 **Qué copiar:** antes de comprar, preguntá si se puede personalizar. Si el cartel no puede convivir con tu local, no lo vas a dejar puesto — y un cartel guardado no genera nada.
 
@@ -38,7 +38,7 @@ Esta es la que sostiene todo. El cartel trabaja solo: no hace falta que el mozo 
 
 ## El detalle técnico que reduce la fricción
 
-Los carteles tienen QR **y** chip NFC. El cliente puede escanear con la cámara o simplemente apoyar el teléfono sobre el cartel.
+Los carteles tienen QR dinámico **y** chip NFC. El cliente puede escanear con la cámara o simplemente apoyar el teléfono sobre el cartel.
 
 Puede sonar menor, pero elimina un paso completo: no hace falta abrir la app de cámara, encuadrar y esperar a que enfoque. Se apoya el teléfono y aparece la ficha.
 

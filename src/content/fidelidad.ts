@@ -252,7 +252,7 @@ export const herramientas: Herramienta[] = [
     nombre: "Referidos",
     titular: "Que tus clientes traigan clientes",
     bullets: [
-      "Cada cliente comparte su link o QR personal y gana puntos",
+      "Cada cliente comparte su link o QR dinámico personal y gana puntos",
       "El bonus se acredita automáticamente al que refiere y al nuevo",
       "Podés darlo recién cuando el nuevo hace su primera compra",
     ],

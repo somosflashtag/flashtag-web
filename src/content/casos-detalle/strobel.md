@@ -10,7 +10,7 @@ Pasa seguido en el rubro: el cliente que se va contento no deja reseña, y el qu
 
 ## La solución
 
-El 25 de septiembre de 2026, Strobel puso un cartel FlashTag en cada local. El cliente escanea el QR o apoya el celular, y llega directo a dejar su reseña en Google.
+El 25 de septiembre de 2026, Strobel puso un cartel FlashTag en cada local. El cliente escanea el QR dinámico o apoya el celular, y llega directo a dejar su reseña en Google.
 
 No usa ningún filtro: cada reseña va directo a Google, sea buena o mala.
 

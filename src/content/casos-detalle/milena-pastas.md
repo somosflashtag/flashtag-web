@@ -8,7 +8,7 @@ Un comercio de compra rápida tiene un problema con las reseñas: el cliente ent
 
 ## La solución
 
-En septiembre de 2025, Milena puso un cartel FlashTag en cada uno de sus tres locales. El cliente escanea el QR o apoya el celular mientras espera, y llega directo a la pantalla para dejar su reseña en Google.
+En septiembre de 2025, Milena puso un cartel FlashTag en cada uno de sus tres locales. El cliente escanea el QR dinámico o apoya el celular mientras espera, y llega directo a la pantalla para dejar su reseña en Google.
 
 ## Resultados
 

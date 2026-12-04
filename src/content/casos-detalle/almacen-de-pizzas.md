@@ -12,7 +12,7 @@ Pedirla en el momento de pagar incomoda y depende de que el mozo se acuerde en c
 
 En enero de 2025 arrancó un piloto en Unicenter, con carteles de FlashTag con la estética de la marca. A partir de ahí la cadena fue un paso más allá: **una tarjeta FlashTag para cada mozo**.
 
-La tarjeta viaja con el mozo hasta la mesa. El comensal escanea el QR o apoya el celular, y llega directo a dejar su reseña en Google, en el momento en que la experiencia está más fresca. Desde abril de 2025 se fueron sumando sucursales, y hoy hay tarjetas en **15 locales**.
+La tarjeta viaja con el mozo hasta la mesa. El comensal escanea el QR dinámico o apoya el celular, y llega directo a dejar su reseña en Google, en el momento en que la experiencia está más fresca. Desde abril de 2025 se fueron sumando sucursales, y hoy hay tarjetas en **15 locales**.
 
 ## Resultados
 

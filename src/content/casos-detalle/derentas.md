@@ -12,7 +12,7 @@ El desafío era que la enorme satisfacción de los clientes activos, que hablan 
 
 ## La solución
 
-deRentas implementó carteles personalizados de FlashTag diseñados con la identidad visual de la marca, ubicados estratégicamente en sus instalaciones. El cliente puede escanear el QR con la cámara o simplemente apoyar el celular sobre el cartel, y en un solo gesto accede directamente al perfil de Google.
+deRentas implementó carteles personalizados de FlashTag diseñados con la identidad visual de la marca, ubicados estratégicamente en sus instalaciones. El cliente puede escanear el QR dinámico con la cámara o simplemente apoyar el celular sobre el cartel, y en un solo gesto accede directamente al perfil de Google.
 
 El momento de activación coincide con las instancias de mayor satisfacción del proceso: al retirar el vehículo, al cerrar un acuerdo o al completar una gestión con el equipo.
 

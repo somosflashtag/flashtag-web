@@ -114,11 +114,11 @@ export const eventosIntro = {
 export const eventos = [
   {
     nombre: "Visita a la Link Page",
-    texto: "Cada vez que alguien abre tu Link Page desde un QR, un cartel o tu bio de Instagram.",
+    texto: "Cada vez que alguien abre tu Link Page desde un QR dinámico, un cartel o tu bio de Instagram.",
   },
   {
     nombre: "Escaneo de un QR dinámico",
-    texto: "Cada escaneo de tus QR dinámicos, con el nombre del QR para saber cuál fue.",
+    texto: "Cada escaneo de tus QR dinámicos, con el nombre del QR dinámico para saber cuál fue.",
   },
   {
     nombre: "Clic en un botón",

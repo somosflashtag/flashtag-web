@@ -12,7 +12,7 @@ El desafío era crear un punto de contacto que convirtiera el momento de mayor e
 
 ## La solución
 
-El Ateneo implementó carteles personalizados de FlashTag integrados a la identidad visual de los locales. El visitante puede escanear el QR con la cámara de su celular o simplemente apoyarlo sobre el cartel — en ambos casos accede de forma directa al perfil de Google en un solo gesto, sin pasos intermedios ni búsquedas.
+El Ateneo implementó carteles personalizados de FlashTag integrados a la identidad visual de los locales. El visitante puede escanear el QR dinámico con la cámara de su celular o simplemente apoyarlo sobre el cartel — en ambos casos accede de forma directa al perfil de Google en un solo gesto, sin pasos intermedios ni búsquedas.
 
 Los carteles fueron ubicados en los puntos de mayor permanencia del local, donde el visitante ya está disfrutando la experiencia y tiene mayor disposición a compartirla.
 
@@ -20,4 +20,4 @@ Los carteles fueron ubicados en los puntos de mayor permanencia del local, donde
 
 Hoy El Ateneo Grand Splendid, la sede más emblemática de la cadena, acumula más de 98.500 reseñas en Google con una puntuación de 4,8 sobre 5 — uno de los perfiles más robustos del retail cultural en toda América Latina.
 
-El Grand Splendid es parte de una red más grande: entre Yenny y El Ateneo, hay carteles de FlashTag en **62 locales** de todo el país, que suman más de 5.000 escaneos de QR desde octubre de 2025, sin contar los toques NFC. Un cartel que respeta la majestuosidad del espacio y, al mismo tiempo, trabaja en silencio para sostener una de las reputaciones online más sólidas del rubro.
+El Grand Splendid es parte de una red más grande: entre Yenny y El Ateneo, hay carteles de FlashTag en **62 locales** de todo el país, que suman más de 5.000 escaneos de QR dinámicos desde octubre de 2025, sin contar los toques NFC. Un cartel que respeta la majestuosidad del espacio y, al mismo tiempo, trabaja en silencio para sostener una de las reputaciones online más sólidas del rubro.

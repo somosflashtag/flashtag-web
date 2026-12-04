@@ -8,7 +8,7 @@ En una panadería la compra dura un par de minutos. El cliente contento vuelve m
 
 ## La solución
 
-En noviembre de 2025, PADRE sumó **12 piezas de FlashTag**, entre carteles y tarjetas. El cliente escanea el QR o apoya el celular, y llega directo a dejar su reseña en Google.
+En noviembre de 2025, PADRE sumó **12 piezas de FlashTag**, entre carteles y tarjetas. El cliente escanea el QR dinámico o apoya el celular, y llega directo a dejar su reseña en Google.
 
 ## Resultados
 

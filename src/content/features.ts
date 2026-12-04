@@ -110,12 +110,12 @@ const base: Omit<Feature, "bajada">[] = [
           "Un QR común lleva el destino codificado en el dibujo: si querés cambiarlo, tenés que generar otro e imprimir de nuevo. En un QR dinámico el dibujo impreso no cambia y el destino lo editás desde la app.",
       },
       {
-        pregunta: "¿Puedo cambiar a dónde apunta el QR después de imprimirlo?",
+        pregunta: "¿Puedo cambiar a dónde apunta el QR dinámico después de imprimirlo?",
         respuesta:
-          "Sí. Cambiás el destino cuando quieras desde el celular, al instante: una promo, el menú de temporada, un formulario de turnos. El QR impreso sigue siendo el mismo.",
+          "Sí. Cambiás el destino cuando quieras desde el celular, al instante: una promo, el menú de temporada, un formulario de turnos. El QR dinámico impreso sigue siendo el mismo.",
       },
       {
-        pregunta: "¿En qué formatos puedo descargar el QR?",
+        pregunta: "¿En qué formatos puedo descargar el QR dinámico?",
         respuesta:
           "En PNG para las redes y en EPS o PDF en CMYK para la imprenta, así se lo pasás directo a tu diseñador.",
       },
@@ -170,17 +170,17 @@ const base: Omit<Feature, "bajada">[] = [
     corto: "Tu menú en el celular de cada mesa",
     seoTitle: "Carta digital y menú QR para tu restaurante",
     seoDescription:
-      "Tu menú en un QR: el cliente escanea en la mesa y ve tu carta en el celular. Cambiás platos y precios desde la app, sin reimprimir. Desde el plan Starter.",
+      "Tu menú en un QR dinámico: el cliente escanea en la mesa y ve tu carta en el celular. Cambiás platos y precios desde la app, sin reimprimir. Desde el plan Starter.",
     faqs: [
       {
-        pregunta: "¿Qué es una carta digital con QR?",
+        pregunta: "¿Qué es una carta digital con QR dinámico?",
         respuesta:
-          "Es tu menú en el celular del cliente: escanea el QR de la mesa y ve tu carta al instante, sin descargar ninguna app.",
+          "Es tu menú en el celular del cliente: escanea el QR dinámico de la mesa y ve tu carta al instante, sin descargar ninguna app.",
       },
       {
         pregunta: "¿Puedo cambiar platos y precios sin reimprimir?",
         respuesta:
-          "Sí. Los cambiás desde la app y el cambio se ve en todas las mesas. El QR impreso sigue siendo el mismo.",
+          "Sí. Los cambiás desde la app y el cambio se ve en todas las mesas. El QR dinámico impreso sigue siendo el mismo.",
       },
       {
         pregunta: "¿Sirve solo para restaurantes?",
@@ -195,9 +195,9 @@ const base: Omit<Feature, "bajada">[] = [
     titular: "Tu carta, en el celular de cada mesa",
     destacado: "de cada mesa",
     entrada:
-      "Tu cliente escanea el QR de la mesa y ve tu carta al instante, sin descargar nada. Vos cambiás platos y precios desde la app, y el cambio se ve en todas las mesas.",
+      "Tu cliente escanea el QR dinámico de la mesa y ve tu carta al instante, sin descargar nada. Vos cambiás platos y precios desde la app, y el cambio se ve en todas las mesas.",
     ampliacion:
-      "Como el QR no cambia, no reimprimís nada cuando sube un precio o sale el plato del día. Y como es un QR de FlashTag, cada escaneo queda medido en tus métricas.",
+      "Como el QR dinámico no cambia, no reimprimís nada cuando sube un precio o sale el plato del día. Y como es un QR dinámico de FlashTag, cada escaneo queda medido en tus métricas.",
     analogia: "Es la carta de siempre, pero no la volvés a imprimir nunca más.",
     casos: [
       "Subir precios sin reimprimir la carta",
@@ -211,7 +211,7 @@ const base: Omit<Feature, "bajada">[] = [
         texto: "Tus platos y tus precios, desde la app. Sin diseñador ni imprenta.",
       },
       {
-        titulo: "La conectás al QR de la mesa",
+        titulo: "La conectás al QR dinámico de la mesa",
         texto: "Un cartel o un sticker de FlashTag en cada mesa, o un QR dinámico donde lo necesites.",
       },
       {
@@ -269,7 +269,7 @@ const base: Omit<Feature, "bajada">[] = [
         texto: "Logo, colores y los botones que quieras. Sin diseñador ni código.",
       },
       {
-        titulo: "La conectás al QR",
+        titulo: "La conectás al QR dinámico",
         texto: "Un cartel, una vidriera o tu bio de Instagram: todos llevan al mismo lugar.",
       },
       {
@@ -415,7 +415,7 @@ const base: Omit<Feature, "bajada">[] = [
       {
         pregunta: "¿Mis clientes tienen que descargar una app?",
         respuesta:
-          "No. Escanean el QR o apoyan el teléfono y guardan la tarjeta en Apple Wallet o Google Wallet.",
+          "No. Escanean el QR dinámico o apoyan el teléfono y guardan la tarjeta en Apple Wallet o Google Wallet.",
       },
       {
         pregunta: "¿Qué tipos de programa puedo armar?",
@@ -473,7 +473,7 @@ const base: Omit<Feature, "bajada">[] = [
     slug: "ruleta",
     nombre: "Ruleta de premios",
     corto: "Una experiencia gamificada con tu marca",
-    seoTitle: "Ruleta de premios con QR para tu local",
+    seoTitle: "Ruleta de premios con QR dinámico para tu local",
     seoDescription:
       "El cliente escanea, gira y se lleva un premio. Vos elegís premios, colores y porcentaje de suerte. Gratis con la compra de tu producto FlashTag.",
     titular: "Divertí a tus clientes y dales algo a cambio",
@@ -494,7 +494,7 @@ const base: Omit<Feature, "bajada">[] = [
         texto: "Premios, colores y porcentaje de suerte de cada casillero. Con tope diario si querés.",
       },
       {
-        titulo: "Lo linkeás al QR",
+        titulo: "Lo linkeás al QR dinámico",
         texto: "Desde un QR dinámico, tu Link Page o el cartel del mostrador.",
       },
       {
@@ -642,16 +642,16 @@ const base: Omit<Feature, "bajada">[] = [
   {
     slug: "flashcard",
     nombre: "FlashCard",
-    corto: "Tu tarjeta de presentación, en un QR",
-    seoTitle: "FlashCard: tarjeta de presentación digital con QR",
+    corto: "Tu tarjeta de presentación, en un QR dinámico",
+    seoTitle: "FlashCard: tarjeta de presentación digital con QR dinámico",
     seoDescription:
-      "Tu tarjeta de presentación digital: foto, cargo, WhatsApp y redes en un QR. El que la abre guarda tu contacto en un toque. Una gratis por cuenta.",
-    titular: "Tu tarjeta de presentación, siempre al día y en un QR",
-    destacado: "en un QR",
+      "Tu tarjeta de presentación digital: foto, cargo, WhatsApp y redes en un QR dinámico. El que la abre guarda tu contacto en un toque. Una gratis por cuenta.",
+    titular: "Tu tarjeta de presentación, siempre al día y en un QR dinámico",
+    destacado: "en un QR dinámico",
     entrada:
-      "Cargás tus datos una vez (foto, nombre, cargo, teléfono, WhatsApp, mail, redes y web), elegís una plantilla y un color, y compartís tu tarjeta con un QR o un link. El que la abre guarda tu contacto en un toque.",
+      "Cargás tus datos una vez (foto, nombre, cargo, teléfono, WhatsApp, mail, redes y web), elegís una plantilla y un color, y compartís tu tarjeta con un QR dinámico o un link. El que la abre guarda tu contacto en un toque.",
     ampliacion:
-      "Si cambiás de teléfono o de cargo, la editás desde la app y el mismo QR muestra los datos nuevos: no hay que reimprimir nada. También la podés llevar en la Wallet del celular. Cada cuenta tiene una FlashCard gratis; desde el plan Starter podés sumar más, una por vendedor.",
+      "Si cambiás de teléfono o de cargo, la editás desde la app y el mismo QR dinámico muestra los datos nuevos: no hay que reimprimir nada. También la podés llevar en la Wallet del celular. Cada cuenta tiene una FlashCard gratis; desde el plan Starter podés sumar más, una por vendedor.",
     analogia: "Es la tarjeta personal de siempre, pero que no se termina, no se pierde y se actualiza sola.",
     casos: [
       "Que cada vendedor tenga su tarjeta, con su WhatsApp",
@@ -670,7 +670,7 @@ const base: Omit<Feature, "bajada">[] = [
       },
       {
         titulo: "La compartís",
-        texto: "Por QR o por link. Quien la abre te llama, te escribe o guarda tu contacto en un toque.",
+        texto: "Por QR dinámico o por link. Quien la abre te llama, te escribe o guarda tu contacto en un toque.",
       },
     ],
     mock: "flashcard",

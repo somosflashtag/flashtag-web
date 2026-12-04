@@ -10,7 +10,7 @@ Para alguien que busca dónde comer en San Francisco, un local con pocas reseña
 
 ## La solución
 
-El 2 de octubre de 2026, Treu sumó carteles y tarjetas FlashTag. El cliente escanea el QR o apoya el celular, y llega directo a la pantalla para dejar su reseña en Google. Sin buscar el local, sin pasos de más.
+El 2 de octubre de 2026, Treu sumó carteles y tarjetas FlashTag. El cliente escanea el QR dinámico o apoya el celular, y llega directo a la pantalla para dejar su reseña en Google. Sin buscar el local, sin pasos de más.
 
 ## Resultados
 

@@ -34,7 +34,7 @@ export const pasos: Paso[] = [
     glifo: "cartel",
     tono: "coral",
     titulo: "Lo recibís en tu local",
-    texto: "Llega con el QR y el chip NFC listos. Envíos a todo el país.",
+    texto: "Llega con el QR dinámico y el chip NFC listos. Envíos a todo el país.",
   },
   {
     glifo: "qr",
@@ -87,7 +87,7 @@ export const recorrido = {
 export const formatosIntro = {
   titular: "Elegí el formato",
   destacado: "que va con tu local",
-  bajada: "Cada pieza trae QR y chip NFC: se escanea con la cámara o se apoya el teléfono.",
+  bajada: "Cada pieza trae QR dinámico y chip NFC: se escanea con la cámara o se apoya el teléfono.",
 };
 
 export const cierreComo = {

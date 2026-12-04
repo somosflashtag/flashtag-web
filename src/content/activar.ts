@@ -28,7 +28,7 @@ export const activar = {
     /** Lo que dice el navegador si el código no pasa el `pattern`. */
     formato: "De 4 a 20 letras y números, tal cual figura en tu producto",
   },
-  ayuda: "¿No encontrás el ID/código? Está impreso en tu producto, junto al QR.",
+  ayuda: "¿No encontrás el ID/código? Está impreso en tu producto, junto al QR dinámico.",
 };
 
 /**
@@ -38,10 +38,10 @@ export const activar = {
  */
 export const cartelCodigo = {
   src: "/carteles/google.webp",
-  alt: "Cartel de Google de FlashTag: el ID/código está impreso debajo del QR",
+  alt: "Cartel de Google de FlashTag: el ID/código está impreso debajo del QR dinámico",
   codigo: { x: 73.7, y: 83.9 },
   chip: "Tu ID/código está acá",
-  detalle: "En los carteles, abajo del QR",
+  detalle: "En los carteles, abajo del QR dinámico",
 };
 
 /** Los pasos de la activación, en el orden en que pasan. */
@@ -53,7 +53,7 @@ export const pasosActivar = {
     {
       glifo: "cartel",
       titulo: "Buscá el ID/código",
-      texto: "Está impreso en tu producto, junto al QR. También figura en el packaging o en el reverso del cartel.",
+      texto: "Está impreso en tu producto, junto al QR dinámico. También figura en el packaging o en el reverso del cartel.",
     },
     {
       glifo: "persona",
@@ -86,7 +86,7 @@ export const dudasActivar = {
     {
       pregunta: "¿Dónde encuentro el ID/código?",
       respuesta:
-        "Está impreso en tu producto, junto al QR: en los carteles y los stickers lo ves abajo; en las tarjetas, arriba. También figura en el packaging o en el reverso del cartel.",
+        "Está impreso en tu producto, junto al QR dinámico: en los carteles y los stickers lo ves abajo; en las tarjetas, arriba. También figura en el packaging o en el reverso del cartel.",
     },
     {
       pregunta: "¿Activarlo tiene algún costo?",
@@ -127,13 +127,13 @@ export const queEs = {
       glifo: "qr",
       tono: "brand",
       titulo: "QR dinámico impreso",
-      texto: "El QR físico que viene en tu producto nunca cambia, aunque modifiques el destino desde la app.",
+      texto: "El QR dinámico físico que viene en tu producto nunca cambia, aunque modifiques el destino desde la app.",
     },
     {
       glifo: "repetir",
       tono: "coral",
       titulo: "Contenido editable",
-      texto: "Cambiá el link, la página o la info detrás del QR cuando quieras, desde la app.",
+      texto: "Cambiá el link, la página o la info detrás del QR dinámico cuando quieras, desde la app.",
     },
     {
       glifo: "barras",
@@ -150,6 +150,6 @@ export const cierreActivar = {
   titular: "¿Todavía no tenés",
   destacado: "tu FlashTag?",
   bajada:
-    "Elegí el cartel, tarjeta o sticker que mejor se adapta a tu local. Llega con el QR y el chip NFC listos, y lo activás acá con su código.",
+    "Elegí el cartel, tarjeta o sticker que mejor se adapta a tu local. Llega con el QR dinámico y el chip NFC listos, y lo activás acá con su código.",
   planes: { label: "Ver planes", href: "/precios" },
 };
