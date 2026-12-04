@@ -49,6 +49,8 @@ export type Articulo = {
   portada?: { src: string; alt: string; ilustrativa: boolean };
   /** Palabras del cuerpo, para el schema. */
   palabras?: number;
+  /** Quién firma (slug de blog-autores.ts). Sin esto: "el equipo de FlashTag". */
+  autor?: string;
   /** La escribió el agente semanal (y la validó `npm run blog:validar`). */
   generado?: boolean;
 };

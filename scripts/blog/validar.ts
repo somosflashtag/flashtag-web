@@ -10,6 +10,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { articulos, rubrosConNotas, type Articulo } from "@/content/blog";
+import { autorPorSlug } from "@/content/blog-autores";
 import { casosConDetalle } from "@/content/casos";
 import { features } from "@/content/features";
 import { formatos, productos } from "@/content/productos";
@@ -102,6 +103,7 @@ export function validarNota(a: Articulo, md: string, slugsBlog: string[]): Resul
   if (!Object.values(CATEGORIA).includes(a.categoria)) errores.push(`categoría "${a.categoria}" no es una de las del blog`);
   if (!a.rubros?.length || a.rubros.some((r) => !paginasRubro.some((p) => p.slug === r))) errores.push("rubros vacío o con un rubro que no existe");
   if (!a.features?.length || a.features.some((f) => !features.some((x) => x.slug === f))) errores.push("features vacío o con una función que no existe");
+  if (a.autor && !autorPorSlug(a.autor)) errores.push(`autor "${a.autor}" no está en blog-autores.ts`);
   if (articulos.some((x) => x.slug === a.slug && x !== a) ) errores.push(`el slug "${a.slug}" ya existe`);
 
   /* ── Estructura (SEO + AEO) ── */

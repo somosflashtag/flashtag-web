@@ -118,6 +118,7 @@ jobs:
           SLUG: ${{ steps.nota.outputs.slug }}
           TITULO: ${{ steps.nota.outputs.titulo }}
           RUBRO: ${{ steps.nota.outputs.rubro }}
+          AUTOR: ${{ steps.nota.outputs.autor }}
           FEATURE: ${{ steps.nota.outputs.feature }}
           TIPO: ${{ steps.nota.outputs.tipo }}
           RAZON: ${{ steps.nota.outputs.razon }}
@@ -138,6 +139,7 @@ jobs:
 
           **$TITULO** → /blog/$SLUG
 
+          - **Firma: $AUTOR** (slug en blog-autores.ts). Quien firma tiene que leerla antes de mergear: la firma dice que la revisó.
           - Rubro: \`$RUBRO\` · Función: \`$FEATURE\` · Formato: \`$TIPO\`
           - Por qué este tema: $RAZON
           - Pasó \`npm run blog:validar\` (estructura, FAQ, hiperlinks, imágenes, contenido prohibido) y \`npm run build\`.

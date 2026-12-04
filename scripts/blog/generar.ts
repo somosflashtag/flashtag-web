@@ -17,6 +17,7 @@
  */
 import fs from "node:fs";
 import path from "node:path";
+import { autores } from "@/content/blog-autores";
 import { articulos, type Articulo, type TipoNota } from "@/content/blog";
 import { fotos } from "@/content/fotos";
 import { capturas } from "@/content/capturas";
@@ -121,6 +122,7 @@ function armarEntrada(tema: Tema, e: Entrega, cuerpo: string, catalogoUrls: Set<
     ayuda: urls.map((u) => ({ titulo: tituloDe(u), url: u })),
     portada: portadaDe(tema, cuerpo),
     palabras: contarPalabras(cuerpo),
+    autor: autores[articulos.filter((x) => x.generado).length % autores.length].slug,
     generado: true,
   };
 }
@@ -189,7 +191,7 @@ async function main() {
 
   /* Para el workflow: nombre de la rama y texto del PR. */
   if (process.env.GITHUB_OUTPUT) {
-    fs.appendFileSync(process.env.GITHUB_OUTPUT, `slug=${entrada.slug}\ntitulo=${entrada.titulo.replace(/\n/g, " ")}\nrubro=${tema.rubro}\nfeature=${tema.feature}\ntipo=${tema.tipo}\nrazon=${tema.razon}\n`);
+    fs.appendFileSync(process.env.GITHUB_OUTPUT, `slug=${entrada.slug}\ntitulo=${entrada.titulo.replace(/\n/g, " ")}\nrubro=${tema.rubro}\nautor=${entrada.autor}\nfeature=${tema.feature}\ntipo=${tema.tipo}\nrazon=${tema.razon}\n`);
   }
 }
 

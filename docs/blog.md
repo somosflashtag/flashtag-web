@@ -25,7 +25,7 @@ Tres notas por semana (lunes, miércoles y viernes), escritas por un agente, val
 
 ## Voz y enlaces
 El prompt (`prompt.ts`) pide voz de alguien del rubro, con postura, ritmo irregular y estructura distinta por nota. El validador rechaza muletillas de IA ("es fundamental", "en el mundo actual"…), anécdotas o experiencias inventadas, más de 3 rayas largas y emojis; avisa si el ritmo es parejo. Enlaces por nota: entre 10 y 22; ≥3 a `/producto`, ≥2 a notas del blog, ≥1 (objetivo 2) a ayuda, ≥1 a `/para`, y la tienda.
-**No hay autores falsos**: las notas firman "equipo de FlashTag". Para ganar autoridad (E-E-A-T) lo que más rinde es una revisión real: que Tomás las lea y firme algunas (se puede sumar un campo `autor` con `site.equipo`).
+**Firmas** (`blog-autores.ts`): las notas nuevas rotan entre Rocío, Tomás, Jeremías y Juanchi (Person en el schema). Una firma dice "lo revisó esta persona": el PR indica quién firma y esa persona lo tiene que leer antes de mergear. Si alguien no quiere firmar, se saca de `autores`. Las notas viejas siguen firmadas por el equipo. Sumar apellido, cargo y LinkedIn de cada uno refuerza E-E-A-T, cuando lo confirmen.
 
 ## Retroalimentación con buscadores
 | Fuente | Qué da | Variables |

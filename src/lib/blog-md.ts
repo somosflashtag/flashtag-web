@@ -1,4 +1,5 @@
 import type { Articulo } from "@/content/blog";
+import { firma } from "@/content/blog-autores";
 import { featurePorSlug } from "@/content/features";
 import { paginasRubro } from "@/content/rubros";
 import { leerMarkdown } from "@/lib/blog-render";
@@ -18,7 +19,7 @@ export function articuloMarkdown(a: Articulo): string {
   const partes = [
     `# ${a.titulo}`,
     "",
-    `Publicado el ${a.fecha}${a.actualizado && a.actualizado !== a.fecha ? ` · Actualizado el ${a.actualizado}` : ""} · ${a.categoria} · Por el equipo de FlashTag`,
+    `Publicado el ${a.fecha}${a.actualizado && a.actualizado !== a.fecha ? ` · Actualizado el ${a.actualizado}` : ""} · ${a.categoria} · Por ${firma(a.autor)}`,
     `URL: ${site.domain}/blog/${a.slug}`,
     "",
     ...(a.resumen ? [`> **Respuesta corta:** ${a.resumen}`, ""] : []),

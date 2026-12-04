@@ -11,6 +11,7 @@ import { Pagina } from "@/components/ui/Pagina";
 import { Seccion } from "@/components/ui/Seccion";
 import { Titulo } from "@/components/ui/Titulo";
 import { articulos, articulosPublicables } from "@/content/blog";
+import { autorPorSlug, firma } from "@/content/blog-autores";
 import { featurePorSlug } from "@/content/features";
 import { paginasRubro } from "@/content/rubros";
 import { contarPalabras, epigrafe, leerMarkdown, renderizarCuerpo } from "@/lib/blog-render";
@@ -83,7 +84,9 @@ export default async function ArticuloPage({
       ...(a.portada ? [`${site.domain}${a.portada.src}`] : []),
     ],
     inLanguage: site.lang,
-    author: { "@id": `${site.domain}/#organization` },
+    author: autorPorSlug(a.autor)
+      ? { "@type": "Person", name: autorPorSlug(a.autor)!.nombre, worksFor: { "@id": `${site.domain}/#organization` } }
+      : { "@id": `${site.domain}/#organization` },
     publisher: { "@id": `${site.domain}/#organization` },
     mainEntityOfPage: `${site.domain}/blog/${a.slug}`,
     isPartOf: { "@id": `${site.domain}/blog#lista` },
@@ -128,7 +131,7 @@ export default async function ArticuloPage({
             {" · "}
             <span className="tnum">{a.minutos} min de lectura</span>
             {" · "}
-            Por el equipo de FlashTag
+            Por {firma(a.autor)}
           </p>
         }
       />
