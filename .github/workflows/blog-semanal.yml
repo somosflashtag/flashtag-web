@@ -1,0 +1,126 @@
+name: Blog · nota semanal
+
+# Cada martes escribe UNA nota del blog con un agente (Claude), la valida, hace
+# el build y abre un PR. Nadie tiene que hacer nada: el PR lleva el preview de
+# Vercel y, si BLOG_AUTOMERGE = true, se mergea solo cuando los checks pasan.
+#
+# Qué decide el tema: scripts/blog/tema.ts (hueco más grande del mapa rubro ×
+# función, o una pantalla que la app tocó hace poco). Qué puede afirmar y a
+# dónde puede enlazar: scripts/blog/contexto.ts. Qué la rechaza:
+# scripts/blog/validar.ts. Cómo funciona todo: docs/blog.md.
+#
+# Secrets (Settings → Secrets → Actions):
+#   ANTHROPIC_API_KEY   obligatorio.
+#   BLOG_BOT_TOKEN      recomendado: un PAT con permisos de contenido y PR. Con el
+#                       GITHUB_TOKEN por defecto el PR no dispara Lighthouse
+#                       (GitHub no encadena workflows con ese token).
+#   APP_REPO_TOKEN      opcional: lee content/ayuda de flashtag-app (trae la fecha
+#                       de "revisada" de cada guía). Sin él se lee la ayuda pública.
+# Variables: BLOG_AUTOMERGE (true/false), BLOG_MODEL (por defecto claude-opus-5-5).
+#
+# "Run workflow" a mano acepta un tema (rubro:funcion:formato) para forzarlo.
+
+on:
+  schedule:
+    # Martes 10:20 ART (13:20 UTC): el lunes sale el borrador de novedades de la app.
+    - cron: '20 13 * * 2'
+  workflow_dispatch:
+    inputs:
+      tema:
+        description: 'Tema forzado, ej. gastronomia:resenas-ia:guia (vacío = lo elige el sistema)'
+        required: false
+        default: ''
+
+concurrency:
+  group: blog-semanal
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  nota:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      TIENE_APP: ${{ secrets.APP_REPO_TOKEN != '' }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.BLOG_BOT_TOKEN || secrets.GITHUB_TOKEN }}
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: La ayuda de la app (opcional)
+        if: env.TIENE_APP == 'true'
+        uses: actions/checkout@v4
+        with:
+          repository: somosflashtag/flashtag-app
+          token: ${{ secrets.APP_REPO_TOKEN }}
+          path: _app
+          sparse-checkout: content/ayuda
+
+      - run: npm ci
+
+      - name: Escribir y validar la nota
+        id: nota
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          BLOG_MODEL: ${{ vars.BLOG_MODEL }}
+          TEMA: ${{ github.event.inputs.tema }}
+        run: |
+          if [ -z "$ANTHROPIC_API_KEY" ]; then
+            echo "::error::Falta el secret ANTHROPIC_API_KEY."
+            exit 1
+          fi
+          if [ -d _app/content/ayuda ]; then export AYUDA_DIR="$PWD/_app/content/ayuda"; fi
+          if [ -n "$TEMA" ]; then npm run -s blog:generar -- --tema "$TEMA"; else npm run -s blog:generar; fi
+
+      - name: Validar todo el blog y compilar
+        run: |
+          npm run -s blog:validar
+          npm run build
+
+      - name: Abrir el PR
+        env:
+          GH_TOKEN: ${{ secrets.BLOG_BOT_TOKEN || secrets.GITHUB_TOKEN }}
+          SLUG: ${{ steps.nota.outputs.slug }}
+          TITULO: ${{ steps.nota.outputs.titulo }}
+          RUBRO: ${{ steps.nota.outputs.rubro }}
+          FEATURE: ${{ steps.nota.outputs.feature }}
+          TIPO: ${{ steps.nota.outputs.tipo }}
+          RAZON: ${{ steps.nota.outputs.razon }}
+          AUTOMERGE: ${{ vars.BLOG_AUTOMERGE }}
+        run: |
+          rama="claude/blog-$(date -u +%Y-%m-%d)-$SLUG"
+          rama="${rama:0:100}"
+          git config user.name "flashtag-blog[bot]"
+          git config user.email "blog@flashtag.tech"
+          git checkout -b "$rama"
+          git add src/content/articulos src/content/blog-auto.json src/content/ayuda-catalogo.json
+          git commit -m "blog: $TITULO
+
+          Nota semanal generada por el agente. Rubro: $RUBRO · función: $FEATURE · formato: $TIPO."
+          git push -u origin "$rama"
+          cat > cuerpo.md <<PR
+          ## Nota semanal del blog
+
+          **$TITULO** → /blog/$SLUG
+
+          - Rubro: \`$RUBRO\` · Función: \`$FEATURE\` · Formato: \`$TIPO\`
+          - Por qué este tema: $RAZON
+          - Pasó \`npm run blog:validar\` (estructura, FAQ, hiperlinks, imágenes, contenido prohibido) y \`npm run build\`.
+
+          ### Qué mirar en el preview
+          1. La respuesta corta de arriba y que los pasos de la app coincidan con la pantalla.
+          2. Que las imágenes y sus epígrafes se vean bien.
+          3. Que los enlaces a ayuda y tienda abran lo que dicen.
+
+          Si algo está mal, cerrá el PR: la semana siguiente el sistema elige otro tema.
+          PR
+          gh pr create --base main --head "$rama" --title "blog: $TITULO" --body-file cuerpo.md
+          if [ "$AUTOMERGE" = "true" ]; then gh pr merge "$rama" --auto --squash; fi

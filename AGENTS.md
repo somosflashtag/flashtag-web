@@ -247,6 +247,17 @@ falla y el PR no se mergea. Lo que lo rompió alguna vez:
 - **GTM al cargar.** Se carga en la primera interacción o a los 8 s
   (`analytics/GoogleTagManager.tsx`).
 
+## Blog automático
+
+Una nota por semana la escribe un agente (`.github/workflows/blog-semanal.yml`,
+`scripts/blog/`, explicado en `docs/blog.md`) y entra por PR como todo lo demás.
+Las notas del agente están en `src/content/blog-auto.json` (`generado: true`) y
+las valida `npm run blog:validar` en cada PR: sin precios, cifras, clientes ni
+funciones cerradas (§3, §4, §6), con enlaces a producto, rubro, ayuda y tienda.
+**Una función nueva en la app no aparece en el blog hasta que está en
+`features.ts`** (§6): el agente solo conoce lo publicado. No editar a mano las
+entradas `generado`; si una nota está mal, se cierra el PR o se tacha.
+
 ## Accesibilidad — piso, no aspiración
 
 - Contraste AA (4.5:1 texto normal, 3:1 texto grande). Verificar al cambiar color.

@@ -6,7 +6,9 @@ import { HeroPagina } from "@/components/ui/HeroPagina";
 import { Pagina } from "@/components/ui/Pagina";
 import { Seccion } from "@/components/ui/Seccion";
 import { Titulo } from "@/components/ui/Titulo";
-import { articulosPublicables } from "@/content/blog";
+import Link from "next/link";
+import { articulosPublicables, rubrosConNotas } from "@/content/blog";
+import { paginasRubro } from "@/content/rubros";
 import { pageMeta } from "@/lib/seo";
 import { cta, site } from "@/lib/site";
 
@@ -16,6 +18,8 @@ export const metadata = pageMeta({
     "Guías y tips de marketing digital para comercios en Argentina: cómo usar QR dinámicos, responder reseñas de Google, medir resultados y fidelizar clientes.",
   path: "/blog",
 });
+/* El feed: los lectores de RSS y varios crawlers de IA lo descubren desde acá. */
+metadata.alternates = { ...metadata.alternates, types: { "application/rss+xml": `${site.domain}/blog/rss.xml` } };
 
 /** Los artículos que muestra la página, como lista: la misma fuente que las tarjetas. */
 const listaArticulos = {
@@ -48,6 +52,18 @@ export default function BlogPage() {
       />
 
       <Seccion>
+        {rubrosConNotas.length > 0 && (
+          <nav aria-label="Guías por rubro" className="mb-8 flex flex-wrap items-center gap-2.5">
+            <span className="text-sm font-semibold text-muted">Por rubro:</span>
+            {paginasRubro
+              .filter((r) => rubrosConNotas.includes(r.slug))
+              .map((r) => (
+                <Link key={r.slug} href={`/blog/rubro/${r.slug}`} className="eyebrow min-h-11 !inline-flex items-center hover:!bg-brand-soft">
+                  {r.nav}
+                </Link>
+              ))}
+          </nav>
+        )}
         {primero ? (
           <>
             <div data-reveal="zoom">
