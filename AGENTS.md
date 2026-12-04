@@ -258,6 +258,22 @@ funciones cerradas (§3, §4, §6), con enlaces a producto, rubro, ayuda y tiend
 `features.ts`** (§6): el agente solo conoce lo publicado. No editar a mano las
 entradas `generado`; si una nota está mal, se cierra el PR o se tacha.
 
+## Atribución de anuncios (04/12/2026)
+
+`components/analytics/AtribucionCookie.tsx` (montado en `layout.tsx`) guarda en la
+cookie `ft_attr` (`.flashtag.tech`, 90 días) los `utm_*`, `gclid/gbraid/wbraid`,
+`fbclid`, `ttclid` y `_fbp/_fbc/_ttp` de quien llega de un anuncio. La app la lee
+en el alta (`/auth/callback`) y la cruza con trials y pagos; contrato y variables
+en `flashtag-app/docs/producto/atribucion-y-conversiones.md`. Reglas:
+
+- **No depende de GTM** (carga tarde a propósito). No moverla ahí.
+- Los nombres de las claves son los de la URL: si se suma un parámetro, se suma
+  también en `flashtag-app/lib/atribucion.ts`.
+- Los anuncios apuntan a cualquier página del sitio (landings por rubro o
+  producto incluidas) con los UTMs; **nunca directo a my.flashtag.tech**.
+- Los CTAs siguen yendo a `site.urls.login`: la cookie viaja sola por ser el
+  mismo dominio padre.
+
 ## Accesibilidad — piso, no aspiración
 
 - Contraste AA (4.5:1 texto normal, 3:1 texto grande). Verificar al cambiar color.

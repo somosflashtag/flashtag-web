@@ -12,7 +12,7 @@ La plataforma que más pesa en la decisión de nuevos clientes que buscan "tiend
 
 ## La solución
 
-Ganga Home implementó carteles personalizados de FlashTag diseñados con la identidad visual de la marca, ubicados estratégicamente en el local. El cliente puede escanear el QR con la cámara o simplemente apoyar el celular sobre el cartel, y en un solo gesto accede directamente al perfil de Google.
+Ganga Home implementó carteles personalizados de FlashTag diseñados con la identidad visual de la marca, ubicados estratégicamente en el local. El cliente puede escanear el QR dinámico con la cámara o simplemente apoyar el celular sobre el cartel, y en un solo gesto accede directamente al perfil de Google.
 
 El momento de activación coincide con la visita al local, cuando la experiencia de compra está en su punto más alto y la disposición a compartirla es natural.
 

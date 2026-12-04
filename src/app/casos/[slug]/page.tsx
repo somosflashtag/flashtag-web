@@ -152,7 +152,7 @@ export default async function CasoPage({
             <div className="foto-b relative aspect-square overflow-hidden shadow-[var(--shadow-device)]">
               <Image
                 src={c.foto?.src ?? "/productos/cartel-google.webp"}
-                alt={c.foto?.alt ?? `Cartel de FlashTag con QR y NFC en ${c.negocio}`}
+                alt={c.foto?.alt ?? `Cartel de FlashTag con QR dinámico y NFC en ${c.negocio}`}
                 fill
                 priority
                 sizes="(min-width: 1024px) 460px, 90vw"

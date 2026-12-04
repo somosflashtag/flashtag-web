@@ -12,10 +12,10 @@ export const formatosIntro = {
   etiqueta: "Para imprenta",
   titular: "El archivo que te pide el diseñador, sin tener que pedirlo",
   bajada:
-    "Bajás el mismo QR en siete formatos. Para el posteo, PNG. Para la gráfica que imprime la vidriera, el vectorial en CMYK. Si trabajás con una agencia o con un diseñador, le pasás el EPS y no vuelve con el clásico “mandámelo en vector”.",
+    "Bajás el mismo QR dinámico en siete formatos. Para el posteo, PNG. Para la gráfica que imprime la vidriera, el vectorial en CMYK. Si trabajás con una agencia o con un diseñador, le pasás el EPS y no vuelve con el clásico “mandámelo en vector”.",
   /** La aclaración que va en la tarjeta de al lado. */
   nota:
-    "Sirve para lo grande y para lo chico: una gigantografía, el menú, un packaging, el uniforme, un cartel de obra. El QR es siempre el mismo y el destino lo seguís cambiando desde el celular, aunque ya esté impreso.",
+    "Sirve para lo grande y para lo chico: una gigantografía, el menú, un packaging, el uniforme, un cartel de obra. El QR dinámico es siempre el mismo y el destino lo seguís cambiando desde el celular, aunque ya esté impreso.",
 };
 
 export type FormatoDescarga = {
@@ -60,7 +60,7 @@ export const formatos: FormatoDescarga[] = [
   {
     nombre: "ASCII",
     tipo: "Texto",
-    para: "El QR en texto plano, para un ticket térmico o una terminal.",
+    para: "El QR dinámico en texto plano, para un ticket térmico o una terminal.",
   },
 ];
 
@@ -81,6 +81,6 @@ export const puntosImprenta: PuntoImprenta[] = [
   {
     titulo: "Zona de silencio incluida",
     texto:
-      "Todo archivo sale con el margen blanco (la «zona de silencio») que pide la norma del código QR, ISO/IEC 18004. Es lo primero que se come un diseño apretado y una de las razones más comunes por las que un QR impreso no escanea.",
+      "Todo archivo sale con el margen blanco (la «zona de silencio») que pide la norma del código QR, ISO/IEC 18004. Es lo primero que se come un diseño apretado y una de las razones más comunes por las que un QR dinámico impreso no escanea.",
   },
 ];

@@ -15,7 +15,7 @@ export const mision = {
     /* Sin cifra de mercado hasta tener la fuente (antes decía "más de 800.000
        comercios registrados", sin cita). Regla 4: si no se puede sostener, no va. */
     "En Argentina hay cientos de miles de comercios de barrio, y la gran mayoría no tiene herramientas para gestionar su presencia digital, medir sus resultados ni fidelizar a sus clientes.",
-    "FlashTag existe para cambiar eso. Con un cartel QR, una app y datos en tiempo real, cualquier comerciante puede competir en serio.",
+    "FlashTag existe para cambiar eso. Con un cartel QR dinámico, una app y datos en tiempo real, cualquier comerciante puede competir en serio.",
   ],
 };
 

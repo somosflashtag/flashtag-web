@@ -32,7 +32,7 @@ export const menciones: Mencion[] = [
     medio: "Infobae",
     fecha: "Enero 2026",
     titulo:
-      "FlashTag: el QR inteligente que usan más de 1.500 locales en Argentina",
+      "FlashTag: el QR dinámico inteligente que usan más de 1.500 locales en Argentina",
     url: null,
     verificada: false,
   },

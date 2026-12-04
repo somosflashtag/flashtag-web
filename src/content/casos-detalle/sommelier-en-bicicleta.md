@@ -10,7 +10,7 @@ La vinoteca recibía unas 18 reseñas por mes. Muy bien, pero dependía de que c
 
 ## La solución
 
-El 19 de octubre de 2026, la vinoteca puso dos carteles FlashTag. El cliente escanea el QR o apoya el celular, y llega directo a dejar su reseña en Google.
+El 19 de octubre de 2026, la vinoteca puso dos carteles FlashTag. El cliente escanea el QR dinámico o apoya el celular, y llega directo a dejar su reseña en Google.
 
 ## Resultados
 

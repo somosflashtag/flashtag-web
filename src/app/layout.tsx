@@ -2,6 +2,7 @@ import {
   GoogleTagManager,
   GoogleTagManagerNoscript,
 } from "@/components/analytics/GoogleTagManager";
+import { AtribucionCookie } from "@/components/analytics/AtribucionCookie";
 import { JsonLd } from "@/components/JsonLd";
 import type { Metadata, Viewport } from "next";
 import { Poppins, Roboto } from "next/font/google";
@@ -65,6 +66,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <GoogleTagManager />
       <body className="flex min-h-full flex-col">
         <GoogleTagManagerNoscript />
+        <AtribucionCookie />
         <JsonLd id="ld-org" data={organizationSchema} />
         <JsonLd id="ld-website" data={websiteSchema} />
         <a

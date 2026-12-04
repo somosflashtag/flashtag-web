@@ -137,7 +137,7 @@ export const articulos: Articulo[] = [
     titulo: "Link Page de FlashTag vs Linktree: ¿cuál conviene para tu negocio?",
     seoTitle: "Link Page vs Linktree: cuál conviene a tu negocio",
     bajada:
-      "Linktree es genial para creadores de contenido. Para un comercio con stock, precios y QR físicos, hay una herramienta mucho más completa. Acá hacemos la comparación.",
+      "Linktree es genial para creadores de contenido. Para un comercio con stock, precios y QR dinámicos físicos, hay una herramienta mucho más completa. Acá hacemos la comparación.",
     fecha: "2026-03-07",
     minutos: 5,
     cuerpo: "link-page-vs-linktree",

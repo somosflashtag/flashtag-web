@@ -8,7 +8,7 @@ En una pizzería de barrio la reputación se hace de boca en boca. Pero hoy el b
 
 ## La solución
 
-En febrero de 2025, Accademia puso tres carteles de FlashTag en el salón. El cliente escanea el QR o apoya el celular, y llega directo a la pantalla para dejar su reseña en Google.
+En febrero de 2025, Accademia puso tres carteles de FlashTag en el salón. El cliente escanea el QR dinámico o apoya el celular, y llega directo a la pantalla para dejar su reseña en Google.
 
 ## Resultados
 

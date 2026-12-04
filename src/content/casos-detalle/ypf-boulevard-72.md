@@ -8,7 +8,7 @@ En una estación de servicio nadie se queda mucho tiempo. El cliente carga, paga
 
 ## La solución
 
-En abril de 2026, la estación sumó carteles y tarjetas de FlashTag. El cliente escanea el QR o apoya el celular mientras espera, y llega directo a la pantalla para dejar su reseña en Google.
+En abril de 2026, la estación sumó carteles y tarjetas de FlashTag. El cliente escanea el QR dinámico o apoya el celular mientras espera, y llega directo a la pantalla para dejar su reseña en Google.
 
 ## Resultados
 

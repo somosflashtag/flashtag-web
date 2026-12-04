@@ -33,7 +33,7 @@ function contenido(): string {
     "",
     `> ${site.description}`,
     "",
-    `${site.sobre}${site.proof.locales !== null ? ` Más de ${site.proof.locales.toLocaleString("es-AR")} comercios tienen carteles FlashTag.` : ""} Tiene sede en Buenos Aires, vende carteles, stickers y tarjetas con QR y chip NFC, y la app (my.flashtag.tech) se usa desde el navegador. Atiende en castellano.`,
+    `${site.sobre}${site.proof.locales !== null ? ` Más de ${site.proof.locales.toLocaleString("es-AR")} comercios tienen carteles FlashTag.` : ""} Tiene sede en Buenos Aires, vende carteles, stickers y tarjetas con QR dinámico y chip NFC, y la app (my.flashtag.tech) se usa desde el navegador. Atiende en castellano.`,
     "",
     "## Planes",
     "",

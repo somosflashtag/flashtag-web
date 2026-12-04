@@ -8,7 +8,7 @@ Una buena parte del público de Puerto Madero está de paso: turistas que vienen
 
 ## La solución
 
-En junio de 2025, el refugio sumó carteles y tarjetas de FlashTag. El cliente escanea el QR o apoya el celular, y llega directo a la pantalla de reseñas de Google.
+En junio de 2025, el refugio sumó carteles y tarjetas de FlashTag. El cliente escanea el QR dinámico o apoya el celular, y llega directo a la pantalla de reseñas de Google.
 
 ## Resultados
 
