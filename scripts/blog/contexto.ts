@@ -77,8 +77,16 @@ export async function armarExpediente(tema: Tema, catalogo: Catalogo): Promise<E
     ...formatos.map((x) => `- ${x.href} — ${x.nombre} (${x.medida})`),
   ].join("\n");
 
-  const texto = `# EXPEDIENTE (lo único que podés afirmar)
+  const consultas = tema.consultas?.length
+    ? `
+## Búsquedas reales a las que esta nota tiene que responder
+Son consultas de Google, Bing o preguntas a ChatGPT donde hoy no somos la respuesta. Usá su lenguaje tal cual en un H2, en la respuesta corta y en las preguntas frecuentes, sin repetirlas como lista de palabras clave. Que la nota responda de verdad lo que preguntan.
+${tema.consultas.map((c) => `- ${c}`).join("\n")}
+`
+    : "";
 
+  const texto = `# EXPEDIENTE (lo único que podés afirmar)
+${consultas}
 ## La función: ${f.nombre}
 Resumen: ${f.corto}. ${f.bajada}
 Disponible desde el plan: ${f.desde}.

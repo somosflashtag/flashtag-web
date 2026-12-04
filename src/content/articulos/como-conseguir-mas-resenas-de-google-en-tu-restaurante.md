@@ -58,9 +58,9 @@ Un consejo de la propia guía: si activás las **Respuestas automáticas**, empe
 
 Lo sabés dándole a cada mozo su propia tarjeta o cartel y mirando el **Ranking del equipo**. Cada escaneo suma en la fila de quien lo generó, y ves quién pide más reseñas en el período que elijas.
 
-Para armarlo, andá a **Google Tu Negocio** → **Conseguir reseñas** → **Ranking del equipo**, tocá **Añadir persona**, cargá el nombre, el local y asignale su producto FlashTag. Después podés ver el ranking **Por persona** o **Por local**.
+Para esto necesitás tener conectada la [ficha de Google](/producto/ficha-de-google). Después, andá a **Google Tu Negocio** → **Conseguir reseñas** → **Ranking del equipo**, tocá **Añadir persona**, cargá el nombre, el local y asignale su producto FlashTag. Después podés ver el ranking **Por persona** o **Por local**.
 
-Dos aclaraciones para leerlo bien: los escaneos son los pedidos de reseña, no reseñas publicadas, y las reseñas por persona son una estimación proporcional a los escaneos, porque Google no informa qué mozo consiguió cada una. Aun así sirve para algo muy práctico: reconocer a quien mejor lo hace y copiar su forma de pedirlo. Más información en [¿Cómo veo cuántos escaneos tuvo cada vendedor?](https://ayuda.flashtag.tech/resenas-y-google/ranking-del-equipo). Si querés ver cómo se combina todo en un restaurante, mirá la página de [FlashTag para gastronomía](/para/gastronomia).
+Dos aclaraciones para leerlo bien: los escaneos son los pedidos de reseña, no reseñas publicadas, y las reseñas por persona son una estimación proporcional a los escaneos, porque Google no informa qué mozo consiguió cada una. Aun así sirve para algo muy práctico (y los escaneos de cada cartel los ves también en las [métricas](/producto/metricas)): reconocer a quien mejor lo hace y copiar su forma de pedirlo. Más información en [¿Cómo veo cuántos escaneos tuvo cada vendedor?](https://ayuda.flashtag.tech/resenas-y-google/ranking-del-equipo). Si querés ver cómo se combina todo en un restaurante, mirá la página de [FlashTag para gastronomía](/para/gastronomia).
 
 ## Los errores más comunes en gastronomía
 

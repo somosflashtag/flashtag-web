@@ -24,6 +24,7 @@ import { contarPalabras, imagenesPermitidas } from "@/lib/blog-render";
 import { actualizarCatalogo } from "./ayuda";
 import { armarExpediente, CAPTURAS_DE, FOTO_DE_RUBRO } from "./contexto";
 import { encargo, HERRAMIENTA, SISTEMA } from "./prompt";
+import { cargarSenales } from "./senales";
 import { elegirTema, CATEGORIA, type Tema } from "./tema";
 import { validarNota } from "./validar";
 
@@ -133,7 +134,10 @@ async function main() {
   titulos = new Map(catalogo.guias.map((g) => [g.url, g.titulo]));
   console.log(`Ayuda: ${catalogo.guias.length} guías (${catalogo.origen}).`);
 
-  const tema = elegirTema({ hoy, catalogo, forzado: flag("tema") ? valor("tema") : undefined });
+  const senales = cargarSenales();
+  console.log(senales ? `Señales: del ${senales.generado.slice(0, 10)}.` : "Señales: ninguna (corré npm run blog:senales para usar Search Console, Bing y ChatGPT).");
+  const excluir = (process.env.BLOG_EXCLUIR ?? "").split(",").map((x) => x.trim()).filter(Boolean);
+  const tema = elegirTema({ hoy, catalogo, forzado: flag("tema") ? valor("tema") : undefined, senales, excluir });
   console.log(`Tema: ${tema.rubro} × ${tema.feature} · formato "${tema.tipo}" · ${tema.razon}`);
 
   const { texto, guiasElegidas } = await armarExpediente(tema, catalogo);

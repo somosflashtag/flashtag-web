@@ -1,6 +1,6 @@
-name: Blog · nota semanal
+name: Blog · nota (lunes, miércoles y viernes)
 
-# Cada martes escribe UNA nota del blog con un agente (Claude), la valida, hace
+# Lunes, miércoles y viernes escribe UNA nota del blog (3 por semana) con un agente (Claude), la valida, hace
 # el build y abre un PR. Nadie tiene que hacer nada: el PR lleva el preview de
 # Vercel y, si BLOG_AUTOMERGE = true, se mergea solo cuando los checks pasan.
 #
@@ -14,6 +14,10 @@ name: Blog · nota semanal
 #   BLOG_BOT_TOKEN      recomendado: un PAT con permisos de contenido y PR. Con el
 #                       GITHUB_TOKEN por defecto el PR no dispara Lighthouse
 #                       (GitHub no encadena workflows con ese token).
+#   GSC_SERVICE_ACCOUNT_JSON + GSC_SITE_URL      opcionales: Search Console (qué busca la gente).
+#   BING_WEBMASTER_API_KEY + BING_SITE_URL       opcionales: Bing Webmaster.
+#   OPENAI_API_KEY                               opcional: muestra de qué fuentes cita ChatGPT.
+#                       Sin ninguno de estos, el tema lo elige el mapa rubro × función.
 #   APP_REPO_TOKEN      opcional: lee content/ayuda de flashtag-app (trae la fecha
 #                       de "revisada" de cada guía). Sin él se lee la ayuda pública.
 # Variables: BLOG_AUTOMERGE (true/false), BLOG_MODEL (por defecto claude-opus-5-5).
@@ -22,8 +26,10 @@ name: Blog · nota semanal
 
 on:
   schedule:
-    # Martes 10:20 ART (13:20 UTC): el lunes sale el borrador de novedades de la app.
-    - cron: '20 13 * * 2'
+    # Lunes, miércoles y viernes 10:20 ART (13:20 UTC). Una nota por corrida: así salen
+    # repartidas en la semana y cada una usa los datos más frescos. Los lunes ya está el
+    # borrador de novedades de la app (novedades-semanales.yml, 09:10 ART).
+    - cron: '20 13 * * 1,3,5'
   workflow_dispatch:
     inputs:
       tema:
@@ -66,9 +72,30 @@ jobs:
 
       - run: npm ci
 
+      - name: Qué temas ya tienen un PR abierto (para no repetirlos)
+        id: abiertos
+        env:
+          GH_TOKEN: ${{ secrets.BLOG_BOT_TOKEN || secrets.GITHUB_TOKEN }}
+        run: |
+          # Las ramas se llaman claude/blog-<fecha>-<rubro>--<funcion>--<slug>
+          excluir=$(gh pr list --state open --json headRefName --jq '.[].headRefName' \
+            | grep '^claude/blog-' | sed -E 's#^claude/blog-[0-9-]{10}-([a-z-]+)--([a-z-]+)--.*#\1:\2#' | paste -sd, - || true)
+          echo "excluir=$excluir" >> "$GITHUB_OUTPUT"
+
+      - name: Señales de posicionamiento (Search Console, Bing, ChatGPT)
+        continue-on-error: true
+        env:
+          GSC_SERVICE_ACCOUNT_JSON: ${{ secrets.GSC_SERVICE_ACCOUNT_JSON }}
+          GSC_SITE_URL: ${{ secrets.GSC_SITE_URL }}
+          BING_WEBMASTER_API_KEY: ${{ secrets.BING_WEBMASTER_API_KEY }}
+          BING_SITE_URL: ${{ secrets.BING_SITE_URL }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+        run: npm run -s blog:senales
+
       - name: Escribir y validar la nota
         id: nota
         env:
+          BLOG_EXCLUIR: ${{ steps.abiertos.outputs.excluir }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           BLOG_MODEL: ${{ vars.BLOG_MODEL }}
           TEMA: ${{ github.event.inputs.tema }}
@@ -96,7 +123,7 @@ jobs:
           RAZON: ${{ steps.nota.outputs.razon }}
           AUTOMERGE: ${{ vars.BLOG_AUTOMERGE }}
         run: |
-          rama="claude/blog-$(date -u +%Y-%m-%d)-$SLUG"
+          rama="claude/blog-$(date -u +%Y-%m-%d)-${RUBRO}--${FEATURE}--$SLUG"
           rama="${rama:0:100}"
           git config user.name "flashtag-blog[bot]"
           git config user.email "blog@flashtag.tech"

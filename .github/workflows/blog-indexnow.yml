@@ -1,0 +1,34 @@
+name: Blog · avisar a Bing (IndexNow)
+
+# Cuando entra a main una nota nueva o cambia una, se lo avisa a Bing por
+# IndexNow (llega antes a Copilot y a la búsqueda de ChatGPT). Google se entera
+# por el sitemap. La clave es public/<clave>.txt (pública por diseño).
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'src/content/articulos/**'
+      - 'src/content/blog-auto.json'
+
+jobs:
+  indexnow:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Esperar a que el deploy publique y avisar
+        run: |
+          # Las notas que cambiaron en este push, más el índice del blog y los hubs de rubro.
+          rutas=$(git diff --name-only HEAD~1 HEAD -- src/content/articulos | sed -E 's#src/content/articulos/(.*)\.md#/blog/\1#' | tr '\n' ' ')
+          if [ -n "$rutas" ]; then
+            sleep 180   # margen para que Vercel termine el deploy antes de que Bing rastree
+            npm run -s blog:indexnow -- $rutas /blog /blog/rss.xml
+          fi

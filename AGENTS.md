@@ -249,7 +249,7 @@ falla y el PR no se mergea. Lo que lo rompió alguna vez:
 
 ## Blog automático
 
-Una nota por semana la escribe un agente (`.github/workflows/blog-semanal.yml`,
+Tres notas por semana las escribe un agente (`.github/workflows/blog-semanal.yml`,
 `scripts/blog/`, explicado en `docs/blog.md`) y entra por PR como todo lo demás.
 Las notas del agente están en `src/content/blog-auto.json` (`generado: true`) y
 las valida `npm run blog:validar` en cada PR: sin precios, cifras, clientes ni

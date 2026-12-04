@@ -55,6 +55,16 @@ const PROHIBIDAS: { re: RegExp; msg: string }[] = [
   { re: /\{\{|\}\}|lorem ipsum|\bTODO\b(?!\s+(el|la|los|las|lo|un|una)\b)|\[…/, msg: "quedó un marcador sin resolver ({{…}}, TODO o […)" },
 ];
 
+/** Tics de texto generado. Los frena el validador y el prompt los pide evitar (prompt.ts). */
+const TICS: RegExp[] = [
+  /en el mundo (actual|digital|de hoy)|en la era digital|hoy en d[ií]a/i,
+  /es (fundamental|clave|crucial|esencial|vital) (que|para|contar)/i,
+  /cabe (destacar|mencionar|señalar)|sin (lugar a )?dudas?\b|en definitiva|en conclusi[oó]n|a modo de conclusi[oó]n/i,
+  /potenci(ar|á|a)\b|elev(ar|á) tu negocio|siguiente nivel|revolucion|innovador|poderos[oa] herramienta|incre[ií]ble/i,
+  /en este (art[ií]culo|post|nota) (vamos|ver|te)|descubr[ií] c[oó]mo|imagin[aá] un mundo/i,
+  /en mi experiencia|un cliente me (cont[oó]|dijo)|una vez (atend[ií]|trabaj[eé])|en mis (años|a[ñn]os) de/i,
+];
+
 const enlaces = (md: string) => [...md.matchAll(/(?<!!)\[([^\]]+)\]\(([^)\s]+)\)/g)].map((m) => ({ texto: m[1], href: m[2] }));
 
 /** Chequeos de enlaces: sirven a cualquier nota, vieja o nueva. */
@@ -103,7 +113,7 @@ export function validarNota(a: Articulo, md: string, slugsBlog: string[]): Resul
   if (h2.length < 5 || h2.length > 9) errores.push(`${h2.length} secciones H2 (entre 5 y 9)`);
   if (h2.filter((t) => t.includes("¿")).length < 3) errores.push("menos de 3 H2 escritos como pregunta");
   if (h2.some((t) => /preguntas frecuentes/i.test(t))) errores.push('el cuerpo trae "Preguntas frecuentes": la página las agrega desde faqs');
-  if (!/^## En resumen/m.test(md)) errores.push('falta el H2 final "En resumen"');
+  if (!/^## .+/m.test(md.trim().split("\n").filter((l) => l.startsWith("## ")).slice(-1)[0] ?? "")) errores.push("no hay secciones H2");
   /* Respuesta primero: tras cada H2 tiene que venir una oración, no una lista ni una imagen. */
   for (const m of md.matchAll(/^## (.+)\n+(.+)/gm)) {
     if (/^(- |\* |\d+[.)] |\||!\[|\{\{|>|#)/.test(m[2])) errores.push(`el H2 "${m[1]}" no abre con una oración que responda`);
@@ -121,6 +131,22 @@ export function validarNota(a: Articulo, md: string, slugsBlog: string[]): Resul
   }
   if (new Set(faqs.map((f) => f.pregunta)).size !== faqs.length) errores.push("hay preguntas repetidas");
 
+  /* ── Voz: tics de IA, rayas largas, ritmo ── */
+  for (const re of TICS) {
+    const m = re.exec(md);
+    if (m) errores.push(`suena a texto de IA o inventa experiencia propia: "${m[0]}"`);
+  }
+  const rayas = (md.match(/—/g) ?? []).length;
+  if (rayas > 3) errores.push(`${rayas} rayas largas (—): máximo 3 en toda la nota`);
+  if (/[\u{1F300}-\u{1FAFF}\u2600-\u27BF]/u.test(md)) errores.push("tiene emojis");
+  const oraciones = md.replace(/!?\[([^\]]*)\]\([^)]*\)/g, "$1").split(/(?<=[.?!])\s+/).map((o) => palabras(o)).filter((n) => n > 2);
+  const media = oraciones.reduce((a, b) => a + b, 0) / Math.max(oraciones.length, 1);
+  const desvio = Math.sqrt(oraciones.reduce((a, b) => a + (b - media) ** 2, 0) / Math.max(oraciones.length, 1));
+  if (desvio < 6) avisos.push(`ritmo parejo (desvío ${desvio.toFixed(1)}): mezclá oraciones cortas y largas`);
+  const aperturas = md.split("\n").filter((l) => /^[A-ZÁÉÍÓÚ¿]/.test(l)).map((l) => l.split(" ").slice(0, 2).join(" "));
+  const repetida = [...new Set(aperturas)].find((a) => aperturas.filter((x) => x === a).length >= 4);
+  if (repetida) avisos.push(`4 o más párrafos arrancan igual ("${repetida}")`);
+
   /* ── Contenido prohibido ── */
   for (const { re, msg } of PROHIBIDAS) if (re.test(md) || re.test(a.titulo) || re.test(a.bajada) || re.test(a.resumen ?? "")) errores.push(msg);
 
@@ -128,11 +154,14 @@ export function validarNota(a: Articulo, md: string, slugsBlog: string[]): Resul
   errores.push(...validarEnlaces(md, slugsBlog));
   const links = enlaces(md);
   const cuenta = (f: (h: string) => boolean) => new Set(links.filter((l) => f(l.href)).map((l) => l.href)).size;
-  if (cuenta((h) => h.startsWith("/producto/")) < 2) errores.push("menos de 2 enlaces distintos a páginas /producto/…");
+  if (cuenta((h) => h.startsWith("/producto/")) < 3) errores.push("menos de 3 enlaces distintos a páginas /producto/…");
   if (cuenta((h) => h.startsWith("/para/")) < 1) errores.push("ningún enlace a la página /para/<rubro>");
   if (cuenta((h) => h.startsWith(URL_AYUDA)) < 1) errores.push("ningún enlace a una guía del Centro de ayuda");
-  if (slugsBlog.length > 0 && cuenta((h) => h.startsWith("/blog/")) < 1) errores.push("ningún enlace a otra nota del blog");
-  if (links.length > 16) errores.push(`${links.length} enlaces: demasiados (máx. 16)`);
+  else if (cuenta((h) => h.startsWith(URL_AYUDA)) < 2) avisos.push("un solo enlace a la ayuda (el objetivo son 2 o más)");
+  const otrasNotas = Math.min(2, slugsBlog.length);
+  if (cuenta((h) => h.startsWith("/blog/")) < otrasNotas) errores.push(`menos de ${otrasNotas} enlaces a otras notas del blog`);
+  if (links.length < 10) errores.push(`${links.length} enlaces: pocos (mínimo 10)`);
+  if (links.length > 22) errores.push(`${links.length} enlaces: demasiados (máx. 22)`);
   if (cuenta((h) => h.startsWith(site.urls.shop)) < 1) avisos.push("no enlaza la tienda en el cuerpo (la caja final igual la lleva)");
   if (links.some((l) => /^(clic|click|hac[eé] clic|ac[aá]|aqu[ií]|ver m[aá]s|este enlace)/i.test(l.texto.trim()))) errores.push("hay enlaces con texto genérico (“acá”, “clic aquí”): usá un texto que diga a dónde lleva");
   if (!a.ayuda?.length || a.ayuda.some((g) => !g.url.startsWith(URL_AYUDA))) errores.push("el campo ayuda está vacío o tiene URLs que no son de la ayuda");

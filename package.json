@@ -8,7 +8,10 @@
     "start": "next start",
     "lint": "eslint",
     "blog:generar": "tsx scripts/blog/generar.ts",
-    "blog:validar": "tsx scripts/blog/validar-todo.ts"
+    "blog:validar": "tsx scripts/blog/validar-todo.ts",
+    "blog:senales": "tsx scripts/blog/senales.ts",
+    "blog:refrescar": "tsx scripts/blog/refrescar.ts",
+    "blog:indexnow": "tsx scripts/blog/indexnow.ts"
   },
   "dependencies": {
     "marked": "^18.0.13",
