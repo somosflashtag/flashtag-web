@@ -106,10 +106,13 @@ datos de clientes). ~~Si la app cambia una pantalla, se vuelve a correr el
 script y se commitean los `.webp`.~~ `@deprecated 2026-12-10: ahora es
 automático (pedido de Tomás).`
 
-**Se actualizan solas.** En cada push a `main` de la app que toca pantallas,
-`.github/workflows/capturas-web.yml` (allá) saca todas, compara píxel a píxel
-con las de `public/app` y, si alguna cambió de verdad (umbral 0,4 %), la sube a
-la rama `capturas/automaticas` con su PR («chore(capturas): …»). Ese PR se
+**Se actualizan solas.** Todos los días (04:17) y a mano desde Actions,
+`.github/workflows/capturas-app.yml` clona la app, la levanta con Café Rivas,
+saca todas, compara píxel a píxel con las de `public/app` y, si alguna cambió
+de verdad (umbral 0,4 %), la sube a la rama `capturas/automaticas` con su PR
+(«chore(capturas): …»). Vive acá y no en la app porque este repo es público y
+sus minutos de Actions no se cobran. Necesita el secret
+`FLASHTAG_CAPTURAS_TOKEN` (detalle en el encabezado del workflow). Ese PR se
 mergea solo cuando Lighthouse, `validar` y el preview están en verde. Si
 cambiaron más de 15 a la vez, queda abierto para que lo mire alguien: un
 rediseño o algo roto en todas. Una sesión que lo encuentre abierto mira el
