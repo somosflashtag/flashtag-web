@@ -40,6 +40,14 @@ export function visualDe(f: Feature): React.ReactNode {
   if (f.mock) {
     return (
       <div aria-hidden="true" className="relative mx-auto w-full max-w-[300px] rotate-2 text-ink max-lg:-mb-52 lg:rotate-3">
+        {/* El segundo diseño (`mock2`), detrás y a la izquierda: sólo en escritorio, donde hay lugar y no compite con el LCP. */}
+        {f.mock2 && (
+          <div className="absolute inset-0 hidden -translate-x-[46%] translate-y-8 -rotate-[9deg] scale-[0.86] lg:block">
+            <PhoneFrame glow={false} className="[&>div:last-child]:ring-1 [&>div:last-child]:ring-paper/25">
+              <Mock id={f.mock2} />
+            </PhoneFrame>
+          </div>
+        )}
         <PhoneFrame className="ft-float [&>div:last-child]:ring-1 [&>div:last-child]:ring-paper/25">
           <Mock id={f.mock} />
         </PhoneFrame>

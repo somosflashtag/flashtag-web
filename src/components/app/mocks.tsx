@@ -22,7 +22,12 @@ export type MockId =
   | "ruleta"
   | "pixeles"
   | "carta"
-  | "flashcard";
+  | "flashcard"
+  /* Segundos diseños: van detrás del primero en el hero de /producto */
+  | "links2"
+  | "ruleta2"
+  | "flashcard2"
+  | "fidelidad2";
 
 const captura: Record<MockId, CapturaId> = {
   dashboard: "tel-inicio",
@@ -35,6 +40,10 @@ const captura: Record<MockId, CapturaId> = {
   pixeles: "tel-pixeles",
   carta: "tel-carta",
   flashcard: "tel-flashcard",
+  links2: "tel-links-2",
+  ruleta2: "tel-ruleta-2",
+  flashcard2: "tel-flashcard-2",
+  fidelidad2: "tel-fid-recompensas",
 };
 
 /** Va dentro de `PhoneFrame`: llena la pantalla del teléfono. */

@@ -22,6 +22,21 @@ export const capturas = {
   "tel-flashcard": "FlashCard de un vendedor, como la ve quien escanea su QR dinámico",
   "tel-carta": "Carta digital de un comercio hecha con FlashTag, vista en el celular",
 
+  /* Segundos diseños: el mismo producto con otra marca (van detrás del primero) */
+  "tel-links-2": "Link Page de un taller mecánico hecha con FlashTag, con otro diseño",
+  "tel-ruleta-2": "Otra ruleta de premios de FlashTag, con otros colores y premios",
+  "tel-flashcard-2": "FlashCard de otro vendedor, con foto de portada",
+
+  /* Programa de fidelidad: la tarjeta real de cada modalidad, como la ve el cliente */
+  "tel-fid-sellos": "Tarjeta de sellos de un spa: 4 de 10 sellos para un masaje",
+  "tel-fid-cashback": "Tarjeta de cashback de una tienda: saldo a favor y el 3% que vuelve en cada compra",
+  "tel-fid-descuento": "Tarjeta de descuento de una tienda de ropa: 10% en toda la tienda",
+  "tel-fid-cupon": "Cupón de un estudio: una clase de stretching gratis, de un solo uso",
+  "tel-fid-recompensas": "Tarjeta de puntos de una pastelería: puntos acumulados y catálogo de premios",
+  "tel-fid-membresia": "Membresía de un estudio de yoga en la tarjeta: plan activo, vigencia y clases de la semana",
+  "tel-fid-gift": "Gift card de un salón de uñas con el saldo disponible",
+  "tel-fid-multipass": "Multipass de una barbería: te quedan 2 de 5 cortes",
+
   /* El ejemplo de cada rubro: una Link Page real */
   "rubro-gastronomia": "Link Page de ejemplo de un restaurante",
   "rubro-automotriz": "Link Page de ejemplo de un taller",

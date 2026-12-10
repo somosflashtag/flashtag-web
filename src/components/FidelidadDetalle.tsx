@@ -1,4 +1,4 @@
-import { WalletCard } from "./app/WalletCard";
+import { CapturaTelefono } from "./app/Captura";
 import { Glifo, type GlifoId } from "./ui/Glifo";
 import { Seccion } from "./ui/Seccion";
 import { Titulo } from "./ui/Titulo";
@@ -35,8 +35,11 @@ function arranque(i: number, total: number) {
 
 /**
  * Secciones propias de /producto/fidelidad: las ocho modalidades de tarjeta
- * (cada una con su pase dibujado en código) y las cuatro herramientas de
- * retención que funcionan sobre cualquiera.
+ * y las cuatro herramientas de retención que funcionan sobre cualquiera.
+ *
+ * ~~(cada una con su pase dibujado en código)~~ `@deprecated 2026-12-10`:
+ * cada modalidad muestra la tarjeta real de la app, la parte de arriba de la
+ * pantalla (marca, saldo y cliente), que es lo que el cliente mira.
  */
 export function FidelidadDetalle() {
   return (
@@ -60,11 +63,10 @@ export function FidelidadDetalle() {
                 arranque(i, tiposDeTarjeta.length),
               )}
             >
-              <div className="rounded-[1.5rem] bg-brand-soft p-3">
-                <WalletCard
-                  t={t.tarjeta}
-                  className="mx-auto max-w-[300px] transition-transform duration-500 ease-fluida group-hover:-rotate-2 group-hover:scale-[1.03]"
-                />
+              <div data-nosnippet="" className="overflow-hidden rounded-[1.5rem] bg-brand-soft px-5 pt-5">
+                <div className="mx-auto aspect-[390/440] max-w-[260px] overflow-hidden rounded-t-[1.6rem] border-[5px] border-b-0 border-ink bg-ink shadow-[var(--shadow-float)] transition-transform duration-500 ease-fluida group-hover:-translate-y-1.5">
+                  <CapturaTelefono id={t.captura} sizes="260px" className="rounded-t-[1.25rem]" />
+                </div>
               </div>
               <div className="px-2">
                 <h3 className="mt-5 font-display text-[1.375rem] font-bold leading-tight tracking-[-0.03em]">{t.nombre}</h3>
