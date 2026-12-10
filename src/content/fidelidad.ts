@@ -191,9 +191,13 @@ export const herramientas: Herramienta[] = [
     id: "geo",
     nombre: "Notificaciones por cercanía",
     titular: "Avisales cuando pasan cerca",
+    // ~~"Un mensaje automático cuando el cliente está a 100 metros de tu local"~~
+    // @deprecated 2026-12-10: la app no promete distancia (la decide el iPhone y todavía no se midió en uno real;
+    // TODO.md de flashtag-app) y sólo anda en Apple Wallet. Abierta a clientes ese día (flag campanas_cercania en todos).
     bullets: [
-      "Un mensaje automático cuando el cliente está a 100 metros de tu local",
-      "Hasta 10 direcciones, para cadenas y varias sucursales",
+      "Cuando un cliente pasa cerca, su iPhone le muestra tu tarjeta con tu mensaje en la pantalla bloqueada",
+      "Hasta 10 sucursales, y sólo en el horario que elijas",
+      "Para quien guardó tu tarjeta en Apple Wallet",
     ],
   },
 ];
