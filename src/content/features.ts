@@ -72,6 +72,12 @@ export type Feature = {
    */
   mock?: MockId;
   /**
+   * Un segundo diseño del mismo producto, con otra marca: en el hero de
+   * escritorio va detrás del primero para mostrar que cada comercio lo arma
+   * a su manera. En celular no se muestra (el titular tiene que ser el LCP).
+   */
+  mock2?: MockId;
+  /**
    * Pantalla del panel de escritorio que lo muestra: clave de
    * `pantallasPilares` en components/app/panel.tsx ("maps", "ficha",
    * "proteccion", "flashcard"…). La página de producto usa `mock` si existe y,
@@ -279,6 +285,7 @@ const base: Omit<Feature, "bajada">[] = [
       },
     ],
     mock: "links",
+    mock2: "links2",
     glifo: "link",
     foto: "barberia",
     planes: ["link page"],
@@ -464,6 +471,7 @@ const base: Omit<Feature, "bajada">[] = [
       },
     ],
     mock: "fidelidad",
+    mock2: "fidelidad2",
     glifo: "corona",
     foto: "cafe",
     planes: ["programa de fidelidad"],
@@ -504,6 +512,7 @@ const base: Omit<Feature, "bajada">[] = [
       },
     ],
     mock: "ruleta",
+    mock2: "ruleta2",
     glifo: "ruleta",
     foto: "heladeria",
     planes: ["ruleta"],
@@ -674,6 +683,7 @@ const base: Omit<Feature, "bajada">[] = [
       },
     ],
     mock: "flashcard",
+    mock2: "flashcard2",
     pantalla: "flashcard",
     glifo: "tarjeta",
     foto: "tienda",

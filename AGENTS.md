@@ -90,6 +90,14 @@ en `src/content/capturas.ts`. Tres familias:
   `components/app/panel.tsx`.
 - **Rubros** (`rubro-*`): la Link Page real de un comercio inventado por
   rubro, en `telefonosRubro`.
+- **Fidelidad** (`tel-fid-*`, 10/12/2026): la tarjeta real de cada una de las
+  ocho modalidades de `/producto/fidelidad`, cada una con su comercio
+  ficticio (Spa Río, Flor Market, Iconic…; seed
+  `supabase/local/demo-web/35_fidelidad_modalidades.sql` allá). Reemplazan
+  las tarjetas que dibujaba `WalletCard.tsx`, que ya no existe.
+- **Segundos diseños** (`tel-links-2`, `tel-ruleta-2`, `tel-flashcard-2`):
+  el mismo producto con otra marca. En el hero de `/producto/*` van detrás del
+  primero (`mock2` en `features.ts`), sólo en escritorio.
 
 **No se sacan a mano ni se sube un PNG suelto.** Las genera
 `scripts/capturas-web.mjs` de flashtag-app contra la app corriendo en local

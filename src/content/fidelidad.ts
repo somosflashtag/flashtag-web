@@ -2,11 +2,22 @@
  * PROGRAMA DE FIDELIDAD — modalidades y herramientas.
  *
  * Ocho tipos de tarjeta (una por modelo de negocio) y cuatro herramientas de
- * retención que funcionan sobre cualquiera de ellas. Cada tarjeta se dibuja
- * en código en components/app/WalletCard.tsx con un comercio ficticio.
+ * retención que funcionan sobre cualquiera de ellas.
+ *
+ * ~~Cada tarjeta se dibuja en código en components/app/WalletCard.tsx con un
+ * comercio ficticio.~~
+ * @deprecated 2026-12-10: Tomás pidió que se vea la herramienta real y no
+ * maquetas. Cada modalidad muestra ahora la tarjeta de verdad de la app
+ * (`/f/{club}/tarjeta`), capturada con un comercio ficticio propio
+ * (`tel-fid-*` en content/capturas.ts; el seed es
+ * supabase/local/demo-web/35_fidelidad_modalidades.sql en flashtag-app).
+ * Las ocho modalidades están abiertas a clientes desde Starter (flags
+ * `loyalty_modulo_*`, consulta a producción del 10/12/2026).
  *
  * Lo consume components/FidelidadDetalle.tsx (/producto/fidelidad).
  */
+
+import type { CapturaId } from "./capturas";
 
 /** Encabezado de la sección de modalidades. */
 export const modalidadesIntro = {
@@ -24,23 +35,14 @@ export const herramientasIntro = {
     "Una vez que la tarjeta está en su billetera, tenés un canal directo con cada cliente. Sin app, sin SMS pagos, sin mails que nadie abre.",
 };
 
-export type ColorTarjeta = "ink" | "brand" | "teal" | "coral" | "gold" | "surface";
-
 export type TipoTarjeta = {
   id: string;
   nombre: string;
   /** Qué resuelve, en una línea. */
   para: string;
   bullets: string[];
-  tarjeta: {
-    negocio: string;
-    color: ColorTarjeta;
-    arriba: { label: string; valor: string };
-    /** Texto de la franja central. `sellos` dibuja la grilla en vez de texto. */
-    franja?: string;
-    sellos?: { total: number; hechos: number };
-    campos: [{ label: string; valor: string }, { label: string; valor: string }];
-  };
+  /** La tarjeta real de esta modalidad, como la ve el cliente en su celular. */
+  captura: CapturaId;
 };
 
 export const tiposDeTarjeta: TipoTarjeta[] = [
@@ -54,16 +56,7 @@ export const tiposDeTarjeta: TipoTarjeta[] = [
       "Sello doble en horario valle para llenar el local",
       "Fácil de validar en caja",
     ],
-    tarjeta: {
-      negocio: "Spa Río",
-      color: "surface",
-      arriba: { label: "Miembro", valor: "Marina G." },
-      sellos: { total: 10, hechos: 4 },
-      campos: [
-        { label: "Sellos para el premio", valor: "6" },
-        { label: "Premios disponibles", valor: "1" },
-      ],
-    },
+    captura: "tel-fid-sellos",
   },
   {
     id: "cashback",
@@ -74,16 +67,7 @@ export const tiposDeTarjeta: TipoTarjeta[] = [
       "Saldo siempre visible en la tarjeta",
       "Niveles de Silver a Gold con más beneficios",
     ],
-    tarjeta: {
-      negocio: "Flor Market",
-      color: "teal",
-      arriba: { label: "Puntos", valor: "4.500" },
-      franja: "Silver 3% · Gold 5% y envío gratis",
-      campos: [
-        { label: "Cashback", valor: "3%" },
-        { label: "Nivel", valor: "Silver" },
-      ],
-    },
+    captura: "tel-fid-cashback",
   },
   {
     id: "descuento",
@@ -94,16 +78,7 @@ export const tiposDeTarjeta: TipoTarjeta[] = [
       "Descuento inmediato en caja",
       "Fácil de usar para el cliente y para tu equipo",
     ],
-    tarjeta: {
-      negocio: "Iconic",
-      color: "coral",
-      arriba: { label: "Nivel", valor: "Silver" },
-      franja: "Nuevos ingresos · zapatos, carteras, abrigos",
-      campos: [
-        { label: "Descuento", valor: "5%" },
-        { label: "Estado", valor: "Activo" },
-      ],
-    },
+    captura: "tel-fid-descuento",
   },
   {
     id: "cupon",
@@ -115,16 +90,7 @@ export const tiposDeTarjeta: TipoTarjeta[] = [
       "Hacé crecer tu lista de contactos",
       "Ideal para anuncios en Meta y Google",
     ],
-    tarjeta: {
-      negocio: "Stretch",
-      color: "ink",
-      arriba: { label: "Válido hasta", valor: "24/10" },
-      franja: "Clase de stretching gratis todos los martes",
-      campos: [
-        { label: "Clase gratis", valor: "Stretching" },
-        { label: "Usos", valor: "1" },
-      ],
-    },
+    captura: "tel-fid-cupon",
   },
   {
     id: "recompensas",
@@ -135,16 +101,7 @@ export const tiposDeTarjeta: TipoTarjeta[] = [
       "1 punto: regalo de bienvenida · 2: café gratis · 3: medialuna · 10: cupón de $10.000",
       "Tarifa especial para la primera visita",
     ],
-    tarjeta: {
-      negocio: "Bisou",
-      color: "brand",
-      arriba: { label: "Puntos", valor: "105" },
-      franja: "$1.000 = 10 puntos",
-      campos: [
-        { label: "Premio", valor: "Cupón $10.000" },
-        { label: "Próximo premio en", valor: "95" },
-      ],
-    },
+    captura: "tel-fid-recompensas",
   },
   {
     id: "membresia",
@@ -169,16 +126,7 @@ export const tiposDeTarjeta: TipoTarjeta[] = [
       "Límite de uso semanal o mensual",
       "Niveles de tarifa con beneficios extra",
     ],
-    tarjeta: {
-      negocio: "Studio Om",
-      color: "gold",
-      arriba: { label: "Plan", valor: "Ilimitado" },
-      franja: "Yoga ilimitado · hasta 4 clases por semana",
-      campos: [
-        { label: "Esta semana", valor: "2 de 4" },
-        { label: "Renueva", valor: "30/10" },
-      ],
-    },
+    captura: "tel-fid-membresia",
   },
   {
     id: "gift",
@@ -189,16 +137,7 @@ export const tiposDeTarjeta: TipoTarjeta[] = [
       "Se canjea de una vez o en varias visitas",
       "Saldo visible en la tarjeta",
     ],
-    tarjeta: {
-      negocio: "Abi Nails",
-      color: "coral",
-      arriba: { label: "Saldo", valor: "$18.000" },
-      franja: "Regalá una sesión",
-      campos: [
-        { label: "Gift card N.º", valor: "3777248" },
-        { label: "Vence", valor: "Sin vencimiento" },
-      ],
-    },
+    captura: "tel-fid-gift",
   },
   {
     id: "multipass",
@@ -208,16 +147,7 @@ export const tiposDeTarjeta: TipoTarjeta[] = [
       "Vendé packs de sesiones y construí relación a largo plazo",
       "Vos controlás cuántas visitas muestra la tarjeta",
     ],
-    tarjeta: {
-      negocio: "Trimi",
-      color: "ink",
-      arriba: { label: "Cortes", valor: "3 de 5" },
-      sellos: { total: 5, hechos: 3 },
-      campos: [
-        { label: "Pack", valor: "5 cortes" },
-        { label: "Restan", valor: "2" },
-      ],
-    },
+    captura: "tel-fid-multipass",
   },
 ];
 
