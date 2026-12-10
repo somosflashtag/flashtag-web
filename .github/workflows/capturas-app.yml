@@ -1,0 +1,244 @@
+name: Capturas de la app
+
+# Las capturas de la app que muestra el sitio (public/app) se actualizan solas (pedido de Tomás, 10/12/2026).
+#
+#   1. Clona flashtag-app y la levanta en local: Supabase en Docker con todas las migraciones, el comercio de
+#      demostración "Café Rivas" (scripts/sembrar-demo-web.mjs) y el Google simulado. Nunca producción ni datos
+#      de clientes.
+#   2. Saca todas las capturas de scripts/capturas-web.lista.mjs (scripts/capturas-web.mjs, allá). Si una pantalla
+#      da error, 404 o pierde la sesión, el script falla y no se publica nada.
+#   3. Las compara píxel a píxel con las de public/app (scripts/capturas-web-comparar.mjs, allá) y se queda sólo
+#      con las que cambiaron de verdad: volver a sacar las mismas da archivos distintos aunque nada cambie.
+#   4. Si cambió alguna, la sube a la rama `capturas/automaticas` y abre (o actualiza) su PR.
+#   5. Espera los chequeos del PR (Lighthouse, validar, preview de Vercel) y, si están verdes, lo mergea (AGENTS.md:
+#      "la sesión mergea su propio PR"). Con más de MAX_AUTOMATICO capturas cambiadas a la vez NO mergea y deja el
+#      PR para que lo mire alguien: puede ser un rediseño o algo roto en todas (una fuente que no cargó).
+#
+# Por qué vive acá y no en flashtag-app: este repo es público y sus minutos de Actions no se cobran; la app es
+# privada, paga por minuto, y con 6 o 7 pushes por día a main serían unos 5.000 minutos por mes. Por eso corre una
+# vez por día y no en cada push: el sitio queda como mucho un día atrás de la app. Para no esperar, se corre a mano
+# (Actions → Capturas de la app → Run workflow).
+#
+# Repo público = log público: no se imprime el log del servidor de la app (traería código privado en los errores).
+#
+# Necesita el secret FLASHTAG_CAPTURAS_TOKEN: un token fine-grained con acceso a somosflashtag/flashtag-app
+# ("Contents: read") y a somosflashtag/flashtag-web ("Contents" y "Pull requests": read and write). El GITHUB_TOKEN
+# no alcanza: no lee la app, y un PR abierto con él no dispara los chequeos (Lighthouse) que deciden el merge.
+# Sin el secret, el job avisa y no hace nada.
+
+on:
+  schedule:
+    - cron: '17 7 * * *'   # 04:17 en Buenos Aires
+  workflow_dispatch:
+
+concurrency:
+  group: capturas-app
+  cancel-in-progress: true
+
+env:
+  RAMA_WEB: capturas/automaticas
+  MAX_AUTOMATICO: 15
+
+jobs:
+  token:
+    name: ¿Está el token?
+    runs-on: ubuntu-latest
+    outputs:
+      hay: ${{ steps.mirar.outputs.hay }}
+    steps:
+      - id: mirar
+        env:
+          TOKEN: ${{ secrets.FLASHTAG_CAPTURAS_TOKEN }}
+        run: |
+          if [ -z "$TOKEN" ]; then
+            echo "hay=false" >> "$GITHUB_OUTPUT"
+            echo "⊘ Falta el secret FLASHTAG_CAPTURAS_TOKEN: no se sacan capturas."
+            echo "  Token fine-grained: flashtag-app con Contents read; flashtag-web con Contents y Pull requests read and write."
+          else
+            echo "hay=true" >> "$GITHUB_OUTPUT"
+          fi
+
+  capturas:
+    name: Capturas y PR
+    needs: token
+    if: needs.token.outputs.hay == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    # Los dos repos lado a lado, como en local (../flashtag-web): el sitio NO va adentro de la app, porque Tailwind
+    # y el watcher de `next dev` escanearían sus archivos.
+    defaults:
+      run:
+        working-directory: flashtag-app
+    steps:
+      - name: Checkout de la app
+        uses: actions/checkout@v4
+        with:
+          repository: somosflashtag/flashtag-app
+          path: flashtag-app
+          token: ${{ secrets.FLASHTAG_CAPTURAS_TOKEN }}
+          persist-credentials: false
+
+      - name: Checkout del sitio
+        uses: actions/checkout@v4
+        with:
+          path: flashtag-web
+          token: ${{ secrets.FLASHTAG_CAPTURAS_TOKEN }}
+          fetch-depth: 0
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 10
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+          cache-dependency-path: flashtag-app/pnpm-lock.yaml
+
+      - name: Install (frozen lockfile)
+        run: pnpm install --frozen-lockfile
+
+      # Playwright no es dependencia del repo (ver el encabezado de scripts/capturas-web.mjs): va global, y
+      # NODE_PATH hace que el script lo encuentre.
+      - name: Playwright + Chromium
+        working-directory: .
+        run: |
+          npm i -g playwright
+          npx playwright install --with-deps chromium
+          echo "NODE_PATH=$(npm root -g)" >> "$GITHUB_ENV"
+
+      # La salida va a un archivo y no se imprime: un error de SQL mostraría parte de una migración privada. Si
+      # falla, se reproduce en local con los mismos comandos (docs/dev-local.md de la app).
+      - name: Supabase local (migraciones + seed)
+        run: |
+          pnpm db:local > "$RUNNER_TEMP/db.log" 2>&1 || { echo "✗ pnpm db:local falló (el log no se imprime, repo público)"; exit 1; }
+          echo "✓ Supabase local arriba"
+
+      - name: Sembrar Google de prueba y Café Rivas
+        run: |
+          pnpm sembrar:google > "$RUNNER_TEMP/sembrar.log" 2>&1 || { echo "✗ sembrar:google falló"; exit 1; }
+          node scripts/sembrar-demo-web.mjs >> "$RUNNER_TEMP/sembrar.log" 2>&1 || { echo "✗ sembrar-demo-web falló"; exit 1; }
+          echo "✓ Café Rivas sembrado"
+
+      - name: Levantar la app (Google simulado)
+        env:
+          GMB_SIMULADO: '1'
+          NODE_OPTIONS: --import ./scripts/google-simulado.mjs --max-old-space-size=4096
+        run: |
+          nohup pnpm dev > "$RUNNER_TEMP/dev.log" 2>&1 &
+          for i in $(seq 1 90); do
+            curl -sf -o /dev/null http://localhost:3000/login && echo "✓ app arriba" && exit 0
+            sleep 2
+          done
+          echo "✗ la app no levantó en 3 minutos (el log no se imprime: el repo es público y trae código de la app)"; exit 1
+
+      - name: Sacar las capturas
+        env:
+          SALIDA: ${{ runner.temp }}/capturas
+        run: |
+          mkdir -p "$SALIDA"
+          node scripts/capturas-web.mjs
+
+      - name: Comparar con las del sitio
+        id: comparar
+        run: node scripts/capturas-web-comparar.mjs "$RUNNER_TEMP/capturas" ../flashtag-web/public/app --resumen "$RUNNER_TEMP/resumen.md"
+
+      - name: Subirlas al sitio y abrir el PR
+        id: pr
+        if: steps.comparar.outputs.cambiaron != '0'
+        working-directory: flashtag-web
+        env:
+          GH_TOKEN: ${{ secrets.FLASHTAG_CAPTURAS_TOKEN }}
+          CAMBIARON: ${{ steps.comparar.outputs.cambiaron }}
+        run: |
+          set -euo pipefail
+          # El commit sale a nombre del dueño del token: Vercel despliega commits de miembros del equipo.
+          yo=$(gh api user --jq '"\(.id)+\(.login)"')
+          git config user.name "${yo#*+}"
+          git config user.email "${yo}@users.noreply.github.com"
+
+          corto=$(git -C ../flashtag-app rev-parse --short HEAD)
+          git checkout -b capturas-local
+          git add public/app
+          git commit -q -m "chore(capturas): ${CAMBIARON} capturas de la app actualizadas (flashtag-app ${corto})" \
+            -m "Las saca .github/workflows/capturas-web.yml de flashtag-app, contra el comercio de demostración."
+
+          # La rama queda viva entre corridas. En vez de reescribirla (nada de force push), se mergea con
+          # `-s ours`: el árbol es main + las capturas de hoy, y la rama remota queda como ancestro.
+          if git ls-remote --exit-code --heads origin "$RAMA_WEB" > /dev/null; then
+            git fetch -q origin "$RAMA_WEB"
+            git merge -q -s ours --no-edit FETCH_HEAD
+          fi
+          git push -q origin "HEAD:refs/heads/$RAMA_WEB"
+
+          {
+            echo "Capturas de la app que cambiaron desde la última publicación. Las sacó el workflow **Capturas de la app** desde flashtag-app \`${corto}\`, contra el comercio de demostración Café Rivas (nunca producción)."
+            echo
+            cat "$RUNNER_TEMP/resumen.md"
+            echo
+            if [ "$CAMBIARON" -gt "$MAX_AUTOMATICO" ]; then
+              echo "⚠️ Cambiaron más de ${MAX_AUTOMATICO}: este PR **no se mergea solo**. Mirá el preview antes de mergear: puede ser un rediseño o algo roto en todas las pantallas."
+            else
+              echo "Se mergea solo cuando el preview de Vercel y los chequeos estén en verde."
+            fi
+            echo
+            echo "Corrida: ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}"
+          } > "$RUNNER_TEMP/cuerpo.md"
+
+          numero=$(gh api "repos/somosflashtag/flashtag-web/pulls?state=open&head=somosflashtag:${RAMA_WEB}" --jq '.[0].number // empty')
+          if [ -z "$numero" ]; then
+            numero=$(gh api repos/somosflashtag/flashtag-web/pulls \
+              -f title="chore(capturas): pantallas de la app actualizadas" \
+              -f head="$RAMA_WEB" -f base=main -F body=@"$RUNNER_TEMP/cuerpo.md" --jq .number)
+          else
+            gh api -X PATCH "repos/somosflashtag/flashtag-web/pulls/$numero" -F body=@"$RUNNER_TEMP/cuerpo.md" > /dev/null
+          fi
+          echo "numero=$numero" >> "$GITHUB_OUTPUT"
+          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+          echo "✓ PR #$numero: ${GITHUB_SERVER_URL}/somosflashtag/flashtag-web/pull/$numero"
+
+      - name: Esperar los chequeos y mergear
+        if: steps.pr.outputs.numero != ''
+        env:
+          GH_TOKEN: ${{ secrets.FLASHTAG_CAPTURAS_TOKEN }}
+          NUMERO: ${{ steps.pr.outputs.numero }}
+          SHA: ${{ steps.pr.outputs.sha }}
+          CAMBIARON: ${{ steps.comparar.outputs.cambiaron }}
+        run: |
+          set -uo pipefail
+          if [ "$CAMBIARON" -gt "$MAX_AUTOMATICO" ]; then
+            echo "⚠️ Cambiaron $CAMBIARON capturas (más de $MAX_AUTOMATICO): el PR #$NUMERO queda abierto para que lo mire alguien."
+            exit 0
+          fi
+          repo=somosflashtag/flashtag-web
+          # Hasta 40 minutos: Lighthouse (6 páginas × 2 × 3 corridas) es lo que más tarda.
+          for i in $(seq 1 80); do
+            sleep 30
+            corridas=$(gh api "repos/$repo/commits/$SHA/check-runs?per_page=100" --jq '.check_runs')
+            pendientes=$(echo "$corridas" | jq '[.[] | select(.status != "completed")] | length')
+            rotas=$(echo "$corridas" | jq -r '[.[] | select(.status == "completed" and (.conclusion | IN("success","neutral","skipped") | not)) | .name] | join(", ")')
+            lighthouse=$(echo "$corridas" | jq -r '[.[] | select(.name == "performance")][0].conclusion // "falta"')
+            vercel=$(gh api "repos/$repo/commits/$SHA/status" --jq '[.statuses[] | select(.context | test("^Vercel"))][0].state // "falta"')
+            echo "· pendientes=$pendientes lighthouse=$lighthouse vercel=$vercel"
+            if [ -n "$rotas" ] || [ "$vercel" = "failure" ] || [ "$vercel" = "error" ]; then
+              echo "✗ Chequeos en rojo (${rotas:-Vercel}): el PR #$NUMERO queda abierto para que lo mire alguien."
+              exit 1
+            fi
+            if [ "$pendientes" = "0" ] && [ "$lighthouse" = "success" ] && [ "$vercel" = "success" ]; then
+              gh api -X PUT "repos/$repo/pulls/$NUMERO/merge" -f merge_method=squash -f sha="$SHA" --jq '.message'
+              exit 0
+            fi
+          done
+          echo "✗ Los chequeos no terminaron en 40 minutos: el PR #$NUMERO queda abierto."
+          exit 1
+
+      - name: Capturas de esta corrida
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: capturas
+          path: ${{ runner.temp }}/capturas
+          retention-days: 3
+          if-no-files-found: ignore

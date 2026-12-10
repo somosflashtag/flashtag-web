@@ -102,9 +102,25 @@ en `src/content/capturas.ts`. Tres familias:
 **No se sacan a mano ni se sube un PNG suelto.** Las genera
 `scripts/capturas-web.mjs` de flashtag-app contra la app corriendo en local
 con datos sembrados (`scripts/sembrar-demo-web.mjs` allá; nunca producción ni
-datos de clientes). Si la app cambia una pantalla, se vuelve a correr el
-script y se commitean los `.webp`. Sumar una captura es sumarla en las dos
-listas: `capturas-web.lista.mjs` allá y `content/capturas.ts` acá.
+datos de clientes). ~~Si la app cambia una pantalla, se vuelve a correr el
+script y se commitean los `.webp`.~~ `@deprecated 2026-12-10: ahora es
+automático (pedido de Tomás).`
+
+**Se actualizan solas.** Todos los días (04:17) y a mano desde Actions,
+`.github/workflows/capturas-app.yml` clona la app, la levanta con Café Rivas,
+saca todas, compara píxel a píxel con las de `public/app` y, si alguna cambió
+de verdad (umbral 0,4 %), la sube a la rama `capturas/automaticas` con su PR
+(«chore(capturas): …»). Vive acá y no en la app porque este repo es público y
+sus minutos de Actions no se cobran. Necesita el secret
+`FLASHTAG_CAPTURAS_TOKEN` (detalle en el encabezado del workflow). Ese PR se
+mergea solo cuando Lighthouse, `validar` y el preview están en verde. Si
+cambiaron más de 15 a la vez, queda abierto para que lo mire alguien: un
+rediseño o algo roto en todas. Una sesión que lo encuentre abierto mira el
+preview y decide. No se editan a mano los `.webp` de esa rama.
+
+Sumar una captura **nueva** sigue siendo a mano y en las dos listas:
+`capturas-web.lista.mjs` allá y `content/capturas.ts` acá (el robot sólo
+actualiza las que el sitio ya tiene).
 Solo se captura lo que un cliente tiene abierto (§6): el sembrador deja los
 feature flags como en producción.
 En el hero de celular la captura no puede asomar al cargar (pasa a ser el LCP,
