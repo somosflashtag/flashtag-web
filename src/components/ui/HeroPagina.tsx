@@ -31,11 +31,10 @@ import { Glifo, type GlifoId } from "./Glifo";
 export type Miga = { label: string; href?: string };
 
 const confetiBase: Pieza[] = [
-  { pos: "left-[3%] top-[26%]", lado: 30, tono: "gold", giro: 14, soloMd: true },
-  { pos: "right-[5%] top-[15%]", lado: 16, tono: "teal", giro: 22 },
-  { pos: "left-[46%] top-[90%]", lado: 20, tono: "coral", giro: -10, soloMd: true },
-  { pos: "right-[2.5%] top-[80%]", lado: 40, tono: "coral", giro: 8, soloMd: true },
-  { pos: "left-[9%] top-[8%]", lado: 12, tono: "paper", giro: 30 },
+  { forma: "destello", pos: "right-[3%] top-[62%]", lado: 96, tono: "gold", soloMd: true },
+  { forma: "chispa", pos: "left-[4%] top-[20%]", lado: 34, tono: "coral", soloMd: true },
+  { forma: "onda", pos: "left-[40%] top-[86%]", lado: 72, tono: "teal", giro: -6, soloMd: true },
+  { forma: "chispa", pos: "right-[6%] top-[13%]", lado: 18, tono: "paper", giro: 10 },
 ];
 
 function Migas({ items, centradas, path }: { items: Miga[]; centradas: boolean; path?: string }) {

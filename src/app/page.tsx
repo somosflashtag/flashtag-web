@@ -91,12 +91,11 @@ function Aviso({ item, className }: { item: (typeof actividad)[number]; classNam
 }
 
 const confetiHero: Pieza[] = [
-  { pos: "left-[19%] top-[12%]", lado: 52, tono: "gold", giro: 14, soloMd: true },
-  { pos: "left-[5%] top-[74%]", lado: 30, tono: "coral", giro: -10, soloMd: true },
-  { pos: "right-[21%] top-[36%]", lado: 32, tono: "coral", giro: 8, soloMd: true },
-  { pos: "left-[24%] top-[66%]", lado: 22, tono: "gold", giro: 18, soloMd: true },
-  { pos: "right-[7%] top-[9%]", lado: 16, tono: "teal", giro: 20 },
-  { pos: "left-[8%] top-[5%]", lado: 12, tono: "paper", giro: 30 },
+  { forma: "destello", pos: "left-[15%] top-[58%]", lado: 120, tono: "gold", soloMd: true },
+  { forma: "onda", pos: "right-[17%] top-[11%]", lado: 110, tono: "teal", giro: -10, soloMd: true },
+  { forma: "chispa", pos: "left-[26%] top-[15%]", lado: 40, tono: "coral", soloMd: true },
+  { forma: "media", pos: "right-[25%] top-[70%]", lado: 54, tono: "brand", giro: 28, soloMd: true },
+  { forma: "chispa", pos: "right-[6%] top-[7%]", lado: 20, tono: "paper", giro: 12 },
 ];
 
 /** Qué se ve arriba de cada tarjeta de "cómo funciona", en orden. */
@@ -198,15 +197,13 @@ export default async function Home() {
             </form>
 
             <a
-              href="#como"
-              className="group mt-9 hidden flex-col items-center gap-2.5 text-sm font-bold text-paper/85 transition-colors hover:text-paper md:inline-flex"
+              href="#como-funciona"
+              className="mt-8 hidden min-h-11 items-center gap-1.5 text-sm font-bold text-paper/85 underline decoration-gold/70 decoration-2 underline-offset-[6px] transition-colors hover:text-paper md:inline-flex"
             >
-              <span className="flex size-12 items-center justify-center rounded-full border border-gold/60 transition-colors group-hover:border-gold">
-                <svg viewBox="0 0 16 16" width="15" height="15" fill="none" aria-hidden="true" className="ft-cae">
-                  <path d="M8 3v10M4 9l4 4 4-4" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" />
-                </svg>
-              </span>
               {hero.seguir}
+              <svg viewBox="0 0 16 16" width="14" height="14" fill="none" aria-hidden="true">
+                <path d="M8 3v10M4 9l4 4 4-4" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
             </a>
           </div>
         </Container>
@@ -214,23 +211,23 @@ export default async function Home() {
         {/* Fotos: a los costados en pantallas anchas, en par debajo del texto en el resto. */}
         <div className="relative mx-auto mt-10 flex max-w-[520px] justify-center gap-5 px-7 pb-6 xl:pointer-events-none xl:absolute xl:inset-0 xl:mt-0 xl:max-w-none xl:px-0 xl:pb-0">
           <figure
-            className="ft-sube relative aspect-[4/5] w-1/2 max-sm:w-[36%] -rotate-6 xl:absolute xl:left-[-2%] xl:top-[13%] xl:w-[21vw] xl:max-w-[320px]"
+            className="ft-sube relative aspect-[4/5] w-1/2 max-sm:w-[36%] xl:absolute xl:left-[2.5%] xl:top-[15%] xl:w-[19vw] xl:max-w-[290px]"
             style={{ "--viaje": "-70px" } as React.CSSProperties}
           >
-            <div className="foto-a relative size-full overflow-hidden shadow-[var(--shadow-device)]">
-              <Image src={hero.fotos[0].src} alt={hero.fotos[0].alt} fill priority fetchPriority="high" sizes="(min-width: 1280px) 320px, 45vw" className="object-cover" />
+            <div className="foto-b relative size-full overflow-hidden shadow-[var(--shadow-device)]">
+              <Image src={hero.fotos[0].src} alt={hero.fotos[0].alt} fill priority fetchPriority="high" sizes="(min-width: 1280px) 290px, 45vw" className="object-cover" />
             </div>
-            <Aviso item={actividad[0]} className="-right-4 bottom-[14%] rotate-6 xl:-right-14" />
+            <Aviso item={actividad[0]} className="-right-4 bottom-[12%] xl:-right-12" />
           </figure>
           <figure
-            className="ft-sube relative mt-7 aspect-[4/5] w-1/2 max-sm:w-[36%] rotate-[7deg] xl:absolute xl:right-[-2%] xl:top-[34%] xl:mt-0 xl:w-[21vw] xl:max-w-[320px]"
+            className="ft-sube relative mt-7 aspect-[4/5] w-1/2 max-sm:w-[36%] xl:absolute xl:right-[2.5%] xl:top-[36%] xl:mt-0 xl:w-[19vw] xl:max-w-[290px]"
             style={{ "--viaje": "-140px" } as React.CSSProperties}
           >
-            <div className="foto-b relative size-full overflow-hidden shadow-[var(--shadow-device)]">
+            <div className="foto-a relative size-full overflow-hidden shadow-[var(--shadow-device)]">
               {/* Una sola imagen con prioridad (la primera, que es el LCP): dos compiten por la red. */}
-              <Image src={hero.fotos[1].src} alt={hero.fotos[1].alt} fill loading="eager" sizes="(min-width: 1280px) 320px, 45vw" className="object-cover" />
+              <Image src={hero.fotos[1].src} alt={hero.fotos[1].alt} fill loading="eager" sizes="(min-width: 1280px) 290px, 45vw" className="object-cover" />
             </div>
-            <Aviso item={actividad[1]} className="-left-4 top-[12%] -rotate-[7deg] [animation-delay:-2.5s] xl:-left-16" />
+            <Aviso item={actividad[1]} className="-left-4 top-[14%] [animation-delay:-2.5s] xl:-left-14" />
           </figure>
         </div>
 
@@ -244,7 +241,7 @@ export default async function Home() {
 
       {/* ── CÓMO FUNCIONA: cuatro tarjetas que se ensanchan ──── */}
       <Suspense>
-      <section id="como" className={cn("scroll-mt-24", pad)}>
+      <section id="como-funciona" className={cn("scroll-mt-24", pad)}>
         <Container>
           <Titulo titulo={loop.titular} bajada={loop.bajada} />
           {/* La definición corta, la misma de /prensa y /llms.txt (site.sobre). */}
@@ -283,13 +280,8 @@ export default async function Home() {
                     <div className="absolute inset-x-0 bottom-0 h-[62%] bg-gradient-to-t from-ink from-35% via-ink/80 to-transparent" />
                   </div>
                   <div className="relative">
-                    <span className="vidrio-claro flex size-12 items-center justify-center rounded-2xl">
-                      <Glifo id={p.glifo} size={22} />
-                    </span>
-                    <h3 className="mt-3.5 font-display text-[1.5rem] font-bold leading-[1.08] tracking-[-0.035em]">
-                      <span aria-hidden="true" data-n={`0${i + 1}`} className="mr-2 text-[13px] font-semibold tracking-normal text-gold tnum before:content-[attr(data-n)]" />
-                      {p.titulo}
-                    </h3>
+                    <span aria-hidden="true" data-n={`0${i + 1}`} className="block font-display text-[2.75rem] font-bold leading-none tracking-[-0.05em] text-gold tnum before:content-[attr(data-n)]" />
+                    <h3 className="mt-2 font-display text-[1.5rem] font-bold leading-[1.08] tracking-[-0.035em]">{p.titulo}</h3>
                     <div className="paso-texto">
                       <div>
                         <p className="pt-2 text-[15px] leading-snug text-paper/85 lg:max-w-[40ch]">{p.texto}</p>
@@ -335,61 +327,44 @@ export default async function Home() {
       </section>
       </Suspense>
 
-      {/* ── ES PARA VOS SI…: los dolores, con foto ───────────── */}
+      {/* ── LO QUE PASA EN EL LOCAL: seis problemas y qué cambia ── */}
       <Suspense>
-      <section id="para-vos" data-tono="noche" className="blk noche grano scroll-mt-24 overflow-hidden py-14 md:py-24">
+      <section id="problemas" data-tono="noche" className="blk noche grano scroll-mt-24 overflow-hidden py-14 md:py-24">
         <Container>
-          <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between md:gap-10">
-            <h2 data-reveal="blur" className="t-mega">
+          <div className="max-w-3xl">
+            <h2 data-reveal="blur" className="t-mega text-balance">
               {paraVos.titular}
             </h2>
             <p
               data-reveal="blur"
               style={{ "--reveal-delay": "120ms" } as React.CSSProperties}
-              className="t-lead max-w-[34ch] text-paper/80 md:pb-2"
+              className="t-lead mt-4 max-w-[44ch] text-paper/80"
             >
               {paraVos.bajada}
             </p>
           </div>
-        </Container>
-        <div className="dolores-wrap mt-7 md:mt-12" data-reveal>
-          <div className="dolores">
-            {[0, 1].map((copia) => (
-              <ul key={copia} aria-hidden={copia === 1 ? true : undefined}>
-                {paraVos.dolores.map((d) => (
-                  <li key={d.etiqueta}>
-                    <article
-                      tabIndex={copia === 0 ? 0 : -1}
-                      className="dolor relative flex h-[460px] w-[78vw] max-w-[330px] flex-col justify-end overflow-hidden rounded-[2rem] bg-ink p-6 outline-offset-4 md:h-[500px] md:w-[360px] md:max-w-none md:p-7"
-                    >
-                      <Image src={d.foto.src} alt={copia === 0 ? d.foto.alt : ""} fill sizes="360px" className="object-cover" />
-                      <span aria-hidden="true" className="velo absolute inset-0" />
-                      <span className="vidrio absolute left-5 top-5 rounded-full px-3.5 py-1.5 text-[13px] font-bold">{d.etiqueta}</span>
-                      {/* La segunda copia es solo el loop visual: no suma headings repetidos. */}
-                      {copia === 0 ? (
-                        <h3 className="relative font-display text-[1.5rem] font-semibold leading-[1.12] tracking-[-0.035em] text-paper/80 md:text-[1.625rem]">
-                          {d.dolor} <b className="font-bold text-paper">{d.remate}</b>
-                        </h3>
-                      ) : (
-                        <p className="relative font-display text-[1.5rem] font-semibold leading-[1.12] tracking-[-0.035em] text-paper/80 md:text-[1.625rem]">
-                          {d.dolor} <b className="font-bold text-paper">{d.remate}</b>
-                        </p>
-                      )}
-                      <div className="dolor-solucion relative">
-                        <div>
-                          <p className="flex gap-2 pt-3 text-[15px] leading-snug text-paper">
-                            <Glifo id="check" size={18} className="mt-0.5 shrink-0 text-gold" />
-                            {d.solucion}
-                          </p>
-                        </div>
-                      </div>
-                    </article>
-                  </li>
-                ))}
-              </ul>
+          <ul data-reveal-hijos className="carrusel mt-7 grid gap-4 md:mt-12 md:grid-cols-2 lg:grid-cols-3">
+            {paraVos.dolores.map((d) => (
+              <li key={d.etiqueta}>
+                <article className="flex h-full flex-col overflow-hidden rounded-[2rem] bg-paper/[0.08] ring-1 ring-inset ring-paper/15">
+                  <div className="relative aspect-[16/10] overflow-hidden bg-ink">
+                    <Image src={d.foto.src} alt={d.foto.alt} fill sizes="(min-width: 1024px) 400px, (min-width: 768px) 46vw, 82vw" className="object-cover" />
+                    <span className="absolute left-4 top-4 rounded-full bg-gold px-3 py-1 text-[13px] font-bold text-ink">{d.etiqueta}</span>
+                  </div>
+                  <div className="flex flex-1 flex-col p-6 md:p-7">
+                    <h3 className="font-display text-[1.375rem] font-semibold leading-[1.14] tracking-[-0.035em] text-paper/80 md:text-[1.5rem]">
+                      {d.dolor} <b className="font-bold text-paper">{d.remate}</b>
+                    </h3>
+                    <p className="mt-4 flex gap-2 border-t border-paper/15 pt-4 text-[15px] leading-snug text-paper/90">
+                      <Glifo id="check" size={18} className="mt-0.5 shrink-0 text-gold" />
+                      {d.solucion}
+                    </p>
+                  </div>
+                </article>
+              </li>
             ))}
-          </div>
-        </div>
+          </ul>
+        </Container>
       </section>
       </Suspense>
 
@@ -590,41 +565,21 @@ export default async function Home() {
       </section>
       </Suspense>
 
-      {/* ── FAQ: título fijo a la izquierda, tarjetas a la derecha ── */}
+      {/* ── FAQ: una columna centrada y, al pie, el contacto ──── */}
       <Suspense>
-      <section id="preguntas" className={pad}>
+      <section id="faq" className={cn("scroll-mt-24", pad)}>
         <Container>
-          <div className="grid gap-9 lg:grid-cols-[minmax(0,0.82fr)_minmax(0,1.18fr)] lg:gap-16">
-            <div className="lg:sticky lg:top-28 lg:self-start">
-              <h2 data-reveal="blur" className="t-mega">
-                {faqHome.titular}{" "}
-                <br />
-                {faqHome.titular2}
-              </h2>
-              <p data-reveal="blur" className="t-lead mt-4 max-w-[34ch] text-muted">
-                {faqHome.bajada}
-              </p>
-              <div
-                data-reveal
-                className="foto-a relative mt-9 hidden min-h-[300px] flex-col justify-end overflow-hidden bg-ink p-7 text-paper lg:flex"
-              >
-                <Image src={faqHome.foto.src} alt={faqHome.foto.alt} fill sizes="480px" className="object-cover" />
-                <span aria-hidden="true" className="velo absolute inset-0" />
-                <h3 className="relative font-display text-[1.625rem] font-bold leading-tight tracking-[-0.035em]">{faqHome.otra}</h3>
-                <p className="relative mt-1.5 max-w-[30ch] text-[15px] text-paper/85">{faqHome.otraBajada}</p>
-                <Button href={site.urls.whatsapp} variant="oro" size="md" arrow className="relative mt-4 self-start">
-                  {faqHome.otraCta}
-                </Button>
+          <Titulo titulo={`${faqHome.titular} ${faqHome.titular2}`} bajada={faqHome.bajada} />
+          <div data-reveal className="mx-auto mt-9 max-w-3xl md:mt-14">
+            <Faq items={faqsHome} inicial={6} variante="tarjetas" />
+            <div className="mt-8 flex flex-col gap-4 rounded-[2rem] bg-surface p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
+              <div>
+                <h3 className="font-display text-[1.375rem] font-bold leading-tight tracking-[-0.035em]">{faqHome.otra}</h3>
+                <p className="mt-1 text-[15px] text-muted">{faqHome.otraBajada}</p>
               </div>
-            </div>
-            <div data-reveal style={{ "--reveal-delay": "100ms" } as React.CSSProperties}>
-              <Faq items={faqsHome} inicial={6} variante="tarjetas" />
-              <p className="mt-6 text-muted lg:hidden">
-                {faqHome.otra}{" "}
-                <a href={site.urls.whatsapp} className="font-bold text-brand underline-offset-4 hover:underline">
-                  Escribinos por WhatsApp
-                </a>
-              </p>
+              <Button href={site.urls.whatsapp} variant="primary" size="md" arrow className="w-full shrink-0 sm:w-auto">
+                {faqHome.otraCta}
+              </Button>
             </div>
           </div>
         </Container>

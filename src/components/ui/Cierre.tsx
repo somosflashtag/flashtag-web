@@ -5,7 +5,7 @@ import { Confeti, type Pieza } from "./Confeti";
 
 /**
  * El cierre de TODA página: último bloque antes del footer. Titular gigante,
- * una bajada y los dos CTAs del sitio, con confeti. Va a todo el ancho, con
+ * una bajada y los dos CTAs del sitio, con las formas de marca. Va a todo el ancho, con
  * las esquinas de arriba redondeadas, y abajo termina en `ink` liso para
  * fundirse con el footer: cierre y footer se leen como una sola pieza.
  *
@@ -17,14 +17,12 @@ import { Confeti, type Pieza } from "./Confeti";
  * WhatsApp). Sobre este fondo: `variant="oro"` y `variant="claro"`.
  */
 const piezas: Pieza[] = [
-  { pos: "left-[4%] top-[8%]", lado: 60, tono: "gold", giro: -14, soloMd: true },
-  { pos: "left-[2%] top-[44%]", lado: 104, tono: "gold", giro: 12, soloMd: true },
-  { pos: "left-[9%] top-[80%]", lado: 40, tono: "coral", giro: -8 },
-  { pos: "right-[5%] top-[10%]", lado: 44, tono: "coral", giro: 10 },
-  { pos: "right-[3%] top-[46%]", lado: 82, tono: "coral", giro: 8, soloMd: true },
-  { pos: "right-[11%] top-[78%]", lado: 38, tono: "gold", giro: 22, soloMd: true },
-  { pos: "left-[48%] top-[6%]", lado: 16, tono: "paper", giro: 16 },
-  { pos: "right-[26%] top-[90%]", lado: 18, tono: "teal", giro: 30 },
+  { forma: "destello", pos: "left-[3%] top-[12%]", lado: 150, tono: "gold", soloMd: true },
+  { forma: "onda", pos: "right-[4%] top-[58%]", lado: 170, tono: "teal", giro: -8, soloMd: true },
+  { forma: "chispa", pos: "right-[9%] top-[9%]", lado: 58, tono: "coral" },
+  { forma: "media", pos: "left-[7%] top-[76%]", lado: 84, tono: "coral", giro: 24, soloMd: true },
+  { forma: "chispa", pos: "right-[22%] top-[84%]", lado: 26, tono: "paper", giro: 12 },
+  { forma: "pildora", pos: "left-[44%] top-[3%]", lado: 46, tono: "brand", giro: -18, soloMd: true },
 ];
 
 export function Cierre({

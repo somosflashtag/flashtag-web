@@ -801,7 +801,7 @@ html[data-reveal="on"] [data-reveal-hijos].is-in > * {
    HOME FLUIDA (2026-12)
    La home deja de ser una pila de pantallas que encajan y pasa a ser
    una sola página que fluye: titulares enormes y apretados, bloques
-   oscuros con grano, fotos con esquinas orgánicas, confeti de marca y
+   oscuros con grano, fotos con forma de globo o de arco, formas de marca y
    textos que entran desenfocados y se aclaran al llegar.
    Todo sale de los tokens del @theme. Nada de hex sueltos.
    ============================================================ */
@@ -905,15 +905,16 @@ html[data-reveal="on"] [data-reveal-hijos].is-in > * {
     backdrop-filter: blur(8px);
   }
 
-  /* Fotos con una esquina exagerada, como recortadas a mano. */
+  /* Fotos recortadas con las formas del manual: el globo de diálogo (tres
+     esquinas bien redondas y una en punta) y el arco. */
   .foto-a {
-    border-radius: 1.75rem 1.75rem 38% 1.75rem / 1.75rem 1.75rem 30% 1.75rem;
+    border-radius: min(4.5rem, 26%) min(4.5rem, 26%) 0.625rem min(4.5rem, 26%);
   }
   .foto-b {
-    border-radius: 38% 1.75rem 1.75rem 1.75rem / 30% 1.75rem 1.75rem 1.75rem;
+    border-radius: 999px 999px 1.75rem 1.75rem;
   }
   .foto-c {
-    border-radius: 2rem 2rem 2rem 34% / 2rem 2rem 2rem 28%;
+    border-radius: min(4.5rem, 26%) min(4.5rem, 26%) min(4.5rem, 26%) 0.625rem;
   }
 
   /* Velo para leer texto blanco encima de una foto. */
@@ -956,51 +957,48 @@ html[data-reveal="on"] [data-reveal="blur"].is-in {
   filter: blur(0);
 }
 
-/* ── Confeti: cuadraditos redondeados de la paleta, a la deriva. ── */
+/* ── Formas de marca (destello, chispa, onda…), a la deriva. ── */
 @keyframes ft-deriva {
   from {
-    transform: translate3d(0, 0, 0) rotate(var(--giro, 12deg));
+    transform: translate3d(0, 0, 0) rotate(var(--giro, 0deg));
   }
   to {
-    transform: translate3d(var(--dx, 6px), var(--dy, -18px), 0) rotate(calc(var(--giro, 12deg) + 10deg));
+    transform: translate3d(var(--dx, 6px), var(--dy, -14px), 0) rotate(calc(var(--giro, 0deg) + 16deg));
   }
 }
-.conf {
+.forma {
   position: absolute;
-  border-radius: 28%;
-  background: currentColor;
-  box-shadow: 0 18px 40px -8px color-mix(in srgb, currentColor 65%, transparent);
-  transform: rotate(var(--giro, 12deg));
-  animation: ft-deriva var(--t, 7s) ease-in-out infinite alternate;
+  overflow: visible;
+  transform: rotate(var(--giro, 0deg));
+  animation: ft-deriva var(--t, 9s) ease-in-out infinite alternate;
   pointer-events: none;
 }
 
-/* ── Frase que rota en el titular del hero. ── */
+/* ── Frase que rota en el titular del hero: va adentro de una etiqueta
+   dorada (el "tag"), apenas torcida, y las frases se funden adentro. ── */
 .rota {
   display: inline-grid;
   justify-items: center;
+  margin-top: 0.14em;
+  padding: 0.06em 0.42em 0.1em;
+  border-radius: 0.3em;
+  background: var(--color-gold);
+  color: var(--color-ink);
+  rotate: -1.5deg;
 }
 .rota > span {
   grid-area: 1 / 1;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.22em;
   white-space: nowrap;
   opacity: 0;
-  translate: 0 0.45em;
-  filter: blur(12px);
+  scale: 0.94;
   transition:
-    opacity 600ms cubic-bezier(0.22, 1, 0.36, 1),
-    translate 700ms cubic-bezier(0.22, 1, 0.36, 1),
-    filter 600ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-.rota > span[data-estado="sale"] {
-  translate: 0 -0.45em;
+    opacity 380ms ease-out,
+    scale 380ms ease-out;
 }
 .rota > span[data-estado="on"] {
   opacity: 1;
-  translate: 0 0;
-  filter: blur(0);
+  scale: 1;
+  transition-delay: 160ms;
 }
 
 /* ── Hero: las fotos se van corriendo al bajar (parallax nativo). ── */
@@ -1016,13 +1014,6 @@ html[data-reveal="on"] [data-reveal="blur"].is-in {
     animation-range: 0 100vh;
   }
 }
-
-/* ── Anillo del "mirá cómo funciona". ── */
-@keyframes ft-cae {
-  0%, 100% { transform: translateY(-3px); }
-  50% { transform: translateY(4px); }
-}
-.ft-cae { animation: ft-cae 1.8s ease-in-out infinite; }
 
 /* ── Cómo funciona: cuatro tarjetas, la que mirás se ensancha. ── */
 @media (min-width: 1024px) {
@@ -1070,80 +1061,6 @@ html[data-reveal="on"] [data-reveal="blur"].is-in {
   }
 }
 
-/* ── "Es para vos si…": fila de tarjetas con foto.
-   Con mouse corre sola y se frena al pasar por encima; con el dedo
-   se desliza. ── */
-.dolores {
-  display: flex;
-  gap: 1.25rem;
-  overflow-x: auto;
-  overscroll-behavior-x: contain;
-  scroll-snap-type: x mandatory;
-  scroll-padding-inline: 1.25rem;
-  padding: 0.5rem 1.25rem 1rem;
-  scrollbar-width: none;
-}
-.dolores::-webkit-scrollbar {
-  display: none;
-}
-.dolores > ul {
-  display: flex;
-  gap: 1.25rem;
-}
-.dolores > ul > li {
-  scroll-snap-align: start;
-}
-.dolores > ul[aria-hidden="true"] {
-  display: none;
-}
-.dolor .dolor-solucion {
-  display: grid;
-  grid-template-rows: 1fr;
-}
-.dolor .dolor-solucion > * {
-  overflow: hidden;
-}
-@media (hover: hover) and (min-width: 768px) and (prefers-reduced-motion: no-preference) {
-  .dolores-wrap {
-    overflow: hidden;
-  }
-  .dolores {
-    width: max-content;
-    overflow: visible;
-    padding-inline: 0;
-    gap: 0;
-    animation: ft-marquee 70s linear infinite;
-  }
-  .dolores > ul {
-    padding-right: 1.25rem;
-  }
-  .dolores > ul[aria-hidden="true"] {
-    display: flex;
-  }
-  .dolores-wrap:hover .dolores,
-  .dolores-wrap:focus-within .dolores {
-    animation-play-state: paused;
-  }
-  .dolor .dolor-solucion {
-    grid-template-rows: 0fr;
-    opacity: 0;
-    transition:
-      grid-template-rows 500ms cubic-bezier(0.22, 1, 0.36, 1),
-      opacity 400ms var(--ease-ft);
-  }
-  .dolor:hover .dolor-solucion,
-  .dolor:focus-within .dolor-solucion {
-    grid-template-rows: 1fr;
-    opacity: 1;
-  }
-  .dolor img {
-    transition: scale 900ms cubic-bezier(0.22, 1, 0.36, 1);
-  }
-  .dolor:hover img {
-    scale: 1.06;
-  }
-}
-
 /* ── Rubros: lo que entra al cambiar de pestaña. ── */
 @keyframes ft-entra {
   from {
@@ -1165,8 +1082,7 @@ html[data-reveal="on"] [data-reveal="blur"].is-in {
   html[data-reveal="on"] [data-reveal="blur"] {
     filter: none;
   }
-  .conf,
-  .ft-cae,
+  .forma,
   .ft-entra,
   .ft-sube {
     animation: none;
