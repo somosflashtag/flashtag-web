@@ -16,7 +16,7 @@ const TEAL = "#0094a5";
 const GOLD = "#ffc64a";
 const CORAL = "#db4f45";
 
-/** El confeti del sistema visual: cuadraditos redondeados en los acentos del manual. */
+/** Las formas del sistema visual: chispas de cuatro puntas (Manual de Marca, p. 22) en los acentos. */
 const CONFETI = [
   { left: 742, top: 64, lado: 56, color: GOLD, giro: 14 },
   { left: 1086, top: 474, lado: 84, color: CORAL, giro: -10 },
@@ -64,19 +64,15 @@ export function ogImage({
           }}
         />
         {CONFETI.map((c) => (
-          <div
+          <svg
             key={`${c.left}-${c.top}`}
-            style={{
-              position: "absolute",
-              left: c.left,
-              top: c.top,
-              width: c.lado,
-              height: c.lado,
-              borderRadius: c.lado * 0.28,
-              background: c.color,
-              transform: `rotate(${c.giro}deg)`,
-            }}
-          />
+            viewBox="0 0 100 100"
+            width={c.lado}
+            height={c.lado}
+            style={{ position: "absolute", left: c.left, top: c.top, transform: `rotate(${c.giro}deg)` }}
+          >
+            <path d="M50 0C50 30 70 50 100 50 70 50 50 70 50 100 50 70 30 50 0 50 30 50 50 30 50 0Z" fill={c.color} />
+          </svg>
         ))}
         <div
           style={{

@@ -66,13 +66,13 @@ export const loop = {
 };
 
 /**
- * "FlashTag es para vos si…": el dolor en la voz del dueño y, al pasar por
- * encima, cómo lo resuelve la app. Cada solución es una función que existe
+ * Los problemas del local: el dolor en la voz del dueño y, abajo, cómo lo
+ * resuelve la app. Cada solución es una función que existe
  * (pilares, más abajo): si la app deja de hacerlo, se borra de acá.
  */
 export const paraVos = {
-  titular: "FlashTag es para vos si…",
-  bajada: "Si te pasa alguna de estas cosas en el local, FlashTag se hizo pensando en vos.",
+  titular: "Lo que pasa en cualquier local",
+  bajada: "Y lo que cambia el día que ponés el cartel en el mostrador.",
   dolores: [
     {
       etiqueta: "Reseñas",
@@ -321,8 +321,8 @@ export const rubrosIntro = {
 export const faqHome = {
   titular: "Preguntas",
   titular2: "frecuentes",
-  bajada: "Lo que más nos preguntan los dueños antes de poner el cartel.",
-  otra: "¿Te quedó otra duda?",
+  bajada: "Las dudas más comunes antes de poner el cartel.",
+  otra: "¿No está tu pregunta?",
   otraBajada: "Escribinos por WhatsApp. Te responde una persona del equipo.",
   otraCta: "Escribinos",
   foto: fotos.panaderia,

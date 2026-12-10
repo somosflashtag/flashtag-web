@@ -214,7 +214,7 @@ terminación es la home (`src/app/page.tsx`).
 | `Titulo` | Encabezado de sección: h2 `t-mega` que entra desenfocado, con bajada. `claro` sobre `noche`; `alineado="izq"` cuando hay otra columna. |
 | `Button` | Siempre píldora. Sobre claro: `primary` (el CTA), `secondary`, `ghost`. Sobre oscuro: `oro` (el CTA), `claro`, `blanco`. Un solo CTA principal por bloque. |
 | `Cierre` | Último bloque: titular gigante (`titular` + `destacado`), bajada y los dos CTAs del sitio. Cada página puede pasar su texto. |
-| `Confeti` | Cuadraditos de marca que flotan. Solo en hero y cierre. |
+| `Confeti` | Formas del manual que flotan (destello, chispa, onda, media luna, píldora). Solo en hero y cierre. Nunca cuadraditos redondeados sueltos (ver «Parecidos»). |
 
 **Cómo se compone:**
 
@@ -234,8 +234,8 @@ terminación es la home (`src/app/page.tsx`).
   (`bg-paper` sobre un bloque lila o arena, `bg-brand-soft/70` sobre papel).
 - **Chips.** `eyebrow` sobre claro, `eyebrow-noche` sobre oscuro, `vidrio` y
   `vidrio-claro` sobre foto o sobre oscuro.
-- **Fotos.** Solo las de `content/fotos.ts` (§4), con `foto-a`, `foto-b` o
-  `foto-c` para la esquina orgánica.
+- **Fotos.** Solo las de `content/fotos.ts` (§4), con `foto-a` / `foto-c`
+  (globo de diálogo) o `foto-b` (arco). Derechas: no se inclinan.
 - **La app.** Capturas reales vía `components/app/` (§5).
 - **Mobile.** Las listas de tarjetas se deslizan (`carrusel`), los CTAs van
   a todo el ancho y nada baja de 44px de alto.
@@ -250,6 +250,27 @@ terminación es la home (`src/app/page.tsx`).
   «HOME FLUIDA»). No se agrega CSS por página.
 - **Fuera de uso:** `ui/Section`, `.t-display`, `.t-h2`, `.hero-halo`,
   `.cta-final`, `.text-glow`, `.text-glow-warm`. No usarlos en código nuevo.
+
+## Parecidos con otros sitios (10/12/2026)
+
+Qubierto (qubierto.app) nos pasó una auditoría: la home se parecía demasiado a
+la suya, que Tomás había dado como referencia. Se cambió lo que era calcado y
+no se vuelve atrás:
+
+- **Adornos = elementos gráficos del manual** (p. 22: destello, chispa, onda,
+  media luna, píldora, globo). Los cuadraditos redondeados e inclinados son el
+  isotipo de Qubierto: no se usan como adorno.
+- **Hero:** la frase que rota va en una etiqueta dorada (el "tag"), sin ícono
+  adelante; las fotos van derechas, en arco y en globo.
+- **«Lo que pasa en cualquier local»** (`#problemas`, antes `#para-vos`): grilla
+  fija de tarjetas, sin marquesina ni texto que se despliega al pasar el mouse.
+- **FAQ** (`#faq`): una columna, sin numerar, con flecha en vez de «+».
+- No se reusan sus frases («… es para vos si…», «se hizo pensando en vos», «lo
+  que más nos preguntan los dueños», «¿te quedó otra duda?»).
+
+Una referencia sirve para entender qué funciona, no para copiar el armado, los
+textos ni los valores. Si un bloque nuevo sale de mirar otro sitio, se rehace
+con las piezas del kit y los elementos del manual.
 
 ## Performance — piso 95 en celular y escritorio
 
