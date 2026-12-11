@@ -42,3 +42,6 @@ yarn-error.log*
 next-env.d.ts
 .lighthouse
 .blog-senales.json
+
+# Impeccable: ajustes y consentimiento de cada persona
+.impeccable/config.local.json

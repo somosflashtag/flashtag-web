@@ -2,9 +2,17 @@
   "extraKnownMarketplaces": {
     "claude-seo-ai": {
       "source": { "source": "github", "repo": "Hainrixz/claude-seo-ai" }
+    },
+    "taste-skill": {
+      "source": { "source": "github", "repo": "Leonxlnx/taste-skill" }
+    },
+    "impeccable": {
+      "source": { "source": "github", "repo": "pbakaus/impeccable" }
     }
   },
   "enabledPlugins": {
-    "claude-seo-ai@claude-seo-ai": true
+    "claude-seo-ai@claude-seo-ai": true,
+    "taste-skill@taste-skill": true,
+    "impeccable@impeccable": true
   }
 }
