@@ -251,6 +251,28 @@ terminación es la home (`src/app/page.tsx`).
 - **Fuera de uso:** `ui/Section`, `.t-display`, `.t-h2`, `.hero-halo`,
   `.cta-final`, `.text-glow`, `.text-glow-warm`. No usarlos en código nuevo.
 
+## Skills y plugins de Claude (11/12/2026)
+
+En `.claude/settings.json`, además de `claude-seo-ai`, están dos plugins de
+diseño:
+
+- **`taste-skill`**: criterio para sitios de empresa (layout, fotos, copy) y
+  una revisión en un Chrome real. Pide Node 22 y Chrome.
+- **`impeccable`**: vocabulario para criticar, auditar y pulir una interfaz
+  (`/impeccable critique`, `/impeccable audit`, `/impeccable polish`). Su
+  detector automático, que revisa cada archivo de interfaz que se edita, está
+  apagado en `.impeccable/config.json`; se corre a mano con
+  `/impeccable audit`.
+
+Los dos proponen; mandan el sistema visual de arriba y el Manual de Marca. No
+traen paletas, tipografías, piezas ni variantes nuevas: lo que sugieran se
+arma con las piezas de `src/components/ui/`.
+
+Para programar hay skills en `.claude/skills/` (instaladas con el CLI
+`skills`, en `skills-lock.json`): `karpathy-guidelines` (cuatro reglas al
+escribir código), `/grill-me` (preguntas por rondas antes de decidir) y
+`/handoff` (traspaso a otra sesión).
+
 ## Parecidos con otros sitios (10/12/2026)
 
 Qubierto (qubierto.app) nos pasó una auditoría: la home se parecía demasiado a
