@@ -340,6 +340,14 @@ en `flashtag-app/docs/producto/atribucion-y-conversiones.md`. Reglas:
   producto incluidas) con los UTMs; **nunca directo a my.flashtag.tech**.
 - Los CTAs siguen yendo a `site.urls.login`: la cookie viaja sola por ser el
   mismo dominio padre.
+- **Canal «Marca en el producto»** (12/12/2026): los «Creado con / Powered by
+  FlashTag» que ven los clientes de nuestros clientes (reservas, FlashCards,
+  ruletas, Link Pages, landings de QR, mails) traen a la home
+  `?utm_source=powered_by&utm_medium=pie|email&utm_campaign=<origen>`. Los arma
+  `urlFlashTag()` en `flashtag-app/lib/marca-flashtag.ts`; acá no hace falta
+  nada: esta cookie los guarda como cualquier otro `utm_source` y la app los
+  muestra en `/admin/atribucion` como plataforma «Marca en el producto». No
+  cambiar `utm_source=powered_by` de un solo lado.
 
 ## Medición: GTM carga, el código mide (04/12/2026)
 
