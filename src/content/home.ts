@@ -11,21 +11,31 @@ import type { GlifoId } from "@/components/ui/Glifo";
 import { fotos, type Foto } from "./fotos";
 
 export const hero = {
-  titular: "El cartel que",
-  /** Se van turnando en el titular. La primera es la que ve quien no tiene animaciones. */
+  /**
+   * Chip arriba del titular. El hero viejo ("El cartel que…") vendía un cartel;
+   * FlashTag es la app que hay detrás (pedido de Tomás, 12/12/2026).
+   */
+  etiqueta: "Mucho más que un cartel",
+  /** Espacio duro: "tu local" va siempre junto, si no en escritorio "local" queda solo. */
+  titular: "La app para que tu\u00a0local",
+  /**
+   * Se van turnando en el titular. La primera es la que ve quien no tiene animaciones.
+   * Cortas (≤ 18 caracteres): no se parten y a 390px no pueden desbordar.
+   * Solo funciones abiertas a clientes (AGENTS.md §6): reservas sigue en `admins`.
+   */
   frases: [
-    { texto: "junta reseñas", glifo: "estrella" },
-    { texto: "suma seguidores", glifo: "persona" },
-    { texto: "abre tu WhatsApp", glifo: "celular" },
-    { texto: "arma tu club", glifo: "corona" },
-    { texto: "reparte premios", glifo: "ruleta" },
-    { texto: "mide cada escaneo", glifo: "barras" },
+    { texto: "junte reseñas", glifo: "estrella" },
+    { texto: "tenga su club", glifo: "corona" },
+    { texto: "muestre su carta", glifo: "menu" },
+    { texto: "reciba WhatsApps", glifo: "celular" },
+    { texto: "reparta premios", glifo: "ruleta" },
+    { texto: "sepa quién vuelve", glifo: "barras" },
   ] satisfies { texto: string; glifo: GlifoId }[],
   /** El h1 completo, para lectores de pantalla y buscadores. */
   accesible:
-    "El cartel con QR dinámico y NFC que junta reseñas, suma seguidores, abre tu WhatsApp, arma tu club de fidelidad y mide cada escaneo.",
+    "Mucho más que un cartel: FlashTag es la app para que tu local junte reseñas, tenga su programa de fidelidad, muestre su carta digital, reciba más WhatsApps y sepa quién vuelve.",
   bajada:
-    "Tu cliente apoya el celular o escanea el QR dinámico. La app responde tus reseñas de Google con IA, guarda su contacto y lo trae de vuelta con un club en su Wallet.",
+    "El cartel con QR y NFC es la puerta de entrada. Del otro lado hay una app que responde tus reseñas con IA, suma a cada cliente a tu programa de fidelidad, muestra tu carta y te dice qué funciona.",
   checks: ["Sin tarjeta de crédito", "Lo activás en minutos", "Soporte por WhatsApp"],
   activar: "¿Ya tenés tu FlashTag?",
   seguir: "Mirá cómo funciona",
@@ -36,7 +46,7 @@ export const hero = {
 export const loop = {
   titular: "Cómo funciona FlashTag",
   bajada:
-    "Por tu local pasa gente todos los días. Ponés un cartel en el mostrador y, desde ahí, esa gente te deja su reseña, su contacto y vuelve. No hay que instalar nada ni cambiar cómo trabaja tu equipo.",
+    "Por tu local pasa gente todos los días. El cartel la invita a entrar y la app hace el resto: esa gente te deja su reseña, su contacto y vuelve. No hay que instalar nada ni cambiar cómo trabaja tu equipo.",
   pasos: [
     {
       glifo: "cartel",
@@ -72,7 +82,7 @@ export const loop = {
  */
 export const paraVos = {
   titular: "Lo que pasa en cualquier local",
-  bajada: "Y lo que cambia el día que ponés el cartel en el mostrador.",
+  bajada: "Y lo que cambia el día que empezás a usar FlashTag.",
   dolores: [
     {
       etiqueta: "Reseñas",

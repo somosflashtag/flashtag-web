@@ -13,9 +13,9 @@ export const site = {
    * /prensa y /llms.txt: es la respuesta a "¿qué es FlashTag?".
    */
   sobre:
-    "FlashTag es una plataforma argentina de marketing phygital para comercios locales. Combina carteles con QR dinámicos, Link Pages, métricas en tiempo real y respuesta de reseñas de Google con IA, en una sola app.",
+    "FlashTag es una plataforma argentina de marketing phygital para comercios locales. Combina carteles con QR dinámicos y NFC con una app que responde reseñas de Google con IA, arma programas de fidelidad en la Wallet, publica la carta digital y Link Pages, y mide cada visita en tiempo real.",
   description:
-    "Plataforma de marketing phygital para comercios locales: QR dinámicos, Link Pages, métricas y reseñas de Google respondidas con IA.",
+    "Plataforma de marketing phygital para comercios locales: reseñas de Google respondidas con IA, programa de fidelidad, carta digital, QR dinámicos y métricas.",
 
   urls: {
     app: "https://my.flashtag.tech",

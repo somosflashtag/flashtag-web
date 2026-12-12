@@ -51,9 +51,9 @@ import { faqSchema, pageMeta, softwareSchema, SOFTWARE_ID, webPageSchema } from 
 import { cn } from "@/lib/cn";
 
 export const metadata = pageMeta({
-  title: "Carteles QR dinámicos y NFC con reseñas IA para tu local — FlashTag",
+  title: "App para tu local: reseñas con IA, fidelidad y QR dinámicos — FlashTag",
   description:
-    "Carteles con QR dinámicos y NFC conectados a una app: reseñas de Google respondidas con IA, contactos, club de fidelidad en la Wallet y métricas. Probala gratis.",
+    "Mucho más que un cartel: la app para tu local que responde reseñas de Google con IA, arma tu programa de fidelidad en la Wallet, publica tu carta digital y mide cada visita. Probala gratis.",
   path: "/",
 });
 
@@ -133,6 +133,9 @@ export default async function Home() {
           <div className="mx-auto max-w-[760px] pt-[104px] text-center md:pt-[136px] xl:pt-[148px]">
             {/* El h1 trae solo la oración completa; el titular que rota es visual y va aparte,
                 así buscadores y lectores no leen las seis frases pegadas. */}
+            <p aria-hidden="true" className="eyebrow-noche ft-llega mb-5">
+              {hero.etiqueta}
+            </p>
             <h1 className="sr-only">{hero.accesible}</h1>
             <div
               aria-hidden="true"
