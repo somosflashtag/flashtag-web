@@ -107,7 +107,7 @@ export const planes: Plan[] = [
       { label: "Hasta 3 ruletas de premios", incluido: true },
       { label: "Hasta 10 FlashCards", incluido: true, nota: "una por vendedor" },
       { label: "Menú o carta digital", incluido: true },
-      { label: "Reservas online", incluido: true, nota: "mesas, turnos y clases, con lista de espera" },
+      { label: "Reservas online", incluido: true, nota: "1 agenda: mesas, turnos o clases" },
       { label: "Filtro de reseñas negativas", incluido: true, nota: "se activa en los carteles de tus sucursales" },
       { label: "Programa de fidelidad", incluido: true, nota: "hasta 250 miembros activos" },
       { label: "Asesoramiento en SEO local", incluido: true },
@@ -138,7 +138,7 @@ export const planes: Plan[] = [
       { label: "Hasta 10 ruletas de premios", incluido: true },
       { label: "Hasta 20 FlashCards", incluido: true, nota: "una por vendedor" },
       { label: "Menú o carta digital", incluido: true },
-      { label: "Reservas online", incluido: true, nota: "mesas, turnos y clases, con lista de espera" },
+      { label: "Reservas online", incluido: true, nota: "3 agendas: una por sucursal o por profesional" },
       { label: "Filtro de reseñas negativas", incluido: true, nota: "se activa en los carteles de tus sucursales" },
       { label: "Programa de fidelidad", incluido: true, nota: "hasta 2.500 miembros activos" },
       { label: "Asesoramiento en SEO local", incluido: true },
@@ -170,7 +170,7 @@ export const planes: Plan[] = [
       { label: "Hasta 50 ruletas de premios", incluido: true },
       { label: "Hasta 50 FlashCards", incluido: true, nota: "una por vendedor" },
       { label: "Menú o carta digital", incluido: true },
-      { label: "Reservas online", incluido: true, nota: "mesas, turnos y clases, con lista de espera" },
+      { label: "Reservas online", incluido: true, nota: "10 agendas" },
       { label: "Filtro de reseñas negativas", incluido: true, nota: "se activa en los carteles de tus sucursales" },
       { label: "Programa de fidelidad", incluido: true, nota: "hasta 10.000 miembros activos" },
       { label: "Asesoramiento en SEO local", incluido: true },
@@ -260,6 +260,7 @@ const filaPorFeature: Record<string, RegExp> = {
   ruleta: /ruleta/i,
   flashcard: /FlashCards?$/,
   fidelidad: /Programa de fidelidad/,
+  reservas: /Reservas online/,
 };
 
 /**

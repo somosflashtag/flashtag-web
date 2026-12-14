@@ -153,7 +153,22 @@ Starter), Ficha de Google (`ficha_completa`, todos) y FlashCard
 (`flashcard_enabled`, todos) tienen página propia. **No se venden** hasta que
 se abran: los cobros con Mercado Pago (`mercadopago_integracion`, solo
 administradores) y «eliminar reseñas» (en la app es una pantalla de
-demostración). La carta digital (`carta_digital`) está abierta desde Starter
+demostración).
+**Reservas** (`reservas`, abierto desde Starter el 14/12/2026 por decisión de
+Tomás) tiene página en `/producto/reservas` y entra en los rubros: mesas,
+turnos y clases, recordatorio y lista de espera **por mail**, plano de mesas,
+historial del cliente y pedido de reseña después de la visita. Topes de
+agendas: Starter 1, Full 3, Evolution 10. **No se vende** lo que cuelga de
+flags cerrados o pendientes: la seña y el cobro de packs con Mercado Pago,
+Google Calendar (`reservas_google_calendar`), WhatsApp, Reserve with Google y
+sectores. Todavía no tiene captura (el sembrador de Café Rivas no siembra
+reservas): su hero va en una columna y no está en los pilares de la home.
+**Páginas de rubro** (14/12/2026): además del setup, cada rubro tiene
+`soluciones` (problema del dueño → qué hace la app → qué cambia) y un bloque
+de Google y estadísticas (`google.busquedas`: ejemplos de palabras clave para
+medir en Maps; `medicion`: lo que ve en el panel). Se escriben con lo que la
+app hace hoy: si una función cambia, se corrige ahí.
+La carta digital (`carta_digital`) está abierta desde Starter
 (confirmado por Tomás el 30/11/2026; coincide con `planes.ts`) y tiene página
 en `/producto/carta-digital`, con la captura `tel-carta`: lo que ve el
 cliente al escanear (secciones, platos y precios), sin prometer funciones que

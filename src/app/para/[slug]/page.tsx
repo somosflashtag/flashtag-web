@@ -231,7 +231,7 @@ function TarjetaSolucion({ s, i }: { s: Solucion; i: number }) {
           href={`/producto/${feature.slug}`}
           className="mt-auto inline-flex min-h-11 items-center gap-2 pt-5 text-[15px] font-bold text-brand underline-offset-4 hover:underline"
         >
-          Ver {feature.nombre.toLowerCase()} <Flecha />
+          Ver {feature.nombre.charAt(0).toLowerCase() + feature.nombre.slice(1)} <Flecha />
         </Link>
       )}
     </article>
