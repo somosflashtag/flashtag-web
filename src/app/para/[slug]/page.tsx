@@ -16,7 +16,7 @@ import { casosPublicables } from "@/content/casos";
 import { featurePorSlug } from "@/content/features";
 import { rubrosIntro } from "@/content/home";
 import { planes } from "@/content/planes";
-import { paginasRubro, type Momento, type PaginaRubro, type PiezaSetup } from "@/content/rubros";
+import { paginasRubro, type Momento, type PaginaRubro, type PiezaSetup, type Solucion } from "@/content/rubros";
 import { mapaAbierto } from "@/lib/mapa";
 import { pageMeta, SOFTWARE_ID } from "@/lib/seo";
 import { cta, site } from "@/lib/site";
@@ -203,6 +203,104 @@ function Pieza({ pieza: s, i }: { pieza: PiezaSetup; i: number }) {
   );
 }
 
+/* ── Soluciones: el problema del dueño y qué hace la app ──────────── */
+
+/** Pastilla del ícono: los tres tonos que sostienen un ícono blanco (ver tonosMomento). */
+const tonosSolucion = ["bg-brand", "bg-teal", "bg-coral"];
+
+function TarjetaSolucion({ s, i }: { s: Solucion; i: number }) {
+  const feature = s.feature ? featurePorSlug(s.feature) : undefined;
+  return (
+    <article className="relative flex h-full flex-col rounded-[2rem] bg-paper p-6 md:p-7">
+      <div className="flex items-center gap-3">
+        <span className={cn("flex size-11 shrink-0 items-center justify-center rounded-2xl text-paper", tonosSolucion[i % tonosSolucion.length])}>
+          <Glifo id={s.glifo} size={20} />
+        </span>
+        <span className="text-[13px] font-bold uppercase tracking-[0.08em] text-brand">{s.etiqueta}</span>
+      </div>
+      <h3 className="mt-5 font-display text-[1.375rem] font-bold leading-[1.12] tracking-[-0.035em]">{s.problema}</h3>
+      <p className="mt-3 text-[15px] leading-relaxed text-muted">{s.solucion}</p>
+      <p className="mt-5 flex items-start gap-2.5 text-[15px] font-semibold leading-snug">
+        <span className="mt-px flex size-6 shrink-0 items-center justify-center rounded-full bg-brand-soft text-brand">
+          <Glifo id="check" size={14} />
+        </span>
+        {s.resultado}
+      </p>
+      {feature && (
+        <Link
+          href={`/producto/${feature.slug}`}
+          className="mt-auto inline-flex min-h-11 items-center gap-2 pt-5 text-[15px] font-bold text-brand underline-offset-4 hover:underline"
+        >
+          Ver {feature.nombre.toLowerCase()} <Flecha />
+        </Link>
+      )}
+    </article>
+  );
+}
+
+/* ── Google y los números ──────────────────────────────────────────── */
+
+function BloqueGoogle({ r }: { r: PaginaRubro }) {
+  return (
+    <div className="grid gap-4 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)]">
+      <article data-reveal className="dato-brand relative flex flex-col overflow-hidden rounded-[2rem] p-7 text-paper md:p-9">
+        <Glifo id="lupa" size={220} className="pointer-events-none absolute -right-10 -top-10 rotate-[12deg] text-paper/15" />
+        <span className="vidrio-claro relative inline-flex w-fit items-center gap-2 rounded-full px-3 py-1.5 text-[13px] font-semibold">
+          <Glifo id="ubicacion" size={14} /> Google Maps
+        </span>
+        <h3 className="relative mt-5 max-w-[24ch] font-display text-[1.75rem] font-bold leading-[1.08] tracking-[-0.04em] md:text-[2rem]">
+          Las búsquedas que te traen clientes
+        </h3>
+        <p className="relative mt-3 max-w-[52ch] text-[15px] leading-relaxed text-paper/90">{r.google.bajada}</p>
+        <ul className="relative mt-6 flex flex-wrap gap-2" aria-label="Búsquedas de ejemplo">
+          {r.google.busquedas.map((b) => (
+            <li key={b} className="vidrio-claro inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 text-[14px] font-medium">
+              <Glifo id="lupa" size={13} />
+              {b}
+            </li>
+          ))}
+        </ul>
+        <div className="relative mt-auto flex flex-col gap-2 pt-8 sm:flex-row sm:flex-wrap">
+          <Button href="/producto/posicion-en-maps" variant="blanco" size="lg" arrow className="w-full sm:w-auto">
+            Cómo se mide tu puesto
+          </Button>
+          <Button href="/producto/ficha-de-google" variant="claro" size="lg" className="w-full sm:w-auto">
+            Tu ficha de Google
+          </Button>
+        </div>
+      </article>
+
+      <article data-reveal style={retraso(1, 100)} className="flex flex-col rounded-[2rem] bg-brand-soft/70 p-7 md:p-9">
+        <span className="eyebrow w-fit">
+          <Glifo id="barras" size={13} /> Estadísticas
+        </span>
+        <h3 className="mt-5 font-display text-[1.75rem] font-bold leading-[1.08] tracking-[-0.04em] md:text-[2rem]">
+          Lo que ves en tu panel
+        </h3>
+        <ul className="mt-6 grid gap-4">
+          {r.medicion.map((m) => (
+            <li key={m.titulo} className="flex items-start gap-3.5">
+              <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-paper text-brand">
+                <Glifo id={m.glifo} size={18} />
+              </span>
+              <span>
+                <span className="block font-semibold leading-snug">{m.titulo}</span>
+                <span className="mt-0.5 block text-[15px] leading-snug text-muted">{m.texto}</span>
+              </span>
+            </li>
+          ))}
+        </ul>
+        <Link
+          href="/producto/metricas"
+          className="mt-auto inline-flex min-h-11 items-center gap-2 pt-6 text-[15px] font-bold text-brand underline-offset-4 hover:underline"
+        >
+          Ver todas las métricas <Flecha />
+        </Link>
+      </article>
+    </div>
+  );
+}
+
 /* ── Un día con FlashTag: línea de tiempo en tres tarjetas ─────────── */
 
 /** Pastilla del ícono en las tarjetas claras (ícono blanco: 7.1, 3.9 y 3.6:1). */
@@ -315,6 +413,18 @@ export default async function RubroPage({
         </p>
       </Seccion>
 
+      {/* ── SOLUCIONES: problema por problema ─────────────────── */}
+      <Seccion tono="lila">
+        <Titulo titulo={r.soluciones.titulo} bajada={r.soluciones.bajada} />
+        <ul className="carrusel carrusel-ancho mt-9 grid gap-4 md:mt-14 md:grid-cols-2 lg:grid-cols-3">
+          {r.soluciones.items.map((s, i) => (
+            <li key={s.problema} data-reveal style={retraso(i % 3)}>
+              <TarjetaSolucion s={s} i={i} />
+            </li>
+          ))}
+        </ul>
+      </Seccion>
+
       {/* ── UN DÍA CON FLASHTAG ──────────────────────────────── */}
       <Seccion tono="arena">
         <Titulo titulo={r.dia.titulo} bajada="Así se ve en la práctica, de un momento al siguiente." alineado="izq" />
@@ -332,6 +442,14 @@ export default async function RubroPage({
             </li>
           ))}
         </ol>
+      </Seccion>
+
+      {/* ── GOOGLE Y LOS NÚMEROS ─────────────────────────────── */}
+      <Seccion tono="papel">
+        <Titulo titulo={r.google.titulo} bajada="Lo que buscan tus clientes en Google y lo que pasa en tu local, medido en el mismo panel." />
+        <div className="mt-9 md:mt-14">
+          <BloqueGoogle r={r} />
+        </div>
       </Seccion>
 
       {/* ── CASO + PLAN ──────────────────────────────────────── */}

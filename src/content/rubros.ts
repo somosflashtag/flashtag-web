@@ -45,6 +45,27 @@ export type Momento = {
   foto?: Foto;
 };
 
+/**
+ * Una solución: un problema del rubro, en la voz del dueño, y qué hace la app
+ * con él. Lo que se promete tiene que existir y estar abierto (AGENTS.md §6).
+ */
+export type Solucion = {
+  glifo: GlifoId;
+  /** El tema en una o dos palabras: «Reservas», «Carta», «Google Maps»… */
+  etiqueta: string;
+  /** El problema, como lo diría el dueño. Corto: es el título de la tarjeta. */
+  problema: string;
+  /** Qué hace FlashTag, bajado al rubro. */
+  solucion: string;
+  /** Lo que cambia en el negocio. Sin cifras inventadas (§4). */
+  resultado: string;
+  /** Slug en `features.ts`: la tarjeta lleva a /producto/<slug>. */
+  feature?: string;
+};
+
+/** Qué se mide: una métrica que el dueño ve en el panel. */
+export type Medicion = { glifo: GlifoId; titulo: string; texto: string };
+
 export type PaginaRubro = {
   slug: string;
   /** Clave del rubro en casos.ts. */
@@ -64,7 +85,15 @@ export type PaginaRubro = {
   /** Avisos que se turnan sobre la foto del hero. Demo, no prueba social. */
   actividad: { glifo: GlifoId; titulo: string }[];
   setup: { titulo: string; bajada: string; piezas: PiezaSetup[] };
-  dia: { titulo: string; momentos: Momento[] };
+  /** Cómo ayuda, problema por problema. Entre cuatro y seis. */
+  soluciones: { titulo: string; bajada: string; items: Solucion[] };
+  /**
+   * Google y los números: las búsquedas que conviene medir en Maps (ejemplos
+   * de palabras clave del rubro) y lo que el dueño ve en su panel.
+   */
+  google: { titulo: string; bajada: string; busquedas: string[] };
+  medicion: Medicion[];
+  dia:{ titulo: string; momentos: Momento[] };
   /** Slug en casos.ts del caso a destacar. Sin caso, se muestra la capacidad del plan. */
   caso?: string;
   plan: { ids: Plan["id"][]; texto?: string; claves: string[] };

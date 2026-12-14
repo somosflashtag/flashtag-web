@@ -44,7 +44,9 @@ export type GlifoId =
   | "libro"
   | "edificio"
   | "auto"
-  | "cama";
+  | "cama"
+  | "calendario"
+  | "lupa";
 
 const p = {
   fill: "none",
@@ -163,6 +165,18 @@ const trazos: Record<GlifoId, React.ReactNode> = {
   edificio: <path d="M5 20.5V4.5h9v16M14 9.5h5v11M3 20.5h18M8 8h3M8 11.5h3M8 15h3M16.5 13h.01M16.5 16.5h.01" />,
   auto: <path d="m4.5 13.5 1.7-4.6A2 2 0 0 1 8.1 7.5h7.8a2 2 0 0 1 1.9 1.4l1.7 4.6M3.5 13.5h17v4.5h-17zM6 18v2.5M18 18v2.5M7 15.8h.01M17 15.8h.01" />,
   cama: <path d="M3 19.5V6.5M3 15h18v4.5M21 15v-2.5a3 3 0 0 0-3-3h-7.5V15M6.5 12.5a1.5 1.5 0 1 0 0-.01" />,
+  calendario: (
+    <>
+      <rect x="3.5" y="5" width="17" height="15.5" rx="2.5" />
+      <path d="M3.5 10h17M8 3v4M16 3v4M8.5 14.5l2 2 4-4" />
+    </>
+  ),
+  lupa: (
+    <>
+      <circle cx="10.5" cy="10.5" r="6" />
+      <path d="m15 15 5.5 5.5" />
+    </>
+  ),
 };
 
 export function Glifo({ id, size = 18, className }: { id: GlifoId; size?: number; className?: string }) {
