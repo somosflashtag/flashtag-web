@@ -176,7 +176,7 @@ const base: Omit<Feature, "bajada">[] = [
     corto: "Tu menú en el celular de cada mesa",
     seoTitle: "Carta digital y menú QR para tu restaurante",
     seoDescription:
-      "Tu menú en un QR dinámico: el cliente escanea en la mesa y ve tu carta en el celular. Cambiás platos y precios desde la app, sin reimprimir. Desde el plan Starter.",
+      "Subí tu carta en PDF o en fotos y la IA la arma para el celular. QR por mesa, precios que cambiás sin reimprimir y qué platos se miran más. Desde Starter.",
     faqs: [
       {
         pregunta: "¿Qué es una carta digital con QR dinámico?",
@@ -184,9 +184,19 @@ const base: Omit<Feature, "bajada">[] = [
           "Es tu menú en el celular del cliente: escanea el QR dinámico de la mesa y ve tu carta al instante, sin descargar ninguna app.",
       },
       {
+        pregunta: "¿Tengo que cargar todos los platos a mano?",
+        respuesta:
+          "No. Subís tu carta en PDF o le sacás fotos con el celular y la IA la convierte en una carta para el celular, con categorías, platos y precios. Queda sin publicar hasta que la revisás, y lo que la IA no pudo leer bien queda marcado. También podés subir el PDF tal cual o armarla desde cero.",
+      },
+      {
         pregunta: "¿Puedo cambiar platos y precios sin reimprimir?",
         respuesta:
-          "Sí. Los cambiás desde la app y el cambio se ve en todas las mesas. El QR dinámico impreso sigue siendo el mismo.",
+          "Sí. Los cambiás desde la app y el cambio se ve en todas las mesas. Si sube todo, aplicás un aumento general con vista previa y lo podés deshacer. Un plato que se terminó queda «no disponible» hasta la hora que digas.",
+      },
+      {
+        pregunta: "¿Puedo saber qué platos mira más la gente?",
+        respuesta:
+          "Sí. Ves las visitas a la carta por día y por hora, los platos más vistos y qué mesas la abren más. También cuántos tocaron «Dejanos tu reseña», el WiFi o «Cómo llegar» desde la carta.",
       },
       {
         pregunta: "¿Sirve solo para restaurantes?",
@@ -201,34 +211,110 @@ const base: Omit<Feature, "bajada">[] = [
     titular: "Tu carta, en el celular de cada mesa",
     destacado: "de cada mesa",
     entrada:
-      "Tu cliente escanea el QR dinámico de la mesa y ve tu carta al instante, sin descargar nada. Vos cambiás platos y precios desde la app, y el cambio se ve en todas las mesas.",
+      "Subís tu carta en PDF o en fotos y la IA la arma para el celular, con categorías, platos, precios y fotos. Tu cliente escanea el QR de la mesa y la ve al instante, sin descargar nada.",
     ampliacion:
-      "Como el QR dinámico no cambia, no reimprimís nada cuando sube un precio o sale el plato del día. Y como es un QR dinámico de FlashTag, cada escaneo queda medido en tus métricas.",
-    analogia: "Es la carta de siempre, pero no la volvés a imprimir nunca más.",
+      "Cada mesa tiene su QR, así que la carta sabe dónde está sentado el cliente («Estás en la mesa 12»). Cambiás precios uno por uno o con un aumento general, marcás platos Sin TACC, veganos o recomendados, y sumás un aviso de bienvenida para la promo de la semana. El cliente puede armar su pedido en el celular y mostrárselo al mozo. Y la misma carta la publicás como menú de tu ficha de Google, con un botón.",
+    analogia: "Es la carta de siempre, pero no la volvés a imprimir nunca más y te dice qué platos se miran.",
     casos: [
       "Subir precios sin reimprimir la carta",
       "El plato del día, cargado a la mañana",
-      "La misma carta en las mesas y en tu Link Page",
-      "Saber a qué hora se abre más la carta",
+      "Saber qué platos se miran más y a qué hora",
+      "Que el que busca «sin TACC» o «vegano» lo encuentre en un toque",
+      "La misma carta en las mesas, en tu Link Page y en tu ficha de Google",
     ],
     pasos: [
       {
-        titulo: "Cargás tu carta",
-        texto: "Tus platos y tus precios, desde la app. Sin diseñador ni imprenta.",
+        titulo: "Subís tu carta",
+        texto: "En PDF o en fotos: la IA la arma para el celular y vos la revisás antes de publicar. O la armás desde cero.",
       },
       {
-        titulo: "La conectás al QR dinámico de la mesa",
-        texto: "Un cartel o un sticker de FlashTag en cada mesa, o un QR dinámico donde lo necesites.",
+        titulo: "La conectás a cada mesa",
+        texto: "Un cartel o un sticker de FlashTag por mesa: la carta muestra en qué mesa y en qué local está el cliente.",
       },
       {
-        titulo: "La cambiás cuando quieras",
-        texto: "Un precio nuevo o un plato del día: lo cambiás y ya se ve en todas las mesas.",
+        titulo: "La cambiás y la medís",
+        texto: "Un precio nuevo o un plato del día se ve al toque en todas las mesas. Y ves qué platos se miran más.",
       },
     ],
     mock: "carta",
     glifo: "menu",
     foto: "restaurante",
     planes: ["carta digital"],
+    desde: "Starter",
+  },
+  /* Reservas (14/12/2026): flag `reservas` abierto desde Starter. El copy sale
+     de docs/producto/reservas-v1.md y reservas-v2.md de la app. NO se vende lo
+     que cuelga de flags cerrados: la seña y el cobro de packs con Mercado Pago
+     (`mercadopago_integracion`), Google Calendar (`reservas_google_calendar`),
+     ni lo pendiente (WhatsApp, Reserve with Google, sectores). Los avisos al
+     cliente salen por mail. Todavía sin captura: el hero va en una columna. */
+  {
+    slug: "reservas",
+    nombre: "Reservas online",
+    corto: "Mesas, turnos y clases sin atender el teléfono",
+    seoTitle: "Sistema de reservas online para restaurantes, turnos y clases",
+    seoDescription:
+      "Tus clientes reservan mesa, turno o clase desde el QR, Instagram o Google, sin llamar. Recordatorio por mail, lista de espera y pedido de reseña. Desde Starter.",
+    faqs: [
+      {
+        pregunta: "¿Mis clientes necesitan una cuenta o una app para reservar?",
+        respuesta:
+          "No. Entran a tu página de reservas desde el QR, tu Instagram o tu ficha de Google, eligen día, horario y cuántos son, dejan sus datos y listo. Una pregunta por pantalla.",
+      },
+      {
+        pregunta: "¿Sirve para turnos y clases, o solo para restaurantes?",
+        respuesta:
+          "Sirve para los tres. Hay plantillas para restaurantes y bares (cupo por turno y plano de mesas), para estética y peluquerías (turno con profesional o cabina), para gimnasios y estudios (clases con cupo) y para consultas o reuniones.",
+      },
+      {
+        pregunta: "¿Qué pasa si el cliente no viene?",
+        respuesta:
+          "Le llega un recordatorio por mail antes del turno con un botón para confirmar que va, cambiar el horario o cancelar dentro de tu política. En el panel marcás quién vino y quién no, y ves cuántas ausencias tiene cada cliente.",
+      },
+      {
+        pregunta: "¿Qué pasa cuando un día se llena?",
+        respuesta:
+          "El cliente se anota en la lista de espera y, si se libera un lugar, le llega un mail para reservarlo. Nadie tiene que llamar a nadie.",
+      },
+      {
+        pregunta: "¿Desde qué plan está incluida?",
+        respuesta:
+          "Desde el plan Starter, con una agenda. Full trae tres agendas y Evolution, diez: por ejemplo, una por sucursal o una por profesional.",
+      },
+    ],
+    titular: "Que te reserven sin llamarte, a cualquier hora",
+    destacado: "a cualquier hora",
+    entrada:
+      "Tus clientes reservan mesa, turno o clase desde el QR de tu local, tu Instagram o tu ficha de Google, con tu logo y tus colores. Ven qué días hay lugar, eligen horario y les llega la confirmación por mail.",
+    ampliacion:
+      "Antes del turno reciben un recordatorio para confirmar que van, cambiar el horario o cancelar a tiempo. Si un día se llena, se anotan en la lista de espera y les avisa solo cuando se libera un lugar. Y después de la visita les pide la reseña de Google, que es el momento en que están más contentos.",
+    analogia: "Es una recepcionista que atiende a las tres de la mañana, no se olvida de nadie y además te consigue reseñas.",
+    casos: [
+      "Mesas para el fin de semana, sin el teléfono sonando en pleno servicio",
+      "Turnos con cada profesional, o con «cualquiera disponible»",
+      "Clases con cupo, packs y abonos mensuales",
+      "Menos ausencias, con recordatorio y «confirmo que voy»",
+      "Pedir la reseña al día siguiente de la visita",
+    ],
+    pasos: [
+      {
+        titulo: "Elegís tu plantilla",
+        texto:
+          "Restaurante, estética, gimnasio o consultas. Cargás servicios, mesas o profesionales y tu horario, que se puede traer de tu ficha de Google.",
+      },
+      {
+        titulo: "Compartís tu link",
+        texto: "En el cartel de la mesa, tu Link Page, la bio de Instagram o tu ficha de Google. Cada reserva queda registrada con su origen.",
+      },
+      {
+        titulo: "Atendés desde el panel",
+        texto:
+          "La vista del día con quién llega, el plano de mesas, los sin turno y el historial de cada cliente. Marcás quién vino y el resto sale solo por mail.",
+      },
+    ],
+    glifo: "calendario",
+    foto: "gimnasio",
+    planes: ["reservas"],
     desde: "Starter",
   },
   {
@@ -373,7 +459,7 @@ const base: Omit<Feature, "bajada">[] = [
       {
         pregunta: "¿Puedo exportar los datos?",
         respuesta:
-          "Sí. Desde el plan Starter exportás las métricas a CSV y las abrís en Excel o Google Sheets para cruzarlas con tus ventas. En el plan Free las ves en el panel, sin exportación.",
+          "Sí. Desde el plan Starter exportás las métricas a CSV o Excel y las cruzás con tus ventas. El ranking del equipo también sale en PDF con tu marca. En el plan Free las ves en el panel, sin exportación.",
       },
       {
         pregunta: "¿Desde qué plan puedo ver las métricas?",
@@ -386,12 +472,14 @@ const base: Omit<Feature, "bajada">[] = [
     entrada:
       "FlashTag te muestra cuántos escanean el cartel de Google, cuántos siguen tu Instagram, cuántos giran la ruleta y cuándo lo hacen. Todo en un panel en tiempo real que te dice qué está funcionando en tu local y qué conviene cambiar.",
     ampliacion:
-      "Totales, únicos y visitas; día y hora en un mapa de calor; ciudad, dispositivo y qué producto lo generó.",
+      "Totales, únicos y visitas contra el período anterior; día y hora en un mapa de calor; ciudad, dispositivo y si llegó por QR o por NFC. Si conectás tu ficha de Google, también las palabras con las que te buscaron y cuánto vale cada llamada o cada «cómo llegar». Y cada módulo tiene sus números: los platos más vistos de la carta, las reservas por origen y las ausencias, las reseñas que consiguió cada persona del equipo.",
     casos: [
       "Qué producto genera más interacción",
       "Cuánta gente usa la ruleta cada semana",
       "Cuántos clientes vuelven por la fidelidad",
       "En qué horarios conviene reforzar el local",
+      "Con qué palabras te encuentran en Google",
+      "Qué persona del equipo consigue más reseñas",
     ],
     pasos: [
       {
@@ -579,7 +667,7 @@ const base: Omit<Feature, "bajada">[] = [
     entrada:
       "Elegís una búsqueda, como «café de especialidad» o «peluquería», y FlashTag te muestra en qué puesto aparece tu local en Google Maps desde distintos puntos del barrio, y quién aparece antes que vos en cada uno.",
     ampliacion:
-      "La posición en Maps cambia según dónde está parado el que busca: a dos cuadras podés salir primero y a diez no aparecer. Por eso se mide con una grilla de puntos alrededor de tu local. Con cada medición ves el mapa, qué competidores te ganan y dónde, y recomendaciones para mejorar; a partir de la segunda, también si vas subiendo o bajando. Cada empresa tiene un cupo mensual de mediciones, que se renueva solo.",
+      "La posición en Maps cambia según dónde está parado el que busca: a dos cuadras podés salir primero y a diez no aparecer. Por eso se mide con una grilla de puntos alrededor de tu local. Con cada medición ves el mapa, tu puntaje de visibilidad, hasta dónde llegás en el top 3, el top 20 de cada punto y qué competidores te ganan; a partir de la segunda, también si vas subiendo o bajando. Las recomendaciones te dicen qué tienen los que te ganan (categoría, reseñas, nota) y te llevan a la pantalla donde se arregla. Y la misma búsqueda la replicás en tus otras sucursales. Cada empresa tiene un cupo mensual de mediciones, que se renueva solo.",
     analogia:
       "Es como pararte en cada esquina del barrio, buscar tu rubro en el celular y anotar en qué puesto salís.",
     casos: [
@@ -587,6 +675,7 @@ const base: Omit<Feature, "bajada">[] = [
       "Ver qué competidor te gana en cada punto",
       "Medir si lo que hacés con tu ficha y tus reseñas te hace subir",
       "Seguir una búsqueda todas las semanas, sin acordarte",
+      "Elegir qué palabras clave pelear: «brunch en Palermo» no es lo mismo que «restaurante»",
     ],
     pasos: [
       {
@@ -619,7 +708,7 @@ const base: Omit<Feature, "bajada">[] = [
     titular: "Tu ficha de Google al día y protegida, sin entrar a Google",
     destacado: "sin entrar a Google",
     entrada:
-      "Conectás tu ficha de Google Business y la manejás desde FlashTag: descripción, teléfono, sitio web, horarios, feriados, fotos y publicaciones. Los cambios se publican en Google al guardar.",
+      "Conectás tu ficha de Google Business y la manejás desde FlashTag: descripción, teléfono, web, horarios y feriados, categorías secundarias, atributos, servicios con precio, el menú, fotos y publicaciones de novedades, eventos y ofertas. Los cambios se publican en Google al guardar, en una sucursal o en todas.",
     ampliacion:
       "Además la cuida: cada 15 minutos revisa si alguien cambió tu horario, tu teléfono, tu web, tu descripción o el estado del local, y lo vuelve a como lo dejaste. Si lo que cambió es el nombre, la dirección o la categoría, te avisa. La auditoría le pone una nota sobre 100 a tu ficha, con la lista de qué falta y dónde se arregla. El nombre, la dirección y la categoría principal se siguen cambiando en Google: son cambios sensibles y la app no los toca.",
     analogia: "Es tener a alguien mirando tu vidriera de Google todo el día, que además te dice qué le falta.",
@@ -628,6 +717,8 @@ const base: Omit<Feature, "bajada">[] = [
       "Que nadie te cambie el teléfono o el horario sin que te enteres",
       "Saber qué le falta a tu ficha, con una nota sobre 100",
       "Publicar novedades en Google, o dejarlas programadas",
+      "Sumar categorías y servicios para aparecer en más búsquedas",
+      "Publicar tu carta de FlashTag como menú de la ficha",
     ],
     pasos: [
       {

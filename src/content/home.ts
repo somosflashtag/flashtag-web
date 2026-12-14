@@ -21,10 +21,11 @@ export const hero = {
   /**
    * Se van turnando en el titular. La primera es la que ve quien no tiene animaciones.
    * Cortas (≤ 18 caracteres): no se parten y a 390px no pueden desbordar.
-   * Solo funciones abiertas a clientes (AGENTS.md §6): reservas sigue en `admins`.
+   * Solo funciones abiertas a clientes (AGENTS.md §6): reservas, desde Starter (14/12/2026).
    */
   frases: [
     { texto: "junte reseñas", glifo: "estrella" },
+    { texto: "tome reservas", glifo: "calendario" },
     { texto: "tenga su club", glifo: "corona" },
     { texto: "muestre su carta", glifo: "menu" },
     { texto: "reciba WhatsApps", glifo: "celular" },
@@ -33,7 +34,7 @@ export const hero = {
   ] satisfies { texto: string; glifo: GlifoId }[],
   /** El h1 completo, para lectores de pantalla y buscadores. */
   accesible:
-    "Mucho más que un cartel: FlashTag es la app para que tu local junte reseñas, tenga su programa de fidelidad, muestre su carta digital, reciba más WhatsApps y sepa quién vuelve.",
+    "Mucho más que un cartel: FlashTag es la app para que tu local junte reseñas, tome reservas, tenga su programa de fidelidad, muestre su carta digital, reciba más WhatsApps y sepa quién vuelve.",
   bajada:
     "El cartel con QR y NFC es la puerta de entrada. Del otro lado hay una app que responde tus reseñas con IA, suma a cada cliente a tu programa de fidelidad, muestra tu carta y te dice qué funciona.",
   checks: ["Sin tarjeta de crédito", "Lo activás en minutos", "Soporte por WhatsApp"],
