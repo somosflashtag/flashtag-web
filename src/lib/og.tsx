@@ -120,7 +120,7 @@ export function ogImage({
             </div>
           </div>
           {/* maxWidth: la línea corta antes de la chispa turquesa (x = 690), que si no la pisa. */}
-          <div style={{ fontSize: 22, color: "#b9a8cc", maxWidth: 600 }}>{pie}</div>
+          <div style={{ fontSize: 22, color: "#b9a8cc", maxWidth: 600, textWrap: "balance" }}>{pie}</div>
         </div>
         <div
           style={{
