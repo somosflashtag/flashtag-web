@@ -27,15 +27,28 @@ const CONFETI = [
 export const ogSize = { width: 1200, height: 630 };
 export const ogContentType = "image/png";
 
+/** La línea al pie de la tarjeta cuando la página no trae la suya. */
+const PIE = "QR dinámicos · NFC · Reseñas con IA · Fidelidad";
+
 export function ogImage({
   title,
+  destacado,
   eyebrow = "FlashTag",
   kicker,
+  pie = PIE,
 }: {
   title: string;
+  /** Segunda parte del titular, en dorado: la misma que resalta el hero de la página. */
+  destacado?: string;
   eyebrow?: string;
   kicker?: string;
+  /**
+   * Línea al pie. Las páginas de rubro pasan sus tres claves (16/12/2026, pedido
+   * de Tomás: que la tarjeta de gastronomía no sea igual a la de concesionarios).
+   */
+  pie?: string;
 }) {
+  const largo = title.length + (destacado ? destacado.length + 1 : 0);
   const cell = 220 / QR_PATTERN.length;
   return new ImageResponse(
     (
@@ -93,19 +106,20 @@ export function ogImage({
             )}
             <div
               style={{
-                fontSize: title.length > 60 ? 48 : 60,
+                display: "flex",
+                flexDirection: "column",
+                fontSize: largo > 60 ? 48 : 60,
                 fontWeight: 700,
                 lineHeight: 1.08,
                 letterSpacing: -1.5,
                 color: "white",
               }}
             >
-              {title}
+              <div>{title}</div>
+              {destacado && <div style={{ color: GOLD }}>{destacado}</div>}
             </div>
           </div>
-          <div style={{ fontSize: 22, color: "#b9a8cc" }}>
-            QR dinámicos · NFC · Reseñas con IA · Fidelidad
-          </div>
+          <div style={{ fontSize: 22, color: "#b9a8cc" }}>{pie}</div>
         </div>
         <div
           style={{

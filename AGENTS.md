@@ -390,6 +390,23 @@ están en `flashtag-app/docs/producto/atribucion-y-conversiones.md`. Reglas:
 - A GA4 los eventos van con `send_to`: sin eso no llegan al GA4 que carga GTM.
 - `npm run test:medicion` prueba qué se mide y la cola de la cookie.
 
+## Lo que se ve al compartir un link (16/12/2026)
+
+Título, bajada e imagen de cada página en WhatsApp, LinkedIn, Instagram y X.
+
+- **Toda ruta lleva su `opengraph-image.tsx`** con `ogImage()` (`lib/og.tsx`).
+  No se hereda del segmento de arriba: `/blog/rubro/*` salió sin imagen por eso.
+- **Las páginas de rubro llevan su tarjeta propia**: `resumen` arriba, el titular
+  del hero con el `destacado` en dorado y las tres `claves` al pie. La de
+  gastronomía no es igual a la de concesionarios.
+- **`pageMeta()` le suma " — FlashTag" al título para compartir.** El `template`
+  del layout sólo se aplica al `<title>`; Next no lo usa en `og:title`.
+- **La app y la ayuda se comparten con esta misma cara.** La tarjeta por defecto
+  de my.flashtag.tech es una copia de la de la home (`src/app/opengraph-image.tsx`)
+  y las de ayuda.flashtag.tech repiten el diseño
+  (`flashtag-app/lib/seo/og-flashtag.tsx`). Si cambia la de la home o el diseño
+  de `ogImage()`, se actualiza allá: `flashtag-app/public/og-flashtag.jpg`.
+
 ## Accesibilidad — piso, no aspiración
 
 - Contraste AA (4.5:1 texto normal, 3:1 texto grande). Verificar al cambiar color.

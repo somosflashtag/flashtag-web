@@ -25,6 +25,10 @@ export function pageMeta({
 }): Metadata {
   const url = `${site.domain}${path}`;
   const description = recortar(descripcion);
+  /* El `template` del layout ("%s — FlashTag") sólo se aplica al <title>: Next no
+     lo usa en `openGraph.title`. Sin esto, 58 de las 59 páginas se compartían en
+     WhatsApp y LinkedIn sin la marca en el título (auditoría del 16/12/2026). */
+  const social = title.includes(site.name) ? title : `${title} — ${site.name}`;
 
   /* La imagen OG la genera cada segmento con opengraph-image.tsx (ver lib/og).
      Solo se fuerza una acá cuando la página trae la suya. */
@@ -33,7 +37,7 @@ export function pageMeta({
     description,
     alternates: { canonical: url },
     openGraph: {
-      title,
+      title: social,
       description,
       url,
       siteName: site.name,
@@ -43,7 +47,7 @@ export function pageMeta({
     },
     twitter: {
       card: "summary_large_image",
-      title,
+      title: social,
       description,
       ...(ogImage && { images: [ogImage] }),
     },
