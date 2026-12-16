@@ -119,7 +119,8 @@ export function ogImage({
               {destacado && <div style={{ color: GOLD }}>{destacado}</div>}
             </div>
           </div>
-          <div style={{ fontSize: 22, color: "#b9a8cc" }}>{pie}</div>
+          {/* maxWidth: la línea corta antes de la chispa turquesa (x = 690), que si no la pisa. */}
+          <div style={{ fontSize: 22, color: "#b9a8cc", maxWidth: 600 }}>{pie}</div>
         </div>
         <div
           style={{
