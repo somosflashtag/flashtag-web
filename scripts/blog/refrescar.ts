@@ -47,7 +47,7 @@ async function main() {
       method: "POST",
       headers: { "x-api-key": key, "anthropic-version": "2023-06-01", "content-type": "application/json" },
       body: JSON.stringify({
-        model: process.env.BLOG_MODEL ?? "claude-opus-5-5",
+        model: process.env.BLOG_MODEL?.trim() || "claude-opus-5-5", // vacío si la variable de GitHub no existe
         max_tokens: 800,
         tools: [{ name: "reescribir", description: "Nuevo title y description.", input_schema: { type: "object", required: ["seoTitle", "bajada"], properties: { seoTitle: { type: "string", description: "Máx. 49 caracteres." }, bajada: { type: "string", description: "Entre 110 y 158 caracteres." } } } }],
         tool_choice: { type: "tool", name: "reescribir" },
