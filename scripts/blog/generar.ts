@@ -24,6 +24,7 @@ import { capturas } from "@/content/capturas";
 import { contarPalabras, imagenesPermitidas } from "@/lib/blog-render";
 import { actualizarCatalogo } from "./ayuda";
 import { armarExpediente, CAPTURAS_DE, FOTO_DE_RUBRO } from "./contexto";
+import { guiasEnlazadas, pedirHerramienta, resolverImagenes, type Entrega } from "./modelo";
 import { encargo, HERRAMIENTA, SISTEMA } from "./prompt";
 import { cargarSenales } from "./senales";
 import { elegirTema, CATEGORIA, type Tema } from "./tema";
@@ -33,21 +34,8 @@ const args = process.argv.slice(2);
 const flag = (n: string) => args.includes(`--${n}`);
 const valor = (n: string) => args[args.indexOf(`--${n}`) + 1];
 
-type Entrega = {
-  titulo: string;
-  seoTitle: string;
-  bajada: string;
-  resumen: string;
-  cuerpo: string;
-  faqs: { pregunta: string; respuesta: string }[];
-  ayuda?: string[];
-  minutos: number;
-};
-
 const RAIZ = process.cwd();
 const INDICE = path.join(RAIZ, "src", "content", "blog-auto.json");
-// Con la variable de GitHub sin crear, el workflow pasa BLOG_MODEL vacío: `??` no lo reemplaza y la API rechaza el modelo.
-const MODELO = process.env.BLOG_MODEL?.trim() || "claude-opus-5-5";
 
 const hoyArgentina = () => new Intl.DateTimeFormat("en-CA", { timeZone: "America/Argentina/Buenos_Aires" }).format(new Date());
 
@@ -61,46 +49,6 @@ const slugificar = (t: string) =>
     .slice(0, 70)
     .replace(/-+$/, "");
 
-async function pedirNota(sistema: string, usuario: string): Promise<Entrega> {
-  const key = process.env.ANTHROPIC_API_KEY;
-  if (!key) throw new Error("Falta ANTHROPIC_API_KEY.");
-  const inicio = Date.now();
-  const res = await fetch("https://api.anthropic.com/v1/messages", {
-    method: "POST",
-    headers: { "x-api-key": key, "anthropic-version": "2023-06-01", "content-type": "application/json" },
-    body: JSON.stringify({
-      model: MODELO,
-      // Opus 5.5 piensa siempre y ese razonamiento sale de este mismo tope: con 10.000 la nota podía quedar cortada.
-      max_tokens: 16_000,
-      system: sistema,
-      messages: [{ role: "user", content: usuario }],
-      tools: [HERRAMIENTA],
-      // Opus 5.5 rechaza tool_choice "tool" y "any" (400, 21/12/2026). Con "auto" la llama igual: el prompt dice
-      // «Llamá a la herramienta publicar_nota. No escribas nada fuera de la herramienta.»
-      tool_choice: { type: "auto" },
-    }),
-  });
-  if (!res.ok) throw new Error(`La API respondió ${res.status}: ${(await res.text()).slice(0, 400)}`);
-  const json = (await res.json()) as {
-    content: { type: string; input?: Entrega }[];
-    stop_reason?: string;
-    usage?: { input_tokens: number; output_tokens: number };
-  };
-  console.log(`API: ${Math.round((Date.now() - inicio) / 1000)} s, ${json.usage?.input_tokens ?? "?"} tokens de entrada y ${json.usage?.output_tokens ?? "?"} de salida, stop_reason ${json.stop_reason ?? "?"}.`);
-  const bloque = json.content.find((b) => b.type === "tool_use");
-  if (json.stop_reason !== "tool_use" || !bloque?.input)
-    throw new Error(`La respuesta no trajo la herramienta publicar_nota completa (stop_reason: ${json.stop_reason ?? "?"}).`);
-  return bloque.input;
-}
-
-/** Reemplaza {{imagen:ID}} por Markdown de imagen con su alt oficial. */
-function resolverImagenes(cuerpo: string): string {
-  return cuerpo.replace(/^\s*\{\{imagen:([\w-]+)\}\}\s*$/gm, (_, id: string) => {
-    const img = imagenesPermitidas[id];
-    return img ? `![${img.alt}](${img.src})` : `{{imagen:${id}}}`;
-  });
-}
-
 function portadaDe(tema: Tema, cuerpo: string): Articulo["portada"] {
   const usadas = new Set([...cuerpo.matchAll(/!\[[^\]]*\]\(([^)]+)\)/g)].map((m) => m[1]));
   const foto = FOTO_DE_RUBRO[tema.rubro];
@@ -113,9 +61,7 @@ function portadaDe(tema: Tema, cuerpo: string): Articulo["portada"] {
   return { src, alt, ilustrativa: src.startsWith("/fotos/") };
 }
 
-function armarEntrada(tema: Tema, e: Entrega, cuerpo: string, catalogoUrls: Set<string>, slug: string, hoy: string): Articulo {
-  const enCuerpo = [...cuerpo.matchAll(/\]\((https:\/\/ayuda\.flashtag\.tech\/[^)\s#]+)\)/g)].map((m) => m[1].replace(/\/$/, ""));
-  const urls = [...new Set([...(e.ayuda ?? []), ...enCuerpo])].filter((u) => catalogoUrls.has(u));
+function armarEntrada(tema: Tema, e: Entrega, cuerpo: string, titulos: Map<string, string>, slug: string, hoy: string): Articulo {
   return {
     slug,
     categoria: CATEGORIA[tema.feature] ?? "Guías",
@@ -130,7 +76,7 @@ function armarEntrada(tema: Tema, e: Entrega, cuerpo: string, catalogoUrls: Set<
     tipo: tema.tipo as TipoNota,
     resumen: e.resumen.trim(),
     faqs: e.faqs.map((f) => ({ pregunta: f.pregunta.trim(), respuesta: f.respuesta.trim() })),
-    ayuda: urls.map((u) => ({ titulo: tituloDe(u), url: u })),
+    ayuda: guiasEnlazadas(e.ayuda, cuerpo, titulos),
     portada: portadaDe(tema, cuerpo),
     palabras: contarPalabras(cuerpo),
     autor: autores[articulos.filter((x) => x.generado).length % autores.length].slug,
@@ -138,13 +84,10 @@ function armarEntrada(tema: Tema, e: Entrega, cuerpo: string, catalogoUrls: Set<
   };
 }
 
-let titulos = new Map<string, string>();
-const tituloDe = (u: string) => titulos.get(u) ?? u;
-
 async function main() {
   const hoy = hoyArgentina();
   const catalogo = await actualizarCatalogo();
-  titulos = new Map(catalogo.guias.map((g) => [g.url, g.titulo]));
+  const titulos = new Map(catalogo.guias.map((g) => [g.url, g.titulo]));
   console.log(`Ayuda: ${catalogo.guias.length} guías (${catalogo.origen}).`);
 
   const senales = cargarSenales();
@@ -162,7 +105,6 @@ async function main() {
   }
 
   const slugsBlog = articulos.map((a) => a.slug);
-  const catalogoUrls = new Set(catalogo.guias.map((g) => g.url));
   let entrega: Entrega | null = null;
   let previo: { cuerpo: string; errores: string[] } | undefined;
   let intento = 0;
@@ -172,10 +114,10 @@ async function main() {
     intento++;
     entrega = flag("respuesta")
       ? (JSON.parse(fs.readFileSync(valor("respuesta"), "utf-8")) as Entrega)
-      : await pedirNota(SISTEMA, encargo(tema, texto, previo));
+      : ((await pedirHerramienta(SISTEMA, encargo(tema, texto, previo), [HERRAMIENTA])).datos as Entrega);
     const md = `${resolverImagenes(entrega.cuerpo).trim()}\n`;
     const slug = slugificar(entrega.titulo);
-    const entrada = armarEntrada(tema, entrega, md, catalogoUrls, slug, hoy);
+    const entrada = armarEntrada(tema, entrega, md, titulos, slug, hoy);
     const { errores, avisos } = validarNota(entrada, md, slugsBlog);
     for (const a of avisos) console.log(`  aviso: ${a}`);
     if (errores.length === 0) {
