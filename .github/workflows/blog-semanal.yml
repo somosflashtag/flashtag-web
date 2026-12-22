@@ -20,6 +20,8 @@ name: Blog · nota (lunes, miércoles y viernes)
 #                       Sin ninguno de estos, el tema lo elige el mapa rubro × función.
 #   APP_REPO_TOKEN      opcional: lee content/ayuda de flashtag-app (trae la fecha
 #                       de "revisada" de cada guía). Sin él se lee la ayuda pública.
+#   RESEND_API_KEY + BLOG_AVISO_MAIL   opcionales: el mail a Tomás cuando hay una nota para
+#                       aprobar (scripts/blog/avisar.ts).
 # Variables: BLOG_AUTOMERGE (true/false), BLOG_MODEL (por defecto claude-opus-5-5).
 #
 # "Run workflow" a mano acepta un tema (rubro:funcion:formato) para forzarlo.
@@ -117,6 +119,7 @@ jobs:
           npm run build
 
       - name: Abrir el PR
+        id: pr
         env:
           GH_TOKEN: ${{ secrets.BLOG_BOT_TOKEN || secrets.GITHUB_TOKEN }}
           SLUG: ${{ steps.nota.outputs.slug }}
@@ -143,7 +146,7 @@ jobs:
 
           **$TITULO** → /blog/$SLUG
 
-          - **Firma: $AUTOR** (slug en blog-autores.ts). Quien firma tiene que leerla antes de mergear: la firma dice que la revisó.
+          - **La aprueba Tomás.** Firma: $AUTOR (slug en blog-autores.ts; rota para dar variedad).
           - Rubro: \`$RUBRO\` · Función: \`$FEATURE\` · Formato: \`$TIPO\`
           - Por qué este tema: $RAZON
           - Pasó \`npm run blog:validar\` (estructura, FAQ, hiperlinks, imágenes, contenido prohibido) y \`npm run build\`.
@@ -153,7 +156,25 @@ jobs:
           2. Que las imágenes y sus epígrafes se vean bien.
           3. Que los enlaces a ayuda y tienda abran lo que dicen.
 
-          Si algo está mal, cerrá el PR: la semana siguiente el sistema elige otro tema.
+          ### Cómo contestar (blog-cambios.yml)
+          - Para publicarla, comentá acá abajo **ok**.
+          - Para cambiar algo, comentá qué querés: en unos minutos queda la versión nueva y llega un mail.
+          - Si no va, cerrá el PR: la próxima vez el sistema elige otro tema.
           PR
-          gh pr create --base main --head "$rama" --title "blog: $TITULO" --body-file cuerpo.md
+          url=$(gh pr create --base main --head "$rama" --title "blog: $TITULO" --body-file cuerpo.md)
+          echo "$url"
+          echo "url=$url" >> "$GITHUB_OUTPUT"
+          echo "rama=$rama" >> "$GITHUB_OUTPUT"
           if [ "$AUTOMERGE" = "true" ]; then gh pr merge "$rama" --auto --squash; fi
+
+      - name: Avisarle por mail a Tomás
+        continue-on-error: true
+        env:
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+          BLOG_AVISO_MAIL: ${{ secrets.BLOG_AVISO_MAIL }}
+          AUTOR: ${{ steps.nota.outputs.autor }}
+          TITULO: ${{ steps.nota.outputs.titulo }}
+          PR_URL: ${{ steps.pr.outputs.url }}
+          # El .md en GitHub se lee sin cuenta; el preview de Vercel pide login.
+          NOTA_URL: https://github.com/${{ github.repository }}/blob/${{ steps.pr.outputs.rama }}/src/content/articulos/${{ steps.nota.outputs.slug }}.md
+        run: npm run -s blog:avisar

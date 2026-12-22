@@ -1,9 +1,8 @@
 /**
  * Quién firma las notas nuevas del blog. Son las personas del equipo de
- * FlashTag (las eligió Tomás, 04/12/2026). Una firma dice "esto lo revisó esta
- * persona": por eso cada nota nueva se asigna a uno y su PR lo tiene que leer
- * antes de mergearse (docs/blog.md). Las notas viejas siguen firmadas por el
- * equipo. Sin apellidos ni cargos hasta que cada uno los confirme: no se
+ * FlashTag (las eligió Tomás, 04/12/2026). La firma rota para dar variedad; las
+ * notas las aprueba siempre Tomás (22/12/2026, docs/blog.md). Las notas viejas
+ * siguen firmadas por el equipo. Sin apellidos ni cargos hasta que cada uno los confirme: no se
  * inventan datos de personas.
  */
 export const autores = [

@@ -1,0 +1,175 @@
+name: Blog · cambios y ok de una nota
+
+# Tomás contesta en el PR de una nota (el mail lo lleva a esa caja) y esto hace el resto:
+#
+#   «ok», «dale», «publicala»…   valida, compila, mergea y le avisa que salió.
+#   cualquier otro texto         es un pedido de cambio: Claude corrige la nota, la valida, actualiza el PR y le manda la
+#                                versión nueva para que la apruebe.
+#
+# Varios mensajes seguidos se juntan en un solo pedido (scripts/blog/pedidos.ts). La respuesta queda como comentario en el
+# PR y va por mail (scripts/blog/avisar.ts).
+#
+# Corre siempre con el código de main, aunque el PR sea viejo. Secrets: los mismos de blog-semanal.yml. BLOG_BOT_TOKEN hace
+# el push y el merge, para que disparen los checks y el aviso a Bing. Los comentarios van con GITHUB_TOKEN a propósito: con
+# el otro saldrían a nombre de somosflashtag y esto se contestaría a sí mismo.
+
+on:
+  issue_comment:
+    types: [created]
+
+# De a una por nota. Si se descarta una corrida en espera, la siguiente lee también sus comentarios.
+concurrency:
+  group: blog-cambios-${{ github.event.issue.number }}
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+
+jobs:
+  nota:
+    # El repo es público: sólo estas cuentas (la misma lista está en scripts/blog/pedidos.ts).
+    if: >-
+      github.event.issue.pull_request && github.event.issue.state == 'open' &&
+      startsWith(github.event.issue.title, 'blog: ') &&
+      contains(fromJSON('["somosflashtag","jsampieri"]'), github.event.comment.user.login)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      PR: ${{ github.event.issue.number }}
+      COMENTARIO: ${{ github.event.comment.id }}
+      REPO: ${{ github.repository }}
+    steps:
+      - name: Qué nota es
+        id: pr
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh pr view "$PR" --repo "$REPO" --json state,headRefName,baseRefName,isCrossRepository,url,files > pr.json
+          rama=$(jq -r .headRefName pr.json)
+          slug=$(jq -r '[.files[].path | select(test("^src/content/articulos/[a-z0-9-]+\\.md$"))] | if length == 1 then .[0] | split("/")[-1] | rtrimstr(".md") else "" end' pr.json)
+          # Sólo las notas que abrió blog-semanal.yml, y nunca desde un fork.
+          if [ "$(jq -r .state pr.json)" != OPEN ] || [ "$(jq -r .isCrossRepository pr.json)" = true ] || [[ "$rama" != claude/blog-* ]] || [ -z "$slug" ]; then
+            echo "No es una nota del agente para aprobar: no hay nada que hacer."
+            exit 0
+          fi
+          { echo "rama=$rama"; echo "base=$(jq -r .baseRefName pr.json)"; echo "url=$(jq -r .url pr.json)"; echo "slug=$slug"; } >> "$GITHUB_OUTPUT"
+          gh api -X POST "repos/$REPO/issues/comments/$COMENTARIO/reactions" -f content=eyes --silent || true
+          # Margen para juntar los mensajes que manda uno atrás del otro.
+          sleep 45
+
+      - uses: actions/checkout@v4
+        if: steps.pr.outputs.slug
+        with:
+          ref: ${{ steps.pr.outputs.base }}
+          fetch-depth: 0
+          token: ${{ secrets.BLOG_BOT_TOKEN || secrets.GITHUB_TOKEN }}
+
+      - uses: actions/setup-node@v4
+        if: steps.pr.outputs.slug
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+        if: steps.pr.outputs.slug
+
+      - name: Qué pidió
+        id: pedido
+        if: steps.pr.outputs.slug
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh api --paginate "repos/$REPO/issues/$PR/comments?per_page=100" | jq -s add > "$RUNNER_TEMP/comentarios.json"
+          npm run -s blog:pedidos -- "$RUNNER_TEMP/comentarios.json" "$RUNNER_TEMP/pedido.json"
+
+      - name: Poner la rama de la nota al día
+        if: steps.pedido.outputs.accion == 'cambiar' || steps.pedido.outputs.accion == 'publicar'
+        env:
+          RAMA: ${{ steps.pr.outputs.rama }}
+          BASE: ${{ steps.pr.outputs.base }}
+          SLUG: ${{ steps.pr.outputs.slug }}
+        run: |
+          git config user.name "flashtag-blog[bot]"
+          git config user.email "blog@flashtag.tech"
+          cp scripts/blog/sincronizar.ts "$RUNNER_TEMP/sincronizar.ts"   # la rama puede ser anterior a este script
+          git checkout -q -B "$RAMA" "origin/$RAMA"
+          npx tsx "$RUNNER_TEMP/sincronizar.ts" "origin/$BASE" "$SLUG"
+
+      - name: Corregir la nota
+        id: corregir
+        if: steps.pedido.outputs.accion == 'cambiar'
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          BLOG_MODEL: ${{ vars.BLOG_MODEL }}
+          SLUG: ${{ steps.pr.outputs.slug }}
+        run: npm run -s blog:corregir -- "$SLUG" "$RUNNER_TEMP/pedido.json" "$RUNNER_TEMP/mensaje.txt"
+
+      - name: Validar todo el blog y compilar
+        if: steps.pedido.outputs.accion == 'publicar' || steps.corregir.outputs.resultado == 'cambiada'
+        run: |
+          npm run -s blog:validar
+          npm run build
+
+      - name: Actualizar el PR
+        if: steps.pedido.outputs.accion == 'publicar' || steps.corregir.outputs.resultado == 'cambiada'
+        env:
+          GH_TOKEN: ${{ secrets.BLOG_BOT_TOKEN || secrets.GITHUB_TOKEN }}
+          RAMA: ${{ steps.pr.outputs.rama }}
+          SLUG: ${{ steps.pr.outputs.slug }}
+        run: |
+          git add src/content/articulos src/content/blog-auto.json
+          git diff --cached --quiet || git commit -q -m "blog: cambios que pidió Tomás en /blog/$SLUG"
+          git push origin "$RAMA"
+          titulo=$(jq -r --arg s "$SLUG" '.[] | select(.slug == $s) | .titulo' src/content/blog-auto.json)
+          gh api -X PATCH "repos/$REPO/pulls/$PR" -f title="blog: $titulo" --silent || true
+
+      - name: Publicar
+        if: steps.pedido.outputs.accion == 'publicar'
+        env:
+          GH_TOKEN: ${{ secrets.BLOG_BOT_TOKEN || secrets.GITHUB_TOKEN }}
+        run: |
+          # Se mergea exactamente lo que se validó. Tras el push, GitHub tarda unos segundos en saber si se puede mergear.
+          for i in 1 2 3 4 5 6; do
+            gh pr merge "$PR" --repo "$REPO" --squash --match-head-commit "$(git rev-parse HEAD)" && exit 0
+            sleep 10
+          done
+          exit 1
+
+      - name: Contestarle en el PR y por mail
+        if: ${{ !cancelled() && steps.pr.outputs.slug && steps.pedido.outputs.accion != 'nada' }}
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+          BLOG_AVISO_MAIL: ${{ secrets.BLOG_AVISO_MAIL }}
+          SALIO_BIEN: ${{ job.status == 'success' }}
+          ACCION: ${{ steps.pedido.outputs.accion }}
+          RESULTADO: ${{ steps.corregir.outputs.resultado }}
+          HASTA: ${{ steps.pedido.outputs.hasta || github.event.comment.id }}
+          SLUG: ${{ steps.pr.outputs.slug }}
+          RAMA: ${{ steps.pr.outputs.rama }}
+          BASE: ${{ steps.pr.outputs.base }}
+          PR_URL: ${{ steps.pr.outputs.url }}
+          MENSAJE_ARCHIVO: ${{ runner.temp }}/mensaje.txt
+        run: |
+          if [ "$SALIO_BIEN" != true ]; then TIPO=fallo
+          elif [ "$ACCION" = publicar ]; then TIPO=publicada
+          elif [ "$ACCION" = cambiar ]; then TIPO=$RESULTADO
+          else TIPO=$ACCION; fi
+          # El .md en GitHub se lee sin cuenta; el preview de Vercel pide login.
+          if [ "$TIPO" = publicada ]; then NOTA_URL="https://flashtag.tech/blog/$SLUG"
+          else NOTA_URL="https://github.com/$REPO/blob/$RAMA/src/content/articulos/$SLUG.md"; fi
+          TITULO=$(git show "origin/$RAMA:src/content/blog-auto.json" | jq -r --arg s "$SLUG" '.[] | select(.slug == $s) | .titulo')
+          TITULO=${TITULO:-$SLUG}
+          # Si algo falló, la rama puede haber quedado a medias: los avisos salen siempre con el código de la base. Y si lo
+          # que falló vino después de corregir, el mensaje dice que el cambio está hecho: no va.
+          if [ "$TIPO" = fallo ]; then
+            git checkout -q -f "$BASE"
+            if [ -n "$RESULTADO" ]; then rm -f "$MENSAJE_ARCHIVO"; fi
+          fi
+          export TIPO NOTA_URL TITULO
+          # La marca dice hasta qué comentario se leyó (pedidos.ts).
+          { npm run -s blog:avisar -- --comentario; printf '\n<!-- blog-cambios hasta=%s -->\n' "$HASTA"; } > "$RUNNER_TEMP/respuesta.md"
+          gh pr comment "$PR" --repo "$REPO" --body-file "$RUNNER_TEMP/respuesta.md"
+          npm run -s blog:avisar
