@@ -109,6 +109,10 @@ jobs:
 
       - name: Validar todo el blog y compilar
         run: |
+          # La copia de la ayuda (_app) ya se usó al escribir. El sparse-checkout también trae archivos de la raíz de la
+          # app (next.config.ts, proxy.ts) y el typecheck de `next build` los toma y falla (21/12/2026, primera corrida
+          # con APP_REPO_TOKEN).
+          rm -rf _app
           npm run -s blog:validar
           npm run build
 
