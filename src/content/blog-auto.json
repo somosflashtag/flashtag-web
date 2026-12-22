@@ -67,5 +67,75 @@
     },
     "palabras": 1355,
     "generado": true
+  },
+  {
+    "slug": "remarketing-para-concesionarios-anuncios-a-quien-vino-al-salon-y-no-co",
+    "categoria": "Métricas",
+    "titulo": "Remarketing para concesionarios: anuncios a quien vino al salón y no compró",
+    "seoTitle": "Anuncios a quien visitó tu concesionario",
+    "bajada": "Un caso hipotético de una agencia de usados: QR en cada auto, píxel de Meta y GA4 conectado y un público con los que vinieron al salón y no compraron.",
+    "fecha": "2026-12-21",
+    "minutos": 7,
+    "cuerpo": "remarketing-para-concesionarios-anuncios-a-quien-vino-al-salon-y-no-co",
+    "features": [
+      "pixeles"
+    ],
+    "rubros": [
+      "automotriz"
+    ],
+    "tipo": "caso-de-uso",
+    "resumen": "Para mostrarle anuncios a quien visitó tu concesionario y no compró, poné QR dinámicos en los autos exhibidos y conectá tu Meta Pixel o Google Analytics 4 en FlashTag. Cada escaneo cuenta como una visita y con esas visitas armás un público de remarketing en Instagram, Facebook o Google. Disponible desde el plan Starter.",
+    "faqs": [
+      {
+        "pregunta": "¿Cómo le muestro anuncios a alguien que visitó mi concesionario y no compró?",
+        "respuesta": "Poné un QR dinámico en los autos exhibidos y conectá tu Meta Pixel o Google Analytics 4 en FlashTag, en Anuncios y medición. Cada escaneo llega a Meta o Google como una visita. Después creás un público personalizado con las visitas a páginas que contienen my.flashtag.tech y le mostrás tus anuncios en Instagram, Facebook o YouTube."
+      },
+      {
+        "pregunta": "¿Cuánta gente tiene que escanear antes de poder hacer remarketing en Meta?",
+        "respuesta": "Meta pide al menos 100 personas en un público para mostrarle anuncios. En una agencia de autos eso no se junta en un par de días, así que conviene dejar los carteles funcionando un tiempo antes de lanzar la campaña. El público se actualiza solo con cada escaneo nuevo."
+      },
+      {
+        "pregunta": "¿El píxel mide si el cliente compró el auto?",
+        "respuesta": "No directamente. El píxel registra escaneos, visitas a la Link Page y clics, no la firma del boleto en el salón. Para cerrar el círculo, cruzá esos datos con lo que ves en Meta o Google Analytics y con una pregunta simple del vendedor: cómo conoció la agencia."
+      },
+      {
+        "pregunta": "¿Tengo que instalar algo en mi sitio para conectar el píxel a mis QR?",
+        "respuesta": "No. Pegás el ID de tu Meta Pixel (solo números) o el ID de medición de Google Analytics 4 (empieza con G-) en Anuncios y medición, una sola vez para toda la cuenta, y tocás Guardar. Para verificar, escaneá un cartel y mirá Probar eventos en Meta o Tiempo real en Analytics."
+      },
+      {
+        "pregunta": "¿Desde qué plan de FlashTag puedo conectar Meta Pixel y Google Analytics?",
+        "respuesta": "La función de píxeles está disponible desde el plan Starter, pensado para el local que invierte en publicidad y quiere saber si le rinde. Lo que incluye cada plan y sus precios están en la página de precios de FlashTag."
+      }
+    ],
+    "ayuda": [
+      {
+        "titulo": "¿Cómo le muestro anuncios a los que escanearon mis carteles?",
+        "url": "https://ayuda.flashtag.tech/anuncios/conectar-pixel-y-analytics"
+      },
+      {
+        "titulo": "¿Cómo armo mi tarjeta de presentación digital (FlashCard)?",
+        "url": "https://ayuda.flashtag.tech/flashcard/crear-tu-flashcard"
+      },
+      {
+        "titulo": "¿Cómo creo mi Link Page?",
+        "url": "https://ayuda.flashtag.tech/link-pages/crear-tu-link-page"
+      },
+      {
+        "titulo": "¿Cómo cambio a dónde lleva un QR sin reimprimirlo?",
+        "url": "https://ayuda.flashtag.tech/carteles-y-qr/cambiar-destino"
+      },
+      {
+        "titulo": "¿Cómo veo cuántas veces escanearon mis carteles y QR?",
+        "url": "https://ayuda.flashtag.tech/metricas/estadisticas-de-escaneos"
+      }
+    ],
+    "portada": {
+      "src": "/app/tel-pixeles.webp",
+      "alt": "Anuncios y medición en la app de FlashTag: GA4, Meta Pixel y Tag Manager",
+      "ilustrativa": false
+    },
+    "palabras": 1502,
+    "autor": "tomas",
+    "generado": true
   }
 ]
