@@ -46,7 +46,8 @@ type Entrega = {
 
 const RAIZ = process.cwd();
 const INDICE = path.join(RAIZ, "src", "content", "blog-auto.json");
-const MODELO = process.env.BLOG_MODEL ?? "claude-opus-5-5";
+// Con la variable de GitHub sin crear, el workflow pasa BLOG_MODEL vacío: `??` no lo reemplaza y la API rechaza el modelo.
+const MODELO = process.env.BLOG_MODEL?.trim() || "claude-opus-5-5";
 
 const hoyArgentina = () => new Intl.DateTimeFormat("en-CA", { timeZone: "America/Argentina/Buenos_Aires" }).format(new Date());
 
