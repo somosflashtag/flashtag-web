@@ -1,7 +1,5 @@
 Sábado a la mañana en una agencia de usados. Entra una pareja, da dos vueltas alrededor de un sedán, pregunta el kilometraje, se lleva una tarjeta de cartón y dice "lo charlamos y te avisamos".
 
-No avisan nunca.
-
 Esa escena es de las más comunes del rubro, y casi siempre termina igual: la tarjeta queda en la guantera de otro auto y el vendedor no tiene cómo volver a aparecer. Lo que sigue es un caso hipotético, armado de punta a punta, para mostrar cómo una agencia así podría volver a cruzarse con esa pareja en Instagram la semana siguiente, sin pedirle el teléfono a nadie. Si tenés un concesionario, una agencia de usados o un taller, te va a sonar: es una de las piezas del armado que proponemos en [FlashTag para automotriz](/para/automotriz).
 
 ## ¿Cómo le muestro anuncios a la gente que vino al concesionario y no compró?

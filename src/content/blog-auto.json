@@ -141,7 +141,7 @@
   {
     "slug": "remarketing-para-concesionarios-anuncios-a-quien-vino-al-salon-y-no-co",
     "categoria": "Métricas",
-    "titulo": "Remarketing para concesionarios: anuncios a quien vino al salón y no compró",
+    "titulo": "Concesionario: anuncios a quien vino al salón y no compró",
     "seoTitle": "Anuncios a quien visitó tu concesionario",
     "bajada": "Un caso hipotético de una agencia de usados: QR en cada auto, píxel de Meta y GA4 conectado y un público con los que vinieron al salón y no compraron.",
     "fecha": "2026-12-21",
@@ -204,7 +204,7 @@
       "alt": "Anuncios y medición en la app de FlashTag: GA4, Meta Pixel y Tag Manager",
       "ilustrativa": false
     },
-    "palabras": 1502,
+    "palabras": 1499,
     "autor": "tomas",
     "generado": true
   }
