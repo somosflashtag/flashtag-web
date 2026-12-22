@@ -48,10 +48,10 @@ async function main() {
       headers: { "x-api-key": key, "anthropic-version": "2023-06-01", "content-type": "application/json" },
       body: JSON.stringify({
         model: process.env.BLOG_MODEL?.trim() || "claude-opus-5-5", // vacío si la variable de GitHub no existe
-        max_tokens: 800,
+        max_tokens: 4_000, // Opus 5.5 piensa siempre y el razonamiento sale de este tope: con 800 podía no llegar a la herramienta.
         tools: [{ name: "reescribir", description: "Nuevo title y description.", input_schema: { type: "object", required: ["seoTitle", "bajada"], properties: { seoTitle: { type: "string", description: "Máx. 49 caracteres." }, bajada: { type: "string", description: "Entre 110 y 158 caracteres." } } } }],
-        tool_choice: { type: "tool", name: "reescribir" },
-        messages: [{ role: "user", content: `Esta nota de un blog de marketing para comercios argentinos aparece en Google en el puesto ${p.posicion.toFixed(1)} pero solo el ${(p.ctr * 100).toFixed(1)}% hace clic. Reescribí el title y la meta description para que den más ganas de entrar, sin clickbait, sin promesas que la nota no cumpla, sin cifras inventadas, en español rioplatense. Que el title siga empezando por lo que la gente busca.\n\nTítulo: ${a.titulo}\nTitle actual: ${a.seoTitle}\nDescription actual: ${a.bajada}\nRespuesta corta de la nota: ${a.resumen}\nPreguntas que responde: ${(a.faqs ?? []).map((f) => f.pregunta).join(" | ")}` }],
+        tool_choice: { type: "auto" }, // Opus 5.5 rechaza "tool" y "any" (400, 21/12/2026): se le pide en el mensaje.
+        messages: [{ role: "user", content: `Esta nota de un blog de marketing para comercios argentinos aparece en Google en el puesto ${p.posicion.toFixed(1)} pero solo el ${(p.ctr * 100).toFixed(1)}% hace clic. Reescribí el title y la meta description para que den más ganas de entrar, sin clickbait, sin promesas que la nota no cumpla, sin cifras inventadas, en español rioplatense. Que el title siga empezando por lo que la gente busca.\n\nTítulo: ${a.titulo}\nTitle actual: ${a.seoTitle}\nDescription actual: ${a.bajada}\nRespuesta corta de la nota: ${a.resumen}\nPreguntas que responde: ${(a.faqs ?? []).map((f) => f.pregunta).join(" | ")}\n\nRespondé llamando a la herramienta reescribir, sin texto aparte.` }],
       }),
     });
     if (!res.ok) {

@@ -64,22 +64,32 @@ const slugificar = (t: string) =>
 async function pedirNota(sistema: string, usuario: string): Promise<Entrega> {
   const key = process.env.ANTHROPIC_API_KEY;
   if (!key) throw new Error("Falta ANTHROPIC_API_KEY.");
+  const inicio = Date.now();
   const res = await fetch("https://api.anthropic.com/v1/messages", {
     method: "POST",
     headers: { "x-api-key": key, "anthropic-version": "2023-06-01", "content-type": "application/json" },
     body: JSON.stringify({
       model: MODELO,
-      max_tokens: 10_000,
+      // Opus 5.5 piensa siempre y ese razonamiento sale de este mismo tope: con 10.000 la nota podía quedar cortada.
+      max_tokens: 16_000,
       system: sistema,
       messages: [{ role: "user", content: usuario }],
       tools: [HERRAMIENTA],
-      tool_choice: { type: "tool", name: HERRAMIENTA.name },
+      // Opus 5.5 rechaza tool_choice "tool" y "any" (400, 21/12/2026). Con "auto" la llama igual: el prompt dice
+      // «Llamá a la herramienta publicar_nota. No escribas nada fuera de la herramienta.»
+      tool_choice: { type: "auto" },
     }),
   });
   if (!res.ok) throw new Error(`La API respondió ${res.status}: ${(await res.text()).slice(0, 400)}`);
-  const json = (await res.json()) as { content: { type: string; input?: Entrega }[] };
+  const json = (await res.json()) as {
+    content: { type: string; input?: Entrega }[];
+    stop_reason?: string;
+    usage?: { input_tokens: number; output_tokens: number };
+  };
+  console.log(`API: ${Math.round((Date.now() - inicio) / 1000)} s, ${json.usage?.input_tokens ?? "?"} tokens de entrada y ${json.usage?.output_tokens ?? "?"} de salida, stop_reason ${json.stop_reason ?? "?"}.`);
   const bloque = json.content.find((b) => b.type === "tool_use");
-  if (!bloque?.input) throw new Error("La respuesta no trajo la herramienta publicar_nota.");
+  if (json.stop_reason !== "tool_use" || !bloque?.input)
+    throw new Error(`La respuesta no trajo la herramienta publicar_nota completa (stop_reason: ${json.stop_reason ?? "?"}).`);
   return bloque.input;
 }
 
