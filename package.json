@@ -9,6 +9,7 @@
     "lint": "eslint",
     "test:medicion": "tsx scripts/test-medicion.ts",
     "blog:generar": "tsx scripts/blog/generar.ts",
+    "blog:avisar": "tsx scripts/blog/avisar.ts",
     "blog:validar": "tsx scripts/blog/validar-todo.ts",
     "blog:senales": "tsx scripts/blog/senales.ts",
     "blog:refrescar": "tsx scripts/blog/refrescar.ts",
