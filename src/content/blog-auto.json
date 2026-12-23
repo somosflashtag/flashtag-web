@@ -67,5 +67,75 @@
     },
     "palabras": 1355,
     "generado": true
+  },
+  {
+    "slug": "carta-digital-para-el-restaurante-de-un-hotel-un-caso-de-punta-a-punta",
+    "categoria": "QR & Link Pages",
+    "titulo": "Carta digital para el restaurante de un hotel: un caso de punta a punta",
+    "seoTitle": "Carta digital con QR para hoteles: un caso",
+    "bajada": "Un hotel hipotético pasa la carta del restaurante y del room service a un QR: qué se instala, qué cambia y cómo se mide. Y cómo hacerlo en el tuyo.",
+    "fecha": "2026-12-23",
+    "minutos": 6,
+    "cuerpo": "carta-digital-para-el-restaurante-de-un-hotel-un-caso-de-punta-a-punta",
+    "features": [
+      "carta-digital"
+    ],
+    "rubros": [
+      "hoteleria"
+    ],
+    "tipo": "caso-de-uso",
+    "resumen": "Para poner la carta del restaurante de tu hotel en un QR, subís tu carta en PDF o en fotos, la IA la arma para el celular, la revisás y la publicás. Después ponés un QR por mesa y uno en cada habitación. Los precios y el plato del día los cambiás desde la app sin reimprimir, y ves qué platos se miran más.",
+    "faqs": [
+      {
+        "pregunta": "¿Cómo pongo la carta del restaurante de mi hotel en un QR?",
+        "respuesta": "Subís la carta en PDF o en fotos, la IA la arma para el celular con categorías, platos y precios, la revisás y tocás Publicar. Después ponés un cartel o sticker con QR en cada mesa y, si querés, uno en cada habitación. El huésped escanea y ve la carta sin descargar nada."
+      },
+      {
+        "pregunta": "¿Sirve la carta digital para el room service del hotel?",
+        "respuesta": "Sí. Podés poner en la habitación un QR que lleve a la carta, o a una Link Page con la carta, el WiFi, el WhatsApp de recepción y las reservas del spa. Si el room service cierra a cierta hora, podés programar el QR para que funcione solo en ciertos horarios."
+      },
+      {
+        "pregunta": "¿Tengo que reimprimir la carta del hotel cada vez que aumentan los precios?",
+        "respuesta": "No. El QR es dinámico: el cartel de la mesa no cambia y los precios los editás desde la app. Podés cambiar plato por plato o aplicar un aumento general con vista previa, que además se puede deshacer. El cambio se ve en todas las mesas y habitaciones."
+      },
+      {
+        "pregunta": "¿Puedo marcar platos sin TACC o veganos para huéspedes extranjeros?",
+        "respuesta": "Sí. En la carta digital marcás platos Sin TACC, veganos o recomendados, y el huésped los encuentra en un toque con los filtros, sin tener que preguntarle al mozo. Esto funciona en la Carta digital armada plato por plato, no en la versión en PDF."
+      },
+      {
+        "pregunta": "¿Cómo sé qué platos del restaurante del hotel mira más la gente?",
+        "respuesta": "En Menú abrís tu carta y tocás Métricas. Ves las visitas por día y por hora, los platos más vistos y qué mesas abren más la carta. Si tenés prendido Tomar pedidos, también ves los platos que se miran y no se piden, y el ticket por turno y por mesa."
+      },
+      {
+        "pregunta": "¿Desde qué plan de FlashTag está la carta digital?",
+        "respuesta": "La carta digital está incluida desde el plan Starter. El plan Free no la incluye. Para ver qué trae cada plan y los precios, entrá a la página de precios de FlashTag."
+      }
+    ],
+    "ayuda": [
+      {
+        "titulo": "¿Cómo armo la carta digital de mi restaurante?",
+        "url": "https://ayuda.flashtag.tech/carta-digital/crear-tu-carta"
+      },
+      {
+        "titulo": "¿Cómo recibo los pedidos de mi menú por WhatsApp?",
+        "url": "https://ayuda.flashtag.tech/carta-digital/pedidos-por-whatsapp"
+      },
+      {
+        "titulo": "¿Cómo hago que un QR funcione solo en ciertos días u horarios?",
+        "url": "https://ayuda.flashtag.tech/carteles-y-qr/programar-y-disenar-un-qr"
+      },
+      {
+        "titulo": "¿Qué platos se piden más y cuánto gasta cada cliente en mi carta?",
+        "url": "https://ayuda.flashtag.tech/carta-digital/metricas-de-la-carta"
+      }
+    ],
+    "portada": {
+      "src": "/app/tel-carta.webp",
+      "alt": "Carta digital de un comercio hecha con FlashTag, vista en el celular",
+      "ilustrativa": false
+    },
+    "palabras": 1405,
+    "autor": "tomas",
+    "generado": true
   }
 ]
