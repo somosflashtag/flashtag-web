@@ -156,7 +156,10 @@ jobs:
           2. Que las imágenes y sus epígrafes se vean bien.
           3. Que los enlaces a ayuda y tienda abran lo que dicen.
 
-          Si algo está mal, cerrá el PR: la semana siguiente el sistema elige otro tema.
+          ### Cómo contestar (blog-cambios.yml)
+          - Para publicarla, comentá acá abajo **ok**.
+          - Para cambiar algo, comentá qué querés: en unos minutos queda la versión nueva y llega un mail.
+          - Si no va, cerrá el PR: la próxima vez el sistema elige otro tema.
           PR
           url=$(gh pr create --base main --head "$rama" --title "blog: $TITULO" --body-file cuerpo.md)
           echo "$url"

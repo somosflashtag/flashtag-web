@@ -2,6 +2,7 @@
  * El encargo al modelo. Es lo único que decide el tono y la forma de las notas:
  * si el blog empieza a sonar distinto, se toca acá y nada más.
  */
+import type { Articulo } from "@/content/blog";
 import type { Tema } from "./tema";
 
 export const HERRAMIENTA = {
@@ -113,4 +114,72 @@ Borrador anterior (cuerpo):
 ${previo.cuerpo}
 
 Entregá la nota completa corregida con publicar_nota.`;
+}
+
+/* ── Cambios que pide Tomás sobre una nota ya escrita (corregir.ts) ── */
+
+const MENSAJE = "En 1 a 4 oraciones, sin tecnicismos y en rioplatense, para Tomás.";
+
+export const HERRAMIENTA_CORRECCION = {
+  ...HERRAMIENTA,
+  description: "Entrega la nota completa con los cambios pedidos, con todos sus campos.",
+  input_schema: {
+    ...HERRAMIENTA.input_schema,
+    required: [...HERRAMIENTA.input_schema.required, "mensaje"],
+    properties: {
+      ...HERRAMIENTA.input_schema.properties,
+      mensaje: { type: "string", description: `${MENSAJE} Qué cambiaste y, si algo de lo que pidió no se pudo, qué y por qué.` },
+    },
+  },
+} as const;
+
+export const CONTESTAR = {
+  name: "contestar",
+  description: "Le contesta sin tocar la nota: cuando nada de lo que pide se puede hacer, cuando es sólo una pregunta o cuando no se entiende qué quiere cambiar.",
+  input_schema: {
+    type: "object",
+    required: ["mensaje"],
+    properties: { mensaje: { type: "string", description: `${MENSAJE} La respuesta, o qué necesitás que aclare.` } },
+  },
+} as const;
+
+export function encargoCorreccion(p: { nota: Articulo; cuerpo: string; pedidos: string[]; expediente: string; previo?: { cuerpo: string; errores: string[] } }): string {
+  const { nota } = p;
+  const base = `# Encargo: corregir una nota ya escrita
+Tomás, que aprueba las notas antes de publicarlas, leyó esta y pidió cambios. Hacé lo que pide y nada más: lo que no menciona queda igual, palabra por palabra, incluidos los enlaces y las imágenes. Si el cambio afecta a otra parte (por ejemplo, un dato que también está en la respuesta corta o en una pregunta frecuente), corregila ahí también para que no se contradigan.
+
+- Suele dictar los pedidos por voz: si una palabra no tiene sentido, interpretá qué quiso decir.
+- Las reglas de siempre valen también para lo que pide. Si algo las rompe o no figura en el expediente (un precio, una cifra, una función que no está), no lo pongas, hacé el resto y explicáselo en "mensaje".
+- No podés cambiar la portada, la firma, la fecha ni la dirección web de la nota. Si lo pide, decíselo.
+- Si no hay nada para cambiar en la nota, usá la herramienta contestar en vez de publicar_nota.
+
+# Lo que pidió
+${p.pedidos.map((x) => `<pedido>\n${x}\n</pedido>`).join("\n")}
+
+# La nota como está hoy
+titulo: ${nota.titulo}
+seoTitle: ${nota.seoTitle}
+bajada: ${nota.bajada}
+resumen: ${nota.resumen}
+minutos: ${nota.minutos}
+faqs:
+${JSON.stringify(nota.faqs ?? [], null, 2)}
+ayuda: ${(nota.ayuda ?? []).map((g) => g.url).join(", ")}
+
+<cuerpo>
+${p.cuerpo.trim()}
+</cuerpo>
+
+${p.expediente}`;
+  if (!p.previo) return base;
+  return `${base}
+
+# CORREGÍ ESTO
+Tu versión anterior fue rechazada por estos motivos:
+${p.previo.errores.map((e) => `- ${e}`).join("\n")}
+
+Tu versión anterior (cuerpo):
+${p.previo.cuerpo}
+
+Entregá la nota completa con publicar_nota.`;
 }

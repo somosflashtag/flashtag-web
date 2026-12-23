@@ -26,7 +26,15 @@ Tres notas por semana (lunes, miércoles y viernes), escritas por un agente, val
 ## Voz y enlaces
 El prompt (`prompt.ts`) pide voz de alguien del rubro, con postura, ritmo irregular y estructura distinta por nota. El validador rechaza muletillas de IA ("es fundamental", "en el mundo actual"…), anécdotas o experiencias inventadas, más de 3 rayas largas y emojis; avisa si el ritmo es parejo. Enlaces por nota: entre 10 y 22; ≥3 a `/producto`, ≥2 a notas del blog, ≥1 (objetivo 2) a ayuda, ≥1 a `/para`, y la tienda.
 **Firmas** (`blog-autores.ts`): las notas nuevas rotan entre Rocío, Tomás, Jeremías y Juanchi (Person en el schema). La firma rota para dar variedad; **todas las notas las aprueba Tomás** antes de mergear (22/12/2026). Si alguien no quiere firmar, se saca de `autores`. Las notas viejas siguen firmadas por el equipo. Sumar apellido, cargo y LinkedIn de cada uno refuerza E-E-A-T, cuando lo confirmen.
-**Aviso** (`avisar.ts`): al abrir el PR le llega un mail a Tomás con el link a la nota. Necesita `RESEND_API_KEY` y `BLOG_AVISO_MAIL`; sin ellos la nota sale igual y la corrida deja una advertencia. La dirección va en el secret porque este repo es público.
+**Aviso** (`avisar.ts`): al abrir el PR le llega un mail a Tomás con el link a la nota. Necesita `RESEND_API_KEY` y `BLOG_AVISO_MAIL` (una o varias direcciones separadas por coma); sin ellos la nota sale igual y la corrida deja una advertencia. Las direcciones van en el secret porque este repo es público.
+
+## Aprobar o pedir cambios (`blog-cambios.yml`)
+Tomás contesta en el PR de la nota; el mail lo lleva a la caja de comentarios. Sólo cuentan los comentarios de `somosflashtag` y `jsampieri`.
+- **«ok», «dale», «publicala»…** (todo el mensaje, `pedidos.ts`): valida, compila, mergea y le avisa que salió.
+- **Cualquier otro texto** es un pedido de cambio: `corregir.ts` le pasa la nota y el pedido a Claude, que cambia sólo eso. Pasa la misma validación que una nota nueva, se actualiza el PR y le llega la versión nueva. Lo que rompe una regla (un precio, una cifra) no se hace, y se le explica.
+- Varios mensajes seguidos se juntan. Un ok escrito antes de que saliera la versión nueva no la publica: se le pide de nuevo.
+- La portada, la firma, la fecha y la URL no se cambian por acá.
+- Con dos notas abiertas, publicar una deja a la otra en conflicto en `blog-auto.json`: `sincronizar.ts` lo resuelve al contestar «ok». Con el botón «Merge pull request» no.
 
 ## Retroalimentación con buscadores
 | Fuente | Qué da | Variables |
