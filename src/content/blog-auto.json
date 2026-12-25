@@ -67,5 +67,71 @@
     },
     "palabras": 1355,
     "generado": true
+  },
+  {
+    "slug": "un-qr-para-sacar-turno-que-cambias-sin-reimprimir-caso-de-una-peluquer",
+    "categoria": "QR & Link Pages",
+    "titulo": "Un QR para sacar turno que cambiás sin reimprimir: caso de una peluquería",
+    "seoTitle": "QR dinámico para turnos en peluquería y estética",
+    "bajada": "Caso hipotético de una peluquería: tres QR dinámicos, uno por lugar, que llevan a turnos y promos, se cambian desde el celular y se miden.",
+    "fecha": "2026-12-25",
+    "minutos": 6,
+    "cuerpo": "un-qr-para-sacar-turno-que-cambias-sin-reimprimir-caso-de-una-peluquer",
+    "features": [
+      "qr-dinamicos"
+    ],
+    "rubros": [
+      "servicios"
+    ],
+    "tipo": "caso-de-uso",
+    "resumen": "Sí. Con un QR dinámico el dibujo impreso no cambia y el destino lo editás desde la app: hoy lleva a tu página de turnos, mañana a la promo del mes. Para una peluquería o un centro de estética conviene un QR por lugar (vidriera, espejo, flyer) para medir cuál trae gente. Desde el plan Free tenés hasta 3.",
+    "faqs": [
+      {
+        "pregunta": "¿Puedo hacer un QR para que mis clientes saquen turno en la peluquería?",
+        "respuesta": "Sí. Creás un QR dinámico en FlashTag y lo apuntás a tu página de turnos. Conviene ponerlo en la vidriera, porque quien pasa con el local cerrado puede reservar solo sin escribirte por WhatsApp. Si después querés que lleve a una promo, cambiás el destino desde el celular y el QR impreso sigue sirviendo."
+      },
+      {
+        "pregunta": "¿Puedo cambiar a dónde lleva un QR después de imprimirlo?",
+        "respuesta": "Con un QR dinámico, sí. El dibujo impreso no cambia: lleva a una dirección fija que redirige a donde vos digas. En la app entrás a Códigos QR dinámicos, abrís el QR, tocás Cambiar URL, pegás la dirección nueva y tocás Guardar. Desde ese momento quien lo escanee llega al destino nuevo."
+      },
+      {
+        "pregunta": "¿Cuántos QR dinámicos tengo gratis en FlashTag?",
+        "respuesta": "El plan Free incluye hasta 3 QR dinámicos, suficientes para poner uno en la vidriera, uno en el mostrador o el espejo y uno en el flyer. Si necesitás más, el plan Starter llega hasta 20, el Full hasta 500 y el Evolution hasta 2.500. Los precios están en la página de precios."
+      },
+      {
+        "pregunta": "¿Cómo sé cuánta gente escaneó el QR de mi local?",
+        "respuesta": "Cada escaneo de un QR dinámico de FlashTag queda medido: cuántos escaneos hubo, cuántas personas distintas, a qué hora y desde qué dispositivo. Si usás un QR distinto por lugar, podés comparar qué pieza trae más gente y cruzarlo con tu agenda de turnos de esa semana."
+      },
+      {
+        "pregunta": "¿En qué formato le paso el QR a la imprenta?",
+        "respuesta": "En EPS o PDF, que salen en CMYK y se los podés pasar directo al diseñador o a la imprenta. Para redes o pantalla usá PNG. Tené en cuenta que el marco del QR solo sale en PNG y JPEG; en EPS y PDF se descarga el QR solo."
+      }
+    ],
+    "ayuda": [
+      {
+        "titulo": "¿Cómo descargo mis QR, de a uno o varios juntos?",
+        "url": "https://ayuda.flashtag.tech/carteles-y-qr/descargar-qr"
+      },
+      {
+        "titulo": "¿Cómo cambio a dónde lleva un QR sin reimprimirlo?",
+        "url": "https://ayuda.flashtag.tech/carteles-y-qr/cambiar-destino"
+      },
+      {
+        "titulo": "¿Cómo hago que un QR funcione solo en ciertos días u horarios?",
+        "url": "https://ayuda.flashtag.tech/carteles-y-qr/programar-y-disenar-un-qr"
+      },
+      {
+        "titulo": "¿Cómo veo cuántas veces escanearon mis carteles y QR?",
+        "url": "https://ayuda.flashtag.tech/metricas/estadisticas-de-escaneos"
+      }
+    ],
+    "portada": {
+      "src": "/fotos/barberia.webp",
+      "alt": "Un barbero le corta el pelo a un cliente que sonríe en una barbería",
+      "ilustrativa": true
+    },
+    "palabras": 1535,
+    "autor": "tomas",
+    "generado": true
   }
 ]
