@@ -27,7 +27,11 @@ jobs:
       - name: Esperar a que el deploy publique y avisar
         run: |
           # Las notas que cambiaron en este push, más el índice del blog y los hubs de rubro.
-          rutas=$(git diff --name-only HEAD~1 HEAD -- src/content/articulos | sed -E 's#src/content/articulos/(.*)\.md#/blog/\1#' | tr '\n' ' ')
+          # También las que sólo entraron al índice: su .md pudo haber llegado en un push anterior.
+          slugs() { git show "$1:src/content/blog-auto.json" | jq -r '.[].slug' | sort; }
+          nuevas=$(comm -13 <(slugs HEAD~1 || true) <(slugs HEAD))
+          textos=$(git diff --name-only --diff-filter=d HEAD~1 HEAD -- src/content/articulos | sed -E 's#src/content/articulos/(.*)\.md#\1#')
+          rutas=$(printf '%s\n' $nuevas $textos | sort -u | sed -E '/^$/d; s#^#/blog/#' | tr '\n' ' ')
           if [ -n "$rutas" ]; then
             sleep 180   # margen para que Vercel termine el deploy antes de que Bing rastree
             npm run -s blog:indexnow -- $rutas /blog /blog/rss.xml
