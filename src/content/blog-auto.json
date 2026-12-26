@@ -69,122 +69,56 @@
     "generado": true
   },
   {
-    "slug": "carta-digital-para-el-restaurante-de-un-hotel-un-caso-de-punta-a-punta",
+    "slug": "un-qr-para-sacar-turno-que-cambias-sin-reimprimir-caso-de-una-peluquer",
     "categoria": "QR & Link Pages",
-    "titulo": "Carta digital para el restaurante de un hotel: un caso de punta a punta",
-    "seoTitle": "Carta digital con QR para hoteles: un caso",
-    "bajada": "Un hotel hipotético pasa la carta del restaurante y del room service a un QR: qué se instala, qué cambia y cómo se mide. Y cómo hacerlo en el tuyo.",
-    "fecha": "2026-12-23",
+    "titulo": "Un QR para sacar turno que cambiás sin reimprimir: caso de una peluquería",
+    "seoTitle": "QR dinámico para turnos en peluquería y estética",
+    "bajada": "Caso hipotético de una peluquería: tres QR dinámicos, uno por lugar, que llevan a turnos y promos, se cambian desde el celular y se miden.",
+    "fecha": "2026-12-25",
     "minutos": 6,
-    "cuerpo": "carta-digital-para-el-restaurante-de-un-hotel-un-caso-de-punta-a-punta",
+    "cuerpo": "un-qr-para-sacar-turno-que-cambias-sin-reimprimir-caso-de-una-peluquer",
     "features": [
-      "carta-digital"
+      "qr-dinamicos"
     ],
     "rubros": [
-      "hoteleria"
+      "servicios"
     ],
     "tipo": "caso-de-uso",
-    "resumen": "Para poner la carta del restaurante de tu hotel en un QR, subís tu carta en PDF o en fotos, la IA la arma para el celular, la revisás y la publicás. Después ponés un QR por mesa y uno en cada habitación. Los precios y el plato del día los cambiás desde la app sin reimprimir, y ves qué platos se miran más.",
+    "resumen": "Sí. Con un QR dinámico el dibujo impreso no cambia y el destino lo editás desde la app: hoy lleva a tu página de turnos, mañana a la promo del mes. Para una peluquería o un centro de estética conviene un QR por lugar (vidriera, espejo, flyer) para medir cuál trae gente. Desde el plan Free tenés hasta 3.",
     "faqs": [
       {
-        "pregunta": "¿Cómo pongo la carta del restaurante de mi hotel en un QR?",
-        "respuesta": "Subís la carta en PDF o en fotos, la IA la arma para el celular con categorías, platos y precios, la revisás y tocás Publicar. Después ponés un cartel o sticker con QR en cada mesa y, si querés, uno en cada habitación. El huésped escanea y ve la carta sin descargar nada."
+        "pregunta": "¿Puedo hacer un QR para que mis clientes saquen turno en la peluquería?",
+        "respuesta": "Sí. Creás un QR dinámico en FlashTag y lo apuntás a tu página de turnos. Conviene ponerlo en la vidriera, porque quien pasa con el local cerrado puede reservar solo sin escribirte por WhatsApp. Si después querés que lleve a una promo, cambiás el destino desde el celular y el QR impreso sigue sirviendo."
       },
       {
-        "pregunta": "¿Sirve la carta digital para el room service del hotel?",
-        "respuesta": "Sí. Podés poner en la habitación un QR que lleve a la carta, o a una Link Page con la carta, el WiFi, el WhatsApp de recepción y las reservas del spa. Si el room service cierra a cierta hora, podés programar el QR para que funcione solo en ciertos horarios."
+        "pregunta": "¿Puedo cambiar a dónde lleva un QR después de imprimirlo?",
+        "respuesta": "Con un QR dinámico, sí. El dibujo impreso no cambia: lleva a una dirección fija que redirige a donde vos digas. En la app entrás a Códigos QR dinámicos, abrís el QR, tocás Cambiar URL, pegás la dirección nueva y tocás Guardar. Desde ese momento quien lo escanee llega al destino nuevo."
       },
       {
-        "pregunta": "¿Tengo que reimprimir la carta del hotel cada vez que aumentan los precios?",
-        "respuesta": "No. El QR es dinámico: el cartel de la mesa no cambia y los precios los editás desde la app. Podés cambiar plato por plato o aplicar un aumento general con vista previa, que además se puede deshacer. El cambio se ve en todas las mesas y habitaciones."
+        "pregunta": "¿Cuántos QR dinámicos tengo gratis en FlashTag?",
+        "respuesta": "El plan Free incluye hasta 3 QR dinámicos, suficientes para poner uno en la vidriera, uno en el mostrador o el espejo y uno en el flyer. Si necesitás más, el plan Starter llega hasta 20, el Full hasta 500 y el Evolution hasta 2.500. Los precios están en la página de precios."
       },
       {
-        "pregunta": "¿Puedo marcar platos sin TACC o veganos para huéspedes extranjeros?",
-        "respuesta": "Sí. En la carta digital marcás platos Sin TACC, veganos o recomendados, y el huésped los encuentra en un toque con los filtros, sin tener que preguntarle al mozo. Esto funciona en la Carta digital armada plato por plato, no en la versión en PDF."
+        "pregunta": "¿Cómo sé cuánta gente escaneó el QR de mi local?",
+        "respuesta": "Cada escaneo de un QR dinámico de FlashTag queda medido: cuántos escaneos hubo, cuántas personas distintas, a qué hora y desde qué dispositivo. Si usás un QR distinto por lugar, podés comparar qué pieza trae más gente y cruzarlo con tu agenda de turnos de esa semana."
       },
       {
-        "pregunta": "¿Cómo sé qué platos del restaurante del hotel mira más la gente?",
-        "respuesta": "En Menú abrís tu carta y tocás Métricas. Ves las visitas por día y por hora, los platos más vistos y qué mesas abren más la carta. Si tenés prendido Tomar pedidos, también ves los platos que se miran y no se piden, y el ticket por turno y por mesa."
-      },
-      {
-        "pregunta": "¿Desde qué plan de FlashTag está la carta digital?",
-        "respuesta": "La carta digital está incluida desde el plan Starter. El plan Free no la incluye. Para ver qué trae cada plan y los precios, entrá a la página de precios de FlashTag."
-    "slug": "remarketing-para-concesionarios-anuncios-a-quien-vino-al-salon-y-no-co",
-    "categoria": "Métricas",
-    "titulo": "Remarketing para concesionarios: anuncios a quien vino al salón y no compró",
-    "seoTitle": "Anuncios a quien visitó tu concesionario",
-    "bajada": "Un caso hipotético de una agencia de usados: QR en cada auto, píxel de Meta y GA4 conectado y un público con los que vinieron al salón y no compraron.",
-    "fecha": "2026-12-21",
-    "minutos": 7,
-    "cuerpo": "remarketing-para-concesionarios-anuncios-a-quien-vino-al-salon-y-no-co",
-    "features": [
-      "pixeles"
-    ],
-    "rubros": [
-      "automotriz"
-    ],
-    "tipo": "caso-de-uso",
-    "resumen": "Para mostrarle anuncios a quien visitó tu concesionario y no compró, poné QR dinámicos en los autos exhibidos y conectá tu Meta Pixel o Google Analytics 4 en FlashTag. Cada escaneo cuenta como una visita y con esas visitas armás un público de remarketing en Instagram, Facebook o Google. Disponible desde el plan Starter.",
-    "faqs": [
-      {
-        "pregunta": "¿Cómo le muestro anuncios a alguien que visitó mi concesionario y no compró?",
-        "respuesta": "Poné un QR dinámico en los autos exhibidos y conectá tu Meta Pixel o Google Analytics 4 en FlashTag, en Anuncios y medición. Cada escaneo llega a Meta o Google como una visita. Después creás un público personalizado con las visitas a páginas que contienen my.flashtag.tech y le mostrás tus anuncios en Instagram, Facebook o YouTube."
-      },
-      {
-        "pregunta": "¿Cuánta gente tiene que escanear antes de poder hacer remarketing en Meta?",
-        "respuesta": "Meta pide al menos 100 personas en un público para mostrarle anuncios. En una agencia de autos eso no se junta en un par de días, así que conviene dejar los carteles funcionando un tiempo antes de lanzar la campaña. El público se actualiza solo con cada escaneo nuevo."
-      },
-      {
-        "pregunta": "¿El píxel mide si el cliente compró el auto?",
-        "respuesta": "No directamente. El píxel registra escaneos, visitas a la Link Page y clics, no la firma del boleto en el salón. Para cerrar el círculo, cruzá esos datos con lo que ves en Meta o Google Analytics y con una pregunta simple del vendedor: cómo conoció la agencia."
-      },
-      {
-        "pregunta": "¿Tengo que instalar algo en mi sitio para conectar el píxel a mis QR?",
-        "respuesta": "No. Pegás el ID de tu Meta Pixel (solo números) o el ID de medición de Google Analytics 4 (empieza con G-) en Anuncios y medición, una sola vez para toda la cuenta, y tocás Guardar. Para verificar, escaneá un cartel y mirá Probar eventos en Meta o Tiempo real en Analytics."
-      },
-      {
-        "pregunta": "¿Desde qué plan de FlashTag puedo conectar Meta Pixel y Google Analytics?",
-        "respuesta": "La función de píxeles está disponible desde el plan Starter, pensado para el local que invierte en publicidad y quiere saber si le rinde. Lo que incluye cada plan y sus precios están en la página de precios de FlashTag."
+        "pregunta": "¿En qué formato le paso el QR a la imprenta?",
+        "respuesta": "En EPS o PDF, que salen en CMYK y se los podés pasar directo al diseñador o a la imprenta. Para redes o pantalla usá PNG. Tené en cuenta que el marco del QR solo sale en PNG y JPEG; en EPS y PDF se descarga el QR solo."
       }
     ],
     "ayuda": [
       {
-        "titulo": "¿Cómo armo la carta digital de mi restaurante?",
-        "url": "https://ayuda.flashtag.tech/carta-digital/crear-tu-carta"
-      },
-      {
-        "titulo": "¿Cómo recibo los pedidos de mi menú por WhatsApp?",
-        "url": "https://ayuda.flashtag.tech/carta-digital/pedidos-por-whatsapp"
-      },
-      {
-        "titulo": "¿Cómo hago que un QR funcione solo en ciertos días u horarios?",
-        "url": "https://ayuda.flashtag.tech/carteles-y-qr/programar-y-disenar-un-qr"
-      },
-      {
-        "titulo": "¿Qué platos se piden más y cuánto gasta cada cliente en mi carta?",
-        "url": "https://ayuda.flashtag.tech/carta-digital/metricas-de-la-carta"
-      }
-    ],
-    "portada": {
-      "src": "/app/tel-carta.webp",
-      "alt": "Carta digital de un comercio hecha con FlashTag, vista en el celular",
-      "ilustrativa": false
-    },
-    "palabras": 1405,
-        "titulo": "¿Cómo le muestro anuncios a los que escanearon mis carteles?",
-        "url": "https://ayuda.flashtag.tech/anuncios/conectar-pixel-y-analytics"
-      },
-      {
-        "titulo": "¿Cómo armo mi tarjeta de presentación digital (FlashCard)?",
-        "url": "https://ayuda.flashtag.tech/flashcard/crear-tu-flashcard"
-      },
-      {
-        "titulo": "¿Cómo creo mi Link Page?",
-        "url": "https://ayuda.flashtag.tech/link-pages/crear-tu-link-page"
+        "titulo": "¿Cómo descargo mis QR, de a uno o varios juntos?",
+        "url": "https://ayuda.flashtag.tech/carteles-y-qr/descargar-qr"
       },
       {
         "titulo": "¿Cómo cambio a dónde lleva un QR sin reimprimirlo?",
         "url": "https://ayuda.flashtag.tech/carteles-y-qr/cambiar-destino"
+      },
+      {
+        "titulo": "¿Cómo hago que un QR funcione solo en ciertos días u horarios?",
+        "url": "https://ayuda.flashtag.tech/carteles-y-qr/programar-y-disenar-un-qr"
       },
       {
         "titulo": "¿Cómo veo cuántas veces escanearon mis carteles y QR?",
