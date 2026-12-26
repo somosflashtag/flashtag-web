@@ -1,4 +1,4 @@
-Pensá en una peluquería y barbería de barrio con dos sillones. La dueña corta y, entre un cliente y otro, contesta WhatsApp para dar turnos. El caso es inventado, pero si tenés un local de servicios seguro te suena.
+Pensá en una peluquería y barbería de barrio con dos sillones. El dueño corta el pelo y, entre un cliente y otro, contesta WhatsApp para dar turnos. El caso es inventado, pero si tenés un local de servicios seguro te suena.
 
 En la vidriera hay un vinilo con un QR que alguien generó en una página gratuita hace años y que lleva al Instagram. En el mostrador quedan flyers de la promo "corte + barba" del mes pasado. Cada vez que cambia la promo hay que imprimir todo de nuevo. Y del QR de la vidriera nadie sabe si alguna vez lo escaneó alguien.
 
@@ -12,7 +12,7 @@ Encima no mide nada. No hay forma de saber si la vidriera trae gente o si es pur
 
 ## ¿Se puede hacer un QR para sacar turno y cambiarlo sin reimprimir?
 
-Sí, y es justamente para lo que sirve un [QR dinámico](/producto/qr-dinamicos). El QR no lleva directo a tu página: lleva a una dirección fija de FlashTag que redirige a donde vos digas. El dibujo impreso no cambia nunca. Lo que cambia es el destino, y eso lo editás desde la app, en el celular, cuando quieras.
+Sí, y es justamente para lo que sirve un [QR dinámico](/producto/qr-dinamicos). El QR no lleva directo a tu página: lleva a una dirección fija de FlashTag que redirige a donde vos digas. El folleto/sticker/cartel impreso no cambia nunca. Lo que cambia es el destino, y eso lo editás desde la app, en el celular, cuando quieras, y lo mejor: ¡podés medirlo!
 
 Hoy apunta a tu página de turnos. La semana que viene, a la promo de mitad de mes. Más adelante, a la lista de precios nueva. Y el vinilo de la vidriera sigue siendo el mismo.
 
@@ -26,13 +26,13 @@ El plan Free incluye hasta 3 QR dinámicos, así que este local arranca con tres
 
 Para crearlos, en el menú de la app tocás **Herramientas**, entrás a **Códigos QR dinámicos** y tocás **Crear QR**. En el diseño ya hay plantillas que toman los colores de tu marca, con «Clásico» como primera opción, así que no hace falta pelearse con el diseño.
 
-¿A dónde apunta cada uno? Yo mandaría la vidriera directo a la página de turnos, sin escalas. El que está en la vereda a las nueve de la noche quiere una sola cosa: saber si hay lugar el sábado. Si usás las [reservas online de FlashTag](/producto/reservas), podés ofrecer turnos con cada profesional o con «cualquiera disponible». El del espejo puede ir a tu [Link Page](/producto/link-pages), donde están el Instagram, el WhatsApp y los precios. Ahí la persona tiene tiempo y le sirve tener todo junto.
+¿A dónde apunta cada uno? Yo mandaría la vidriera directo a la página de turnos, sin escalas. El que está en la vereda a las nueve de la noche quiere una sola cosa: saber si hay lugar el sábado. Si usás las [reservas online de FlashTag](/producto/reservas), podés ofrecer turnos con cada profesional o con «cualquiera disponible». El del espejo puede ir a tu [Link Page](/producto/link-pages), donde están el Instagram, el WhatsApp, un link para dejar reseñas y los precios. Ahí la persona tiene tiempo y le sirve tener todo junto.
 ![Códigos QR dinámicos en el panel de FlashTag](/app/qr.webp)
 ### Bajarlo bien para la imprenta
 
-Este paso suele salir mal. En **Códigos QR dinámicos** abrís el menú del QR (los tres puntos), tocás **Descargar** y en **Guardar como…** elegís el formato. PNG para una historia de Instagram o la pantalla. EPS o PDF para la imprenta, que salen en CMYK, y se los pasás tal cual al diseñador. Un detalle: el marco sale solo en PNG y JPEG; en EPS y PDF baja el QR solo. La guía para [descargar tus QR de a uno o varios juntos](https://ayuda.flashtag.tech/carteles-y-qr/descargar-qr) lo explica paso por paso.
+Este paso suele salir mal. En **Códigos QR dinámicos** abrís el menú del QR (los tres puntos), tocás **Descargar** y en **Guardar como…** elegís el formato. PNG para una historia de Instagram o la pantalla. EPS o PDF para la imprenta, que salen en CMYK, y se los pasás tal cual al diseñador. La guía para [descargar tus QR de a uno o varios juntos](https://ayuda.flashtag.tech/carteles-y-qr/descargar-qr) lo explica paso por paso.
 
-Si no querés saber nada con imprentas, podés comprar un [sticker para vidriera](https://shop.flashtag.tech/collections/stickers) que llega con el QR y el chip NFC ya activados. Tené en cuenta que el destino de esos productos se cambia desde **Productos FlashTag**, no desde **Códigos QR dinámicos**.
+Si no querés saber nada con imprentas, podés comprar un [sticker para vidriera](https://shop.flashtag.tech/collections/stickers) que llega con el QR y el chip NFC ya activados, tienen la mejor calidad de mercado y adhesivo 3m. Tené en cuenta que el destino de esos productos se cambia desde **Productos FlashTag**, no desde **Códigos QR dinámicos**.
 
 ## ¿Cómo cambio la promo sin imprimir flyers nuevos?
 
