@@ -58,7 +58,7 @@ Hay dos usos más que valen la pena. Uno es armar un público parecido a tus esc
 
 ## ¿Cómo se mide si sirvió?
 
-Acá hay que ser honesto con el rubro: el auto se vende en el salón, con una firma, una seña y un apretón de manos, no en un tienda online. El píxel registra escaneos, visitas y clics, no la venta del auto.
+Acá hay que ser honesto con el rubro: el auto se vende en el salón, con una firma, una seña y un apretón de manos, no en una tienda online. El píxel registra escaneos, visitas y clics, no la venta del auto.
 
 Lo que sí podés hacer es mirar varias cosas juntas. En la app tenés las [métricas de escaneos](/producto/metricas): cuántas veces, cuándo y desde dónde escanearon cada cartel; está en [cómo ver cuántas veces escanearon tus QR](https://ayuda.flashtag.tech/metricas/estadisticas-de-escaneos). Así sabés qué unidades despiertan más curiosidad. En Google Analytics ves los escaneos al lado del tráfico de tus anuncios, en el mismo panel, y comparás el cartel del tablero contra lo que pusiste en Instagram. Y en el panel de Meta ves cómo le fue a la campaña dirigida a "Escanearon mis carteles".
 
