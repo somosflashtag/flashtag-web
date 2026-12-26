@@ -126,11 +126,11 @@
       }
     ],
     "portada": {
-      "src": "/fotos/barberia.webp",
-      "alt": "Un barbero le corta el pelo a un cliente que sonríe en una barbería",
-      "ilustrativa": true
+      "src": "/app/tel-pixeles.webp",
+      "alt": "Anuncios y medición en la app de FlashTag: GA4, Meta Pixel y Tag Manager",
+      "ilustrativa": false
     },
-    "palabras": 1535,
+    "palabras": 1502,
     "autor": "tomas",
     "generado": true
   }
