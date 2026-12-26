@@ -1,14 +1,14 @@
-Sábado a la mañana en una agencia de usados. Entra una pareja, da dos vueltas alrededor de un sedán, pregunta el kilometraje, se lleva una tarjeta de cartón y dice "lo charlamos y te avisamos".
+Sábado a la mañana en una agencia de usados. Entra una pareja, da dos vueltas alrededor de un sedán, pregunta el kilometraje, se lleva una tarjeta de cartón del vendedor y dice "lo charlamos y te avisamos".
 
 No avisan nunca.
 
-Esa escena es de las más comunes del rubro, y casi siempre termina igual: la tarjeta queda en la guantera de otro auto y el vendedor no tiene cómo volver a aparecer. Lo que sigue es un caso hipotético, armado de punta a punta, para mostrar cómo una agencia así podría volver a cruzarse con esa pareja en Instagram la semana siguiente, sin pedirle el teléfono a nadie. Si tenés un concesionario, una agencia de usados o un taller, te va a sonar: es una de las piezas del armado que proponemos en [FlashTag para automotriz](/para/automotriz).
+Esa escena es de las más comunes del rubro, y casi siempre termina igual: la tarjeta queda en la guantera de otro auto y el vendedor no tiene cómo volver a escribirles. Lo que sigue es un caso hipotético, armado de punta a punta, para mostrar cómo una agencia de autos podría volver a cruzarse con esa pareja en Instagram la semana siguiente, sin pedirle el teléfono a nadie. Si tenés un concesionario, una agencia de usados o un taller, te va a sonar: es una de las piezas del armado que proponemos en [FlashTag para automotriz](/para/automotriz).
 
 ## ¿Cómo le muestro anuncios a la gente que vino al concesionario y no compró?
 
-La respuesta corta: necesitás que esa gente deje una huella digital mientras está en el salón, y que esa huella llegue a Meta o a Google. Un QR escaneado es justamente eso. Si el QR tiene conectado tu píxel, cada escaneo cuenta como una visita más, y con esas visitas armás un público de remarketing.
+La respuesta corta: necesitás que esa gente deje una huella digital mientras está en el salón, y que esa huella llegue a Meta o a Google. Un QR escaneado es justamente eso. Si el QR tiene conectado tu píxel de Meta, cada escaneo cuenta como una visita más, y con esas visitas armás un público de remarketing.
 
-Eso hace la función de [píxeles de Google y Meta](/producto/pixeles): pegás el ID de tu Meta Pixel o de tu Google Analytics 4 una vez, y tus [QR dinámicos](/producto/qr-dinamicos), tus Link Pages y la ruleta empiezan a avisarles a esas plataformas. El cliente no nota nada. Escanea, mira lo que tiene que mirar y se va.
+Eso hace la función de [píxeles de Google y Meta](/producto/pixeles): pegás el ID de tu Meta Pixel o de tu tag de Google Analytics 4 una vez, y tus [QR dinámicos](/producto/qr-dinamicos), tus Link Pages y la ruleta empiezan a avisarles a esas plataformas. El cliente no nota nada. Escanea, mira lo que tiene que mirar y se va, la magia ocurre por detrás.
 
 ## El antes: anuncios para toda la zona
 
@@ -18,7 +18,7 @@ En realidad tiene dos problemas. Le habla a mucha gente que no está buscando au
 
 ## ¿Qué se instala en el salón?
 
-Acá va mi opinión: el QR no va en el mostrador, va en el auto. El mostrador es donde el cliente ya decidió hablar con alguien. El tablero es donde está curioseando solo, con el celular en la mano, y donde le resulta natural escanear.
+Acá va mi opinión: el QR no va en el mostrador, va en el auto en formato de sticker o con uno de nuestros colgantes para autos. El mostrador es donde el cliente ya decidió hablar con alguien. El tablero es donde está curioseando solo, con el celular en la mano, y donde le resulta natural escanear. También sirve para una exhibición o evento.
 
 Entonces, en esta agencia:
 
@@ -50,7 +50,7 @@ Después el público se actualiza solo con cada escaneo.
 
 ## ¿Qué cambia en la práctica?
 
-La pareja del sábado escaneó el cartel del sedán para ver la ficha. Ese escaneo entró a Meta. Días después, scrolleando Instagram, le aparece un anuncio de la agencia: el mismo tipo de auto, la financiación, el WhatsApp del vendedor.
+La pareja del sábado escaneó el cartel del sedán para ver la ficha técnica del vehículo. Ese escaneo entró a Meta. Días después, scrolleando Instagram, le aparece un anuncio de la agencia: el mismo tipo de auto, la financiación, el WhatsApp del vendedor.
 
 Puede que vuelvan, puede que no. Lo que cambia es a quién le estás hablando: en vez de pagar por mostrarle autos a todo el barrio, le hablás a gente que ya estuvo parada frente a uno de tus autos. Si el presupuesto es corto, ese es el primer público donde lo pondría.
 
@@ -58,7 +58,7 @@ Hay dos usos más que valen la pena. Uno es armar un público parecido a tus esc
 
 ## ¿Cómo se mide si sirvió?
 
-Acá hay que ser honesto con el rubro: el auto se vende en el salón, con una firma y un apretón de manos, no en un carrito online. El píxel registra escaneos, visitas y clics, no la venta del auto.
+Acá hay que ser honesto con el rubro: el auto se vende en el salón, con una firma, una seña y un apretón de manos, no en un tienda online. El píxel registra escaneos, visitas y clics, no la venta del auto.
 
 Lo que sí podés hacer es mirar varias cosas juntas. En la app tenés las [métricas de escaneos](/producto/metricas): cuántas veces, cuándo y desde dónde escanearon cada cartel; está en [cómo ver cuántas veces escanearon tus QR](https://ayuda.flashtag.tech/metricas/estadisticas-de-escaneos). Así sabés qué unidades despiertan más curiosidad. En Google Analytics ves los escaneos al lado del tráfico de tus anuncios, en el mismo panel, y comparás el cartel del tablero contra lo que pusiste en Instagram. Y en el panel de Meta ves cómo le fue a la campaña dirigida a "Escanearon mis carteles".
 
