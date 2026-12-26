@@ -12,13 +12,13 @@ En nuestro hotel imaginario pasa esto:
 
 - Cada aumento obliga a corregir con birome o a reimprimir. Y la carpeta del menú de la habitación es lo último que alguien se acuerda de cambiar.
 - El plato del día lo comunica el mozo en el restaurante. El huésped que pide desde la habitación ni se entera.
-- Nadie sabe cuales son los mejores platos o los más pedidos. Se intuye, nada más.
+- Nadie sabe cuáles son los mejores platos o los más pedidos. Se intuye, nada más.
 
 El menú de la habitación es la peor parte. Es la carta que menos se toca y la que más se queda vieja.
 
 ## ¿Cómo pongo la carta del hotel en un QR?
 
-El encargado del restaurante arma una [carta digital](/producto/carta-digital) con la carta que ya tiene. No hace falta cargar plato por plato: entra a **Herramientas**, abre **Menú** y toca **Armala ahora**. En **¿Cómo querés mostrar tu carta?** elige **Carta digital**, que es la que permite buscador, filtros y fotos. Sino tenés la opción de la **Carta en PDF** que es más rápida, pero muestra las hojas tal cual y para cambiar un precio hay que volver a subirla.
+El encargado del restaurante arma una [carta digital](/producto/carta-digital) con la carta que ya tiene. No hace falta cargar plato por plato: entra a **Herramientas**, abre **Menú** y toca **Armala ahora**. En **¿Cómo querés mostrar tu carta?** elige **Carta digital**, que es la que permite buscador, filtros y fotos. Si no, tenés la opción de la **Carta en PDF** que es más rápida, pero muestra las hojas tal cual y para cambiar un precio hay que volver a subirla.
 
 Después completa el **Nombre del local** y el **Link de tu carta**, y sube el PDF que manda a imprimir o fotos de la carta (un PDF de hasta 10 MB y 20 hojas, o hasta 20 fotos). Con **Armarla con IA** le queda cargada con secciones, platos y precios. La revisa con calma, porque un precio mal leído cuesta caro, y toca **Publicar**. Todo el paso a paso está en la guía de [cómo armar la carta digital](https://ayuda.flashtag.tech/carta-digital/crear-tu-carta).
 ![Carta digital de un comercio hecha con FlashTag, vista en el celular](/app/tel-carta.webp)
