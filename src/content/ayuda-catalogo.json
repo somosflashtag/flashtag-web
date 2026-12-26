@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-22",
+  "actualizado": "2026-12-23",
   "origen": "carpeta (content/ayuda)",
   "guias": [
     {
@@ -193,7 +193,7 @@
       "descripcion": "Emitís tarjetas de regalo con saldo en pesos, con el diseño de la ocasión (cumpleaños, Navidad, una foto de tu rubro o tu marca), las mandás por WhatsApp o programás que lleguen por mail el día que quieras, y se cobran en tu caja. Después podés editarlas.",
       "seccion": "fidelidad",
       "plan": "starter",
-      "revisada": "2026-12-21"
+      "revisada": "2026-12-22"
     },
     {
       "ruta": "fidelidad/membresias",
@@ -236,6 +236,7 @@
       "titulo": "¿Cómo creo mi Link Page?",
       "descripcion": "Una página con todos tus links, con tu marca y sus estadísticas. La armás en cuatro pasos y después la ajustás.",
       "seccion": "link-pages",
+      "revisada": "2026-12-22"
       "revisada": "2026-12-21"
     },
     {
@@ -293,7 +294,7 @@
       "descripcion": "El filtro de reseñas pone una pantalla de estrellas antes de Google. El que elige pocas estrellas te deja su comentario en privado y el que elige muchas sigue a Google.",
       "seccion": "resenas-y-google",
       "plan": "starter",
-      "revisada": "2026-12-15"
+      "revisada": "2026-12-22"
     },
     {
       "ruta": "resenas-y-google/posicion-en-maps",
@@ -302,7 +303,7 @@
       "descripcion": "Posición en Maps mide en qué puesto salís cuando alguien de tu zona busca lo que vendés, punto por punto en un mapa. Probar una búsqueda te muestra al instante qué le aparece a un cliente.",
       "seccion": "resenas-y-google",
       "plan": "starter",
-      "revisada": "2026-12-21"
+      "revisada": "2026-12-22"
     },
     {
       "ruta": "resenas-y-google/proteger-tu-ficha",
@@ -335,6 +336,15 @@
       "descripcion": "El widget pone tus reseñas de Google en tu web con un código para pegar. En Competidores seguís hasta 10 negocios y ves tu puesto por reseñas y cuántas te faltan para alcanzar al primero.",
       "seccion": "resenas-y-google",
       "revisada": "2026-12-04"
+    },
+    {
+      "ruta": "reservas/avisos-al-equipo",
+      "url": "https://ayuda.flashtag.tech/reservas/avisos-al-equipo",
+      "titulo": "¿Cómo hago para que quien atiende se entere de cada reserva?",
+      "descripcion": "Sumá hasta cinco mails a los avisos de tu agenda. Les llega cada reserva nueva, cambio o cancelación, y un recordatorio antes del turno con los datos del cliente.",
+      "seccion": "reservas",
+      "plan": "starter",
+      "revisada": "2026-12-22"
     },
     {
       "ruta": "reservas/recordatorios",
