@@ -273,5 +273,79 @@
     "palabras": 1502,
     "autor": "tomas",
     "generado": true
+  },
+  {
+    "slug": "sirve-un-programa-de-fidelidad-en-una-tienda-las-preguntas-que-importa",
+    "categoria": "Fidelización",
+    "titulo": "¿Sirve un programa de fidelidad en una tienda? Las preguntas que importan",
+    "seoTitle": "Programa de fidelidad para tiendas: qué conviene",
+    "bajada": "Cashback, puntos o sellos, dónde poner el QR, cómo evitar trampas y gift cards: lo que conviene si tenés una tienda de ropa, deco o electrónica.",
+    "fecha": "2026-12-28",
+    "minutos": 7,
+    "cuerpo": "sirve-un-programa-de-fidelidad-en-una-tienda-las-preguntas-que-importa",
+    "features": [
+      "fidelidad"
+    ],
+    "rubros": [
+      "retail"
+    ],
+    "tipo": "preguntas",
+    "resumen": "Sí, un programa de fidelidad sirve en una tienda aunque el cliente compre pocas veces al año. Conviene cashback o puntos antes que sellos, el QR del club en la caja y gift cards para las fechas especiales. Con FlashTag el cliente guarda la tarjeta en Apple o Google Wallet sin bajar ninguna app, desde el plan Starter.",
+    "faqs": [
+      {
+        "pregunta": "¿Conviene un programa de fidelidad en una tienda de ropa si el cliente compra pocas veces al año?",
+        "respuesta": "Sí. Justamente porque entre una compra y otra pasan semanas o meses, el club ayuda a que el cliente se acuerde de tu tienda antes que de la competencia. En retail conviene premiar lo que gasta, con cashback o puntos, y usar el panel para ver quién dejó de venir y mandarle un motivo para volver."
+      },
+      {
+        "pregunta": "¿Qué es mejor para una tienda: sellos, puntos o cashback?",
+        "respuesta": "En la mayoría de las tiendas, cashback o puntos, porque premian según lo que el cliente gasta y no según cuántas veces entra. Los sellos funcionan cuando casi todos los productos cuestan parecido, como en una tienda de accesorios. Con FlashTag podés tener varias tarjetas a la vez y cobrarlas desde una sola caja."
+      },
+      {
+        "pregunta": "¿Mis clientes tienen que descargar una app para sumarse al club?",
+        "respuesta": "No. Escanean el QR o apoyan el teléfono y guardan la tarjeta en Apple Wallet o Google Wallet. Para sumar o canjear, alguien de tu equipo lo hace desde el modo caja: escanear el cartel nunca suma nada solo, así nadie puede hacer trampa."
+      },
+      {
+        "pregunta": "¿Puedo vender gift cards de mi tienda con FlashTag?",
+        "respuesta": "Sí, desde el plan Starter. Se prenden en la sección Gift cards y no hace falta tener el programa de fidelidad armado. Elegís un diseño por ocasión, el monto y una dedicatoria, y la mandás por WhatsApp o mail. También existe el Crédito de tienda, útil para devoluciones y cambios."
+      },
+      {
+        "pregunta": "¿Desde qué plan está el programa de fidelidad y cuántos clientes admite?",
+        "respuesta": "Está desde el plan Starter, con hasta 250 miembros activos. El plan Full llega a 2.500 y el Evolution a 10.000. El plan Free no lo incluye. Los precios de cada plan están en la página de precios de FlashTag."
+      }
+    ],
+    "ayuda": [
+      {
+        "titulo": "¿Cómo armo el programa de fidelidad de mi negocio?",
+        "url": "https://ayuda.flashtag.tech/fidelidad/armar-tu-programa"
+      },
+      {
+        "titulo": "¿Puedo tener varias tarjetas de fidelidad a la vez?",
+        "url": "https://ayuda.flashtag.tech/fidelidad/varias-tarjetas"
+      },
+      {
+        "titulo": "¿Cómo invito a alguien de mi equipo a FlashTag?",
+        "url": "https://ayuda.flashtag.tech/cuenta-y-equipo/invitar-a-tu-equipo"
+      },
+      {
+        "titulo": "¿Cómo sumo un sello o canjeo un premio en la caja?",
+        "url": "https://ayuda.flashtag.tech/fidelidad/sumar-sellos-en-caja"
+      },
+      {
+        "titulo": "¿Cómo vendo gift cards de mi negocio?",
+        "url": "https://ayuda.flashtag.tech/fidelidad/gift-cards"
+      },
+      {
+        "titulo": "¿Cómo hago que mi tarjeta aparezca cuando un cliente pasa cerca del local?",
+        "url": "https://ayuda.flashtag.tech/fidelidad/cerca-del-local"
+      }
+    ],
+    "portada": {
+      "src": "/app/club.webp",
+      "alt": "Programa de fidelidad en el panel de FlashTag",
+      "ilustrativa": false
+    },
+    "palabras": 1621,
+    "autor": "rocio",
+    "generado": true
   }
 ]
