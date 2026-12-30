@@ -273,5 +273,67 @@
     "palabras": 1502,
     "autor": "tomas",
     "generado": true
+  },
+  {
+    "slug": "tarjeta-digital-para-cada-vendedor-de-tu-tienda-las-preguntas-de-siemp",
+    "categoria": "QR & Link Pages",
+    "titulo": "Tarjeta digital para cada vendedor de tu tienda: las preguntas de siempre",
+    "seoTitle": "Tarjeta digital para vendedores de tu tienda",
+    "bajada": "Cómo darle a cada vendedor de tu tienda una tarjeta digital con su WhatsApp, qué pasa si cambia de número y qué plan necesitás.",
+    "fecha": "2026-12-30",
+    "minutos": 6,
+    "cuerpo": "tarjeta-digital-para-cada-vendedor-de-tu-tienda-las-preguntas-de-siemp",
+    "features": [
+      "flashcard"
+    ],
+    "rubros": [
+      "retail"
+    ],
+    "tipo": "preguntas",
+    "resumen": "Para darle a cada vendedor de tu tienda una tarjeta digital, armá una FlashCard madre con tu marca y sumá al equipo desde la sección Equipo: cada uno queda con su QR dinámico y su link, donde carga su foto y su WhatsApp. Si cambia un dato, lo editás en la app y no reimprimís nada. Hay una gratis; desde Starter, hasta 10.",
+    "faqs": [
+      {
+        "pregunta": "¿Cómo le doy una tarjeta digital a cada vendedor de mi tienda?",
+        "respuesta": "Armá primero una FlashCard con la marca de la tienda: logo, empresa, web y redes. Después, en la sección Equipo de esa tarjeta, escribí en Sumá personas un nombre por línea y tocá Crear tarjetas. Cada vendedor queda con su tarjeta, su QR y su link, con la misma marca. Solo falta entrar a cada una y cargar su foto y su WhatsApp."
+      },
+      {
+        "pregunta": "¿Qué pasa si un vendedor cambia de número de WhatsApp?",
+        "respuesta": "Entrás a su FlashCard desde la app, corregís el número y tocás Guardar. Como el QR es dinámico, la tarjeta que ya repartió y el QR que tenga impreso muestran el dato nuevo sin reimprimir nada. Si el vendedor se va, podés poner el WhatsApp de otra persona del equipo para que los clientes sigan teniendo a quién escribirle."
+      },
+      {
+        "pregunta": "¿Si cambio el logo de la tienda, tengo que rehacer las tarjetas de todos los vendedores?",
+        "respuesta": "No. Cambiás el logo o el diseño en la tarjeta madre y tocás Aplicar este diseño a todo el equipo: se actualizan todas. El nombre, la foto, el cargo, el WhatsApp, el mail y el teléfono de cada vendedor no se tocan. Solo el dueño, un admin de la cuenta o quien creó la tarjeta madre puede aplicar ese cambio."
+      },
+      {
+        "pregunta": "¿Cuántas tarjetas digitales puedo tener con FlashTag?",
+        "respuesta": "Cada cuenta tiene una FlashCard gratis en el plan Free. Para sumar vendedores, el plan Starter permite hasta 10, Full hasta 20 y Evolution hasta 50. Cada tarjeta del equipo cuenta para el límite del plan. Los valores de cada plan están en la página de precios de FlashTag."
+      },
+      {
+        "pregunta": "¿Cómo le paso la tarjeta digital a un cliente en el mostrador?",
+        "respuesta": "Lo más rápido es mostrarle el QR desde el celular: el cliente lo escanea, ve la tarjeta con tu foto y guarda el contacto en un toque. También podés copiar el link y mandarlo por WhatsApp, llevar la tarjeta en la Wallet del celular o imprimir el QR y dejarlo en tu puesto."
+      }
+    ],
+    "ayuda": [
+      {
+        "titulo": "¿Cómo armo mi tarjeta de presentación digital (FlashCard)?",
+        "url": "https://ayuda.flashtag.tech/flashcard/crear-tu-flashcard"
+      },
+      {
+        "titulo": "¿Cómo cargo mi logo, colores y tipografía para usarlos en todo?",
+        "url": "https://ayuda.flashtag.tech/cuenta-y-equipo/kit-de-marca"
+      },
+      {
+        "titulo": "¿Cómo invito a alguien de mi equipo a FlashTag?",
+        "url": "https://ayuda.flashtag.tech/cuenta-y-equipo/invitar-a-tu-equipo"
+      }
+    ],
+    "portada": {
+      "src": "/fotos/tienda.webp",
+      "alt": "Una vendedora entrega una bolsa a una clienta en el mostrador de una tienda de ropa",
+      "ilustrativa": true
+    },
+    "palabras": 1476,
+    "autor": "rocio",
+    "generado": true
   }
 ]
