@@ -273,5 +273,75 @@
     "palabras": 1502,
     "autor": "tomas",
     "generado": true
+  },
+  {
+    "slug": "link-page-para-tu-tienda-que-botones-poner-donde-usarla-y-como-medirla",
+    "categoria": "QR & Link Pages",
+    "titulo": "Link Page para tu tienda: qué botones poner, dónde usarla y cómo medirla",
+    "seoTitle": "Link Page para tu tienda: qué poner y cómo",
+    "bajada": "Qué botones ponerle a la Link Page de tu tienda de ropa, deco o electrónica, cómo armarla sin diseñador, dónde ubicarla y cómo saber si la usan.",
+    "fecha": "2027-01-01",
+    "minutos": 6,
+    "cuerpo": "link-page-para-tu-tienda-que-botones-poner-donde-usarla-y-como-medirla",
+    "features": [
+      "link-pages"
+    ],
+    "rubros": [
+      "retail"
+    ],
+    "tipo": "preguntas",
+    "resumen": "La Link Page de una tienda tendría que llevar pocos botones: WhatsApp para el que duda, catálogo, Cómo llegar y la reseña de Google. Se arma gratis desde el plan Free, sin diseñador, y se conecta a un QR dinámico en la vidriera, la caja y la bio de Instagram. Después mirás qué botón se lleva los clics y sacás el que sobra.",
+    "faqs": [
+      {
+        "pregunta": "¿Qué es una Link Page para una tienda?",
+        "respuesta": "Es un minisitio propio con botones a WhatsApp, Google Maps, catálogo, redes y promos, con tu logo y tus colores. En una tienda sirve para que el que escanea la vidriera o la caja encuentre todo en una pantalla, y para que vos veas cuántas visitas hubo y qué botón tocó cada uno."
+      },
+      {
+        "pregunta": "¿Qué botones conviene poner en la Link Page de una tienda de ropa?",
+        "respuesta": "Pocos y útiles: Escribinos por WhatsApp para el que duda con un talle o un color, el catálogo para ver la colección, Cómo llegar para quien la recibe por redes y Dejanos tu reseña en Google para el que ya compró. Las redes pueden ir como íconos. Si un botón no recibe clics en un mes, sacalo."
+      },
+      {
+        "pregunta": "¿La Link Page de FlashTag es gratis?",
+        "respuesta": "Sí. Está incluida en el plan Free, que es gratis: creás la cuenta y la armás sin tarjeta. El Free trae una Link Page. Los planes pagos suman más: Starter hasta 5, Full hasta 50 y Evolution hasta 100. Los precios de cada plan están en la página de precios de FlashTag."
+      },
+      {
+        "pregunta": "¿Puedo cambiar a dónde lleva el QR de mi vidriera sin reimprimir el sticker?",
+        "respuesta": "Sí. Los QR de FlashTag son dinámicos: el sticker o cartel impreso queda igual y el destino se edita desde la app. Podés hacer que la vidriera lleve a tu Link Page general y en una temporada cambiarla a otra página, sin tocar lo que está pegado en el vidrio."
+      },
+      {
+        "pregunta": "¿Cómo sé si mis clientes usan la Link Page de mi tienda?",
+        "respuesta": "La Link Page muestra las visitas, los clics de cada botón y de dónde llegó cada visita, por ejemplo la vidriera o Instagram. Mirándolo una vez por semana sabés qué botón se lleva la atención, cuál sobra y qué lugar del local o qué red te trae más gente."
+      }
+    ],
+    "ayuda": [
+      {
+        "titulo": "¿Cómo creo mi Link Page?",
+        "url": "https://ayuda.flashtag.tech/link-pages/crear-tu-link-page"
+      },
+      {
+        "titulo": "¿Dónde cargo el WhatsApp, el horario y la dirección de mi negocio?",
+        "url": "https://ayuda.flashtag.tech/cuenta-y-equipo/datos-del-negocio"
+      },
+      {
+        "titulo": "¿Cómo cargo mi logo, colores y tipografía para usarlos en todo?",
+        "url": "https://ayuda.flashtag.tech/cuenta-y-equipo/kit-de-marca"
+      },
+      {
+        "titulo": "¿Cómo cambio a dónde lleva un QR sin reimprimirlo?",
+        "url": "https://ayuda.flashtag.tech/carteles-y-qr/cambiar-destino"
+      },
+      {
+        "titulo": "¿Cómo veo cuántas veces escanearon mis carteles y QR?",
+        "url": "https://ayuda.flashtag.tech/metricas/estadisticas-de-escaneos"
+      }
+    ],
+    "portada": {
+      "src": "/app/linkpage.webp",
+      "alt": "Editor de Link Pages en el panel de FlashTag",
+      "ilustrativa": false
+    },
+    "palabras": 1529,
+    "autor": "rocio",
+    "generado": true
   }
 ]

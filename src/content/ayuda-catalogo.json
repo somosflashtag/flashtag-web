@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-25",
+  "actualizado": "2027-01-01",
   "origen": "carpeta (content/ayuda)",
   "guias": [
     {
@@ -9,7 +9,7 @@
       "descripcion": "Conectás tu Meta Pixel, tu Pixel de TikTok, Google Analytics 4 en Anuncios y medición. Cada escaneo queda medido y armás públicos para mostrarles anuncios en Instagram, Facebook, TikTok, Google y YouTube.",
       "seccion": "anuncios",
       "plan": "starter",
-      "revisada": "2026-12-09"
+      "revisada": "2026-12-28"
     },
     {
       "ruta": "carta-digital/crear-tu-carta",
@@ -36,7 +36,7 @@
       "descripcion": "En las métricas de la carta ves los platos más pedidos al lado de los más vistos, el ticket promedio por día, hora y mesa, y cuánta gente pasa de mirar la carta a armar el pedido.",
       "seccion": "carta-digital",
       "plan": "starter",
-      "revisada": "2026-12-15"
+      "revisada": "2026-12-28"
     },
     {
       "ruta": "carta-digital/pedidos-por-whatsapp",
@@ -69,7 +69,7 @@
       "titulo": "¿Cómo descargo mis QR, de a uno o varios juntos?",
       "descripcion": "Desde Códigos QR descargás un QR en PNG, JPEG, SVG, EPS, PDF o SVG Tiny, o tildás varios y los bajás juntos en un ZIP. Cada archivo lleva el nombre del QR.",
       "seccion": "carteles-y-qr",
-      "revisada": "2026-12-18"
+      "revisada": "2026-12-26"
     },
     {
       "ruta": "carteles-y-qr/programar-y-disenar-un-qr",
@@ -117,7 +117,7 @@
       "titulo": "¿Cómo invito a alguien de mi equipo a FlashTag?",
       "descripcion": "Desde Equipo invitás por mail a un socio o empleado. Elegís si ve toda la cuenta o solo su sucursal, y le llega un link que vence en 7 días.",
       "seccion": "cuenta-y-equipo",
-      "revisada": "2026-12-16"
+      "revisada": "2026-12-29"
     },
     {
       "ruta": "cuenta-y-equipo/kit-de-marca",
@@ -193,7 +193,7 @@
       "descripcion": "Emitís tarjetas de regalo con saldo en pesos, con el diseño de la ocasión (cumpleaños, Navidad, una foto de tu rubro o tu marca), las mandás por WhatsApp o programás que lleguen por mail el día que quieras, y se cobran en tu caja. Después podés editarlas.",
       "seccion": "fidelidad",
       "plan": "starter",
-      "revisada": "2026-12-23"
+      "revisada": "2026-12-26"
     },
     {
       "ruta": "fidelidad/membresias",
@@ -211,7 +211,7 @@
       "descripcion": "Desde el modo caja, con tu nombre y tu PIN, buscás al cliente por su tarjeta, su nombre, su WhatsApp o su DNI y tocás +1 sello. Con la tarjeta completa, Canjear.",
       "seccion": "fidelidad",
       "plan": "starter",
-      "revisada": "2026-12-10"
+      "revisada": "2026-12-29"
     },
     {
       "ruta": "fidelidad/varias-tarjetas",
@@ -236,7 +236,7 @@
       "titulo": "¿Cómo creo mi Link Page?",
       "descripcion": "Una página con todos tus links, con tu marca y sus estadísticas. La armás en cuatro pasos y después la ajustás.",
       "seccion": "link-pages",
-      "revisada": "2026-12-22"
+      "revisada": "2026-12-28"
     },
     {
       "ruta": "metricas/estadisticas-de-escaneos",
@@ -400,7 +400,7 @@
       "titulo": "Ruta para encargados de sucursal",
       "descripcion": "Las guías para el que maneja un local con acceso por sucursal. Reseñas, ranking del equipo, caja y carta.",
       "seccion": "rutas",
-      "revisada": "2026-12-02"
+      "revisada": "2026-12-29"
     },
     {
       "ruta": "rutas/marketing",
